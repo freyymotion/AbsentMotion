@@ -2,6 +2,7 @@ package app.absentmotion.ui.adaptive
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -79,21 +80,22 @@ fun AdaptiveWindow(maxCardWidth: Dp, maxCardHeight: Dp, heightRatio: Float? = nu
     }
 }
 
-private val LogoOrange = Color(0xFFFF5A36)
+private val LogoBlack = Color(0xFF000000)
+private val LogoBorder = Color(0xFF3A3A3A)
 
-internal val LogoMark: ImageVector = ImageVector.Builder("AbsentMotionLogo", 108.dp, 108.dp, 108f, 108f).apply {
+internal val LogoMark: ImageVector = ImageVector.Builder("FreyMotionLogo", 72.dp, 72.dp, 72f, 72f).apply {
     listOf(
-        "M31.447,45.792 A24,24 0 0 1 74.785,42",
-        "M44.238,75.925 A24,24 0 0 1 30.131,56.509",
-        "M64.521,75.571 A24,24 0 0 1 54.838,77.985",
-    ).forEach { addPath(addPathNodes(it), stroke = SolidColor(Color.White), strokeLineWidth = 7f, strokeLineCap = StrokeCap.Round) }
-    addPath(addPathNodes("M69.412,68.776 a3.5,3.5 0 1 0 7,0 a3.5,3.5 0 1 0 -7,0 z"), fill = SolidColor(Color.White))
-    addPath(addPathNodes("M47,54 a7,7 0 1 0 14,0 a7,7 0 1 0 -14,0 z"), fill = SolidColor(Color.White))
+        "M33.8,8.2 L42.8,9.0 L35.0,10.2 L28.5,14.0 L24.2,19.5 L23.0,26.5 L24.2,31.5 L28.2,38.0 L39.2,47.5 L38.0,47.5 L37.0,46.5 L36.8,47.0 L39.5,47.5 L39.2,48.5 L39.8,47.5 L40.2,48.0 L34.0,52.8 L34.8,53.0 L31.8,51.5 L27.2,41.8 L29.2,42.5 L27.0,41.5 L19.8,34.5 L16.5,29.8 L14.8,25.2 L15.8,20.2 L20.5,13.8 L26.8,10.0 L33.5,8.5 L31.5,43.8 L32.2,44.2 L31.2,44.0 L36.0,46.2 L34.2,45.2 L36.0,51.8 L33.8,8.2 Z",
+        "M43.0,10.0 L48.0,11.2 L53.5,14.8 L47.2,12.8 L40.8,12.5 L33.8,14.0 L32.8,15.0 L36.2,12.5 L42.0,10.2 L42.8,10.2 L31.8,15.5 L54.2,15.5 L43.0,10.0 Z",
+        "M45.2,16.8 L50.2,17.0 L53.2,18.5 L55.8,21.2 L56.8,25.2 L60.0,29.5 L60.8,32.2 L57.0,29.5 L57.0,28.5 L56.0,30.2 L44.5,31.5 L34.2,40.5 L29.8,35.2 L36.5,22.2 L42.0,17.5 L45.0,17.0 L47.8,23.0 L49.8,23.8 L49.8,25.2 L48.5,26.2 L47.5,26.0 L46.8,25.0 L47.2,23.2 L55.2,30.0 L58.2,30.8 L56.8,30.0 L56.2,28.2 L53.5,27.5 L45.2,16.8 Z",
+        "M11.8,24.0 L11.8,33.5 L13.8,38.5 L17.2,43.5 L23.5,49.0 L31.0,53.0 L37.0,58.0 L41.8,60.2 L47.5,61.2 L40.0,63.0 L30.0,61.8 L22.0,58.0 L16.2,53.0 L11.2,45.2 L9.5,39.2 L9.5,31.0 L11.8,24.0 Z",
+        "M46.0,39.0 L40.5,45.0 L47.8,50.2 L51.5,54.5 L46.2,39.2 L52.2,55.8 L46.0,39.0 Z",
+    ).forEach { addPath(addPathNodes(it), fill = SolidColor(Color.White)) }
 }.build()
 
 @Composable
 fun AppLogo(size: Dp, modifier: Modifier = Modifier) {
-    Box(modifier.size(size).clip(RoundedCornerShape(size * 0.22f)).background(LogoOrange)) {
+    Box(modifier.size(size).clip(RoundedCornerShape(size * 0.22f)).background(LogoBlack).border(1.dp, LogoBorder, RoundedCornerShape(size * 0.22f))) {
         Image(LogoMark, null, Modifier.fillMaxSize())
     }
 }

@@ -18,6 +18,7 @@ internal interface UpdateSource {
 internal val GitHubReleaseAssetHosts = setOf("objects.githubusercontent.com", "release-assets.githubusercontent.com")
 
 internal object GitHubSource : UpdateSource {
+    private val officialBuild = app.absentmotion.BuildConfig.APPLICATION_ID == "app.absentmotion"
     private val repository = UPDATE_HOME.removePrefix("https://github.com/").lowercase(Locale.ROOT)
     override val releases = "https://api.github.com/repos/" + UPDATE_HOME.removePrefix("https://github.com/") + "/releases?per_page=10"
     override val signers = setOf(RELEASE_SIGNER)
@@ -25,6 +26,7 @@ internal object GitHubSource : UpdateSource {
     override fun asset(tag: String, name: String) = "$UPDATE_HOME/releases/download/$tag/$name"
 
     override fun allows(url: URI, first: Boolean): Boolean {
+        if (!officialBuild) return false
         if (!url.isAbsolute || url.isOpaque || !url.scheme.equals("https", ignoreCase = true)) return false
         if (url.rawUserInfo != null || url.rawFragment != null || (url.port != -1 && url.port != 443)) return false
         val host = url.host?.lowercase(Locale.ROOT) ?: return false

@@ -279,7 +279,7 @@ class AppSettings(internal val context: Context) {
         get() = transitionInPreviewState
         set(value) { transitionInPreviewState = value; prefs.edit().putBoolean("transitionInPreview", value).apply() }
 
-    private var discordStatusState by mutableStateOf(prefs.getBoolean("discordStatus", true))
+    private var discordStatusState by mutableStateOf(prefs.getBoolean("discordStatus", false))
 
     var discordStatus: Boolean
         get() = discordStatusState

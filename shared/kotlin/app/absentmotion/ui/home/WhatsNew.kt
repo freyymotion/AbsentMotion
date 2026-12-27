@@ -347,15 +347,7 @@ object WhatsNewNotes {
 
     fun key(versionName: String): String? = parseVersion(versionName)?.toString()
 
-    fun pending(context: Context, settings: AppSettings): WhatsNew? =
-        pending(
-            versionName = versionName(context),
-            seen = settings.whatsNewSeen,
-            onboarding = settings.onboarding,
-            available = available(context),
-            exists = { exists(context, it) },
-            read = { read(context, it) },
-        )
+    fun pending(context: Context, settings: AppSettings): WhatsNew? = null
 
     internal fun pending(
         versionName: String,

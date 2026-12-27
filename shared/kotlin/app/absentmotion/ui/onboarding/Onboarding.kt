@@ -262,7 +262,7 @@ internal fun LookChoices(settings: AppSettings, modifier: Modifier = Modifier, f
         val letters = with(LocalDensity.current) { (15.sp.toDp() * fit).toSp() }
         val choices: @Composable (Modifier) -> Unit = { each ->
             LookChoice(settings, app.absentmotion.ui.theme.Themes.SYSTEM, names[0], each, size, rows, letters) { drawSystemLook(form, light, dark) }
-            LookChoice(settings, "AbsentMotion", names[1], each, size, rows, letters) { drawLook(form, light) }
+            LookChoice(settings, "Frey Motion", names[1], each, size, rows, letters) { drawLook(form, light) }
             LookChoice(settings, "Dark", names[2], each, size, rows, letters) { drawLook(form, dark) }
         }
         if (rows) Column(Modifier.fillMaxWidth().selectableGroup(), Arrangement.spacedBy(16.dp)) { choices(Modifier.fillMaxWidth()) }

@@ -156,7 +156,7 @@ internal fun SettingsPage(settings: AppSettings, onRestored: () -> Unit, onClose
         if (language) app.absentmotion.ui.editor.panels.NativeOverlayLayer { app.absentmotion.ui.onboarding.LanguageDialog { language = false } }
         if (tools) app.absentmotion.ui.editor.panels.NativeOverlayLayer { CustomizeToolsSheet(settings) { tools = false } }
         if (help) app.absentmotion.ui.editor.panels.NativeOverlayLayer { HelpScreen { help = false } }
-        if (about) app.absentmotion.ui.editor.panels.NativeOverlayLayer { AboutScreen(settings) { about = false } }
+        if (about) app.absentmotion.ui.editor.panels.NativeOverlayLayer { AboutScreen() { about = false } }
         if (crashLogs) app.absentmotion.ui.editor.panels.NativeOverlayLayer { CrashLogsScreen { crashLogs = false } }
         if (whatsNew) CurrentWhatsNew(settings) { whatsNew = false }
         if (demoNote) AppDialog(
@@ -265,13 +265,9 @@ private fun AppCard(settings: AppSettings, onWhatsNew: () -> Unit) {
             AppLogo(56.dp)
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
-                Text("AbsentMotion", color = Am.HomeInk, fontSize = 19.sp, fontWeight = FontWeight.SemiBold)
+                Text("Frey Motion", color = Am.HomeInk, fontSize = 19.sp, fontWeight = FontWeight.SemiBold)
                 if (version.isNotEmpty()) Text(stringResource(R.string.about_version, version.keptLeftToRight()), color = Am.HomeDim, fontSize = 14.sp)
             }
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            CardButton(stringResource(R.string.update_check_now), Modifier.weight(1f), primary = true, busy = Updates.checking) { Updates.check(context, settings, manual = true) }
-            if (notes) CardButton(stringResource(R.string.settings_whats_new), Modifier.weight(1f), primary = false, onClick = onWhatsNew)
         }
     }
 }
@@ -325,12 +321,7 @@ private fun SectionRow(section: SettingsSection, onClick: () -> Unit) {
 
 @Composable
 private fun SupportCard(onCrashLogs: () -> Unit, onAbout: () -> Unit) {
-    val links = LocalUriHandler.current
-    val found = rememberReportLinks()
     val rows = listOf(
-        Triple("flag", R.string.settings_report_issue, Color(0xFFE5484D)) to { runCatching { links.openUri(found.form) }; Unit },
-        Triple("bulb", R.string.settings_suggest_feature, Color(0xFFE0A100)) to { runCatching { links.openUri(found.feature) }; Unit },
-        Triple("chat", R.string.join_discord, Color(0xFF5865F2)) to { runCatching { links.openUri(found.discord) }; Unit },
         Triple("alert", R.string.crash_logs, Color(0xFF8A8F98)) to onCrashLogs,
     )
     SettingsBubble {
@@ -410,7 +401,6 @@ private fun Page(
                     Appear(1) {
                         SettingsBubble {
                             Column(Modifier.padding(vertical = 4.dp)) {
-                                SwitchRow(stringResource(R.string.update_check_on_open), settings.autoUpdateCheck, enabled = true) { settings.chooseUpdates(it) }
                             }
                         }
                     }

@@ -130,7 +130,7 @@ fun SettingsDrawer(settings: AppSettings, drawer: androidx.compose.material3.Dra
         "language" -> LanguageDialog { open = null }
         "help" -> HelpScreen { open = null }
         "shortcuts" -> HelpScreen("keyboard-shortcuts.html") { open = null }
-        "about" -> AboutScreen(settings) { open = null }
+        "about" -> AboutScreen() { open = null }
         "crash" -> CrashLogsScreen { open = null }
         "whatsNew" -> CurrentWhatsNew(settings) { open = null }
     }
@@ -138,7 +138,7 @@ fun SettingsDrawer(settings: AppSettings, drawer: androidx.compose.material3.Dra
 
 internal val DrawerWidth = 280.dp
 
-internal fun quickGap(last: String?, id: String): Boolean = last != null && id != "discord" && last != "discord"
+internal fun quickGap(last: String?, id: String): Boolean = last != null
 
 @Composable
 internal fun DrawerTitle() = Text(
@@ -169,23 +169,6 @@ internal fun QuickItem(id: String, settings: AppSettings, onAdvanced: () -> Unit
         }
         "tutorial" -> app.absentmotion.ui.tutorial.TutorialRows(settings)
         "about" -> LinkRow(stringResource(R.string.settings_about)) { onOpen(id) }
-        "report" -> {
-            val links = LocalUriHandler.current
-            val found = rememberReportLinks()
-            Row(Modifier.padding(horizontal = 6.dp).fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Pill(stringResource(R.string.settings_report_issue), PanelColor, Am.HomeInk, Modifier.weight(1f).fillMaxHeight(), pad = 8.dp) { runCatching { links.openUri(found.form) } }
-                Pill(stringResource(R.string.settings_suggest_feature), PanelColor, Am.HomeInk, Modifier.weight(1f).fillMaxHeight(), pad = 8.dp) { runCatching { links.openUri(found.feature) } }
-            }
-        }
-        "discord" -> {
-            val links = LocalUriHandler.current
-            val found = rememberReportLinks()
-            Text(
-                stringResource(R.string.join_discord),
-                Modifier.padding(horizontal = 6.dp).clickable { runCatching { links.openUri(found.discord) } }.padding(horizontal = 15.dp, vertical = 10.dp),
-                color = Am.HomeInk, fontSize = 13.sp, textDecoration = TextDecoration.Underline,
-            )
-        }
         "crash" -> LinkRow(stringResource(R.string.crash_logs)) { onOpen(id) }
         "theme" -> QuickCard { ThemeRow(settings) }
         "accent" -> QuickCard { AccentRow(settings) }
@@ -196,7 +179,7 @@ internal fun QuickItem(id: String, settings: AppSettings, onAdvanced: () -> Unit
     }
 }
 
-internal val QuickDefault = listOf("app", "advanced", "theme", "language", "help", "tutorial", "about", "report", "discord", "crash")
+internal val QuickDefault = listOf("app", "advanced", "theme", "language", "help", "tutorial", "about", "crash")
 internal val QuickAll = QuickDefault + listOf("accent", "font", "duration", "vibration", "transition")
 
 internal fun quickSettings(saved: List<String>?): List<String> = saved?.let { (listOf("app") + it.map(String::trim)).filter { id -> id in QuickAll }.distinct() } ?: QuickDefault
@@ -210,8 +193,6 @@ internal fun quickLabel(id: String): String = when (id) {
     "help" -> stringResource(R.string.settings_help)
     "tutorial" -> stringResource(R.string.tutorials_title)
     "about" -> stringResource(R.string.settings_about)
-    "report" -> stringResource(R.string.settings_report_issue) + " · " + stringResource(R.string.settings_suggest_feature)
-    "discord" -> stringResource(R.string.join_discord)
     "crash" -> stringResource(R.string.crash_logs)
     "accent" -> stringResource(R.string.settings_theme_color)
     "font" -> stringResource(R.string.settings_app_font)
@@ -233,19 +214,9 @@ private fun AppCard(settings: AppSettings, onWhatsNew: () -> Unit) {
     Column(Modifier.padding(horizontal = 6.dp).fillMaxWidth().clip(PanelShape).background(PanelColor).padding(start = 12.dp, end = 10.dp, top = 10.dp, bottom = 12.dp)) {
         Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
             Column(Modifier.widthIn(max = 140.dp).padding(end = 8.dp)) {
-                Text("AbsentMotion", color = Am.HomeInk, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(8.sp, 15.sp))
+                Text("Frey Motion", color = Am.HomeInk, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(8.sp, 15.sp))
                 if (version.isNotEmpty()) Text(stringResource(R.string.about_version, version.keptLeftToRight()), color = Am.HomeMid, fontSize = 12.sp, maxLines = 1, autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(7.sp, 12.sp))
             }
-            Pill(stringResource(R.string.update_check_now), Am.Navy, Am.OnNavy, Modifier.weight(1f, fill = false), pad = 12.dp, busy = Updates.checking) { Updates.check(context, settings, manual = true) }
-        }
-        Spacer(Modifier.height(10.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (notes) Pill(stringResource(R.string.settings_whats_new), Am.Card, Am.HomeInk, onClick = onWhatsNew)
-            val on = settings.autoUpdateCheck
-            Pill(
-                stringResource(if (on) R.string.settings_auto_check_on else R.string.settings_auto_check_off), Am.Card, Am.HomeInk,
-                Modifier.toggleable(value = on, role = androidx.compose.ui.semantics.Role.Switch) { settings.chooseUpdates(it) },
-            )
         }
     }
 }
@@ -361,7 +332,6 @@ internal fun EditorBehaviorRows(settings: AppSettings) {
     }
     if (DESK) {
         Divider(16.dp)
-        SwitchRow(stringResource(R.string.settings_discord_status), settings.discordStatus, enabled = true) { settings.discordStatus = it }
     }
 }
 
@@ -837,10 +807,6 @@ internal fun Divider(inset: androidx.compose.ui.unit.Dp) {
 
 @Composable
 internal fun UpdateSettings(settings: AppSettings) {
-    val context = LocalContext.current
-    SwitchRow(stringResource(R.string.update_check_on_open), settings.autoUpdateCheck, enabled = true) { settings.chooseUpdates(it) }
-    Divider(10.dp)
-    ActionRow(stringResource(R.string.update_check_now), busy = Updates.checking) { Updates.check(context, settings, manual = true) }
     val version = app.absentmotion.platform.appVersion().trim()
     if (version.isNotEmpty()) {
         val spoken = stringResource(R.string.about_version, version)
