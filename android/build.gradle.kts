@@ -18,7 +18,8 @@ require(appAbi in setOf("arm64-v8a", "x86_64")) { "amAbi must be arm64-v8a or x8
 val toolVerificationOff = providers.gradleProperty("toolVerificationOff").orNull == "true"
 val testCopy = providers.gradleProperty("amTest").orNull == "true"
 val testerBuild = providers.gradleProperty("testerBuild").orNull == "true"
-require(!(testerBuild && testCopy)) { "testerBuild and amTest are separate apps: pick one" }
+val freyBuild = providers.gradleProperty("freyBuild").orNull == "true"
+require(listOf(testCopy, testerBuild, freyBuild).count { it } <= 1) { "separate apps: pick one" }
 val testModels = providers.gradleProperty("amTestModels").orNull?.takeIf { testCopy }
 val testModelAssets = layout.buildDirectory.dir("generated/testModels")
 if (toolVerificationOff && gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) || it.contains("bundle", ignoreCase = true) || it == "build" || it == "assemble" }) {
@@ -40,9 +41,9 @@ android {
     ndkVersion = "30.0.16248370"
 
     defaultConfig {
-        applicationId = if (testCopy) "app.absentmotion.test" else if (testerBuild) "app.absentmotion.tester" else "app.absentmotion"
+        applicationId = if (testCopy) "app.absentmotion.test" else if (testerBuild) "app.absentmotion.tester" else if (freyBuild) "app.absentmotion.frey" else "app.absentmotion"
         if (testCopy) versionNameSuffix = "-test"
-        manifestPlaceholders["appLabel"] = if (testCopy) "AbsentMotion Test" else if (testerBuild) "AbsentMotion Tester" else "AbsentMotion"
+        manifestPlaceholders["appLabel"] = if (testCopy) "AbsentMotion Test" else if (testerBuild) "AbsentMotion Tester" else if (freyBuild) "AbsentMotion Frey" else "AbsentMotion"
         minSdk = 33
         targetSdk = 37
         versionCode = appVersion.getProperty("versionCode").toInt()
