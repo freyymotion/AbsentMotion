@@ -62,7 +62,7 @@ jobs:
       - name: Build the foss APK
         run: ./gradlew -PfreyBuild=true :app:assembleFossRelease --no-daemon
       - name: Check unsigned APK packaging
-        run: python3 tools/apk_check.py --unsigned android/build/outputs/apk/foss/release/*.apk
+        run: python3 tools/apk_check.py --unsigned --package app.absentmotion.frey android/build/outputs/apk/foss/release/*.apk
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: foss-apk
