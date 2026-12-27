@@ -43,7 +43,8 @@ android {
     defaultConfig {
         applicationId = if (testCopy) "app.absentmotion.test" else if (testerBuild) "app.absentmotion.tester" else if (freyBuild) "app.absentmotion.frey" else "app.absentmotion"
         if (testCopy) versionNameSuffix = "-test"
-        manifestPlaceholders["appLabel"] = if (testCopy) "AbsentMotion Test" else if (testerBuild) "AbsentMotion Tester" else if (freyBuild) "AbsentMotion Frey" else "AbsentMotion"
+        manifestPlaceholders["appLabel"] = if (testCopy) "AbsentMotion Test" else if (testerBuild) "AbsentMotion Tester" else if (freyBuild) "Frey Motion" else "AbsentMotion"
+        manifestPlaceholders["appIcon"] = if (testCopy || testerBuild) "@mipmap/ic_launcher" else if (freyBuild) "@mipmap/ic_launcher_frey" else "@mipmap/ic_launcher"
         minSdk = 33
         targetSdk = 37
         versionCode = appVersion.getProperty("versionCode").toInt()
