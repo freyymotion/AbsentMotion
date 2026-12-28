@@ -343,22 +343,17 @@
     <string name="settings_summary_tools">Alege și ordonează uneltele</string>
     <string name="settings_summary_help">Ghiduri și tutorial</string>
     <string name="settings_summary_advanced">Grafică, motor media și altele</string>
-    <string name="update_check_on_open">Caută o versiune nouă la fiecare deschidere a aplicației</string>
-    <string name="update_check_note">Întreabă GitHub doar care e ultimul număr de versiune.</string>
     <string name="update_check_now">Caută actualizări</string>
     <string name="update_available">Frey Motion %1$s este disponibil</string>
     <string name="update_download">Descarcă</string>
     <string name="update_later">Mai târziu</string>
     <string name="update_latest">Ai cea mai nouă versiune</string>
     <string name="update_failed">Nu am putut verifica, încearcă din nou când ești online</string>
-    <string name="update_turn_on">Activează</string>
     <string name="update_not_now">Nu acum</string>
     <string name="update_outdated">Poate s-a rezolvat în versiunea nouă (instalată %1$s, cea mai nouă %2$s).</string>
     <string name="update_changelog">Jurnal de modificări</string>
     <string name="whats_new_see">Ce e nou în %1$s</string>
     <string name="settings_whats_new">Noutăți</string>
-    <string name="settings_auto_check_on">Verificare automată: da</string>
-    <string name="settings_auto_check_off">Verificare automată: nu</string>
     <string name="update_open_failed">Nicio aplicație de pe dispozitiv nu poate deschide linkul.</string>
     <string name="update_download_update">Descarcă actualizarea</string>
     <string name="update_installed">Instalată: %1$s</string>
@@ -745,13 +740,11 @@
     <string name="community_ask_button">Conectează</string>
     <string name="community_too_new">Actualizează Frey Motion ca să vezi biblioteca comunității</string>
     <string name="community_filter_projects">Proiecte</string>
-    <string name="community_filter_presets">Presetări</string>
     <string name="community_empty">Se pare că încă nu există contribuții</string>
     <string name="community_read_more">Citește tot</string>
     <string name="community_show_less">Arată mai puțin</string>
     <string name="community_adding">Se adaugă…</string>
     <string name="community_add">Adaugă</string>
-    <string name="community_add_preset">Adaugă la Presetările mele</string>
     <string name="community_added_preset">Adăugat la Presetările mele</string>
     <string name="preset_share">Distribuie în Comunitate</string>
     <string name="preset_placeholder">Substituent</string>
@@ -902,6 +895,7 @@
     <string name="backup_webdav_password">Parolă</string>
     <string name="backup_webdav_upload">Încarcă</string>
     <string name="backup_webdav_done">Încărcat în %1$s</string>
+    <string name="backup_webdav_http_warning">Această adresă folosește http, fără criptare. Copia de rezervă și parola vor fi trimise necriptate.</string>
     <string name="backup_backing_up_title">Se face copia tuturor proiectelor</string>
     <string name="backup_result_title">Copie de rezervă</string>
     <string name="backup_restore_result_title">Restaurare</string>
@@ -933,7 +927,7 @@
     </plurals>
     <string name="about_version">Ver. %1$s</string>
     <string name="about_licence_line">Gratuit și open source, sub licența Apache 2.0.</string>
-    <string name="about_independent_note">AbsentMotion este un proiect independent. Nu este afiliat, aprobat sau sponsorizat de alți creatori de aplicații; numele altor produse aparțin proprietarilor lor.</string>
+    <string name="about_independent_note">Frey Motion este un proiect independent. Nu este afiliat, aprobat sau sponsorizat de alți creatori de aplicații; numele altor produse aparțin proprietarilor lor.</string>
     <string name="about_compatibility_note">Frey Motion poate deschide fișiere de scenă XML și pachete .amproj exportate din Alight Motion și exportă XML de scenă în același format. Își salvează propriile pachete ca .absproj.</string>
     <string name="about_loading">Se încarcă…</string>
     <string name="about_licence_unreadable">Textul licenței nu a putut fi citit.</string>
@@ -1383,12 +1377,8 @@
     <string name="brushes_import">Importă pensule</string>
     <string name="brushes_builtin">Incluse</string>
     <string name="brushes_installed">Instalate</string>
-    <string name="brushes_none_installed">Nicio pensulă adăugată încă. Importă fișiere de pensule sau adaugă din Comunitate.</string>
+    <string name="brushes_none_installed">Nu a fost adăugată nicio pensulă. Importă fișiere de pensule pentru a adăuga.</string>
     <string name="brushes_formats">Fișiere de pensule pe care le poți importa: Frey Motion (.ambrush), Photoshop (.abr, vârfuri imagine), Procreate (.brush, .brushset), Krita (.kpp, .bundle), GIMP (.gbr, .gih, .vbr), MyPaint (.myb) și orice imagine PNG, JPEG sau WebP ca vârf de pensulă.</string>
-    <string name="brushes_community_note">Pensulele comunității se încarcă din GitHub prin internet. Nu se încarcă nimic până nu apeși Conectează.</string>
-    <string name="brushes_community_empty">Nu există încă pensule ale comunității.</string>
-    <string name="brushes_community_failed">Pensulele comunității nu au putut fi încărcate. Verifică conexiunea și încearcă din nou.</string>
-    <string name="brushes_retry">Încearcă din nou</string>
     <string name="brushes_remove_title">Elimini pensula?</string>
     <string name="brushes_import_failed_title">Pensulele nu au putut fi adăugate</string>
     <string name="brushes_import_some_failed_title">Unele pensule nu au putut fi adăugate</string>
@@ -2676,7 +2666,7 @@
     <string name="preset_numbered">Presetare %1$s</string>
     <string name="recovery_your_project">proiectul tău</string>
     <string name="caption_layer_name">Titrare %1$s</string>
-    <string name="tier_needs_latest">Cere Android 13 (versiunea Latest)</string>
+    <string name="tier_needs_latest">Cere Android 13</string>
     <string name="tier_needs_vulkan">Cere un telefon cu grafică Vulkan</string>
     <string name="unlock_title">Telefonul nu e făcut pentru asta</string>
     <string name="unlock_text">Cere mai multă putere decât are acest telefon sau această versiune a aplicației. Poate fi foarte lent, poate încinge telefonul, poate eșua sau închide aplicația. Folosești oricum?</string>
@@ -2684,8 +2674,8 @@
     <string name="feature_flow_high">Flux optic Mare</string>
     <string name="feature_ai_enhance">AI Enhance</string>
     <string name="feature_best_cutout">Eliminare fundal AI 2.0</string>
-    <string name="about_version_compatible">Ver. %1$s Compatible</string>
-    <string name="about_compatible_note">Aceasta este versiunea Compatible pentru Android 8-12. %1$s merg cel mai bine pe Android 13 cu versiunea Latest, așa că aici aplicația întreabă înainte de fiecare folosire.</string>
+    <string name="about_version_compatible">Ver. %1$s (Android 8-12)</string>
+    <string name="about_compatible_note">Aceasta este versiunea pentru Android 8-12. %1$s merg cel mai bine pe Android 13 cu versiunea, așa că aici aplicația întreabă înainte de fiecare folosire.</string>
     <string name="low_memory_title">Memorie puțină</string>
     <string name="low_memory_body">Acest telefon are %1$s GB de memorie. Frey Motion merge cel mai bine cu 3 GB sau mai mult: proiectele lungi, videoclipurile mari și multe efecte pot fi lente sau pot închide aplicația.</string>
     <string name="preview_cache_cancel_render">Oprește randarea previzualizării</string>
@@ -3058,7 +3048,6 @@
     <string name="desk_tutorial_page_note">Tururi scurte într-un proiect de exercițiu. Proiectele tale rămân neatinse.</string>
     <string name="desk_welcome_title">Bun venit în Frey Motion</string>
     <string name="desk_welcome_body">Un editor gratuit de motion graphics. Alege limba ca să începi.</string>
-    <string name="desk_welcome_updates_title">Fii la zi</string>
     <string name="desk_welcome_start">Începe</string>
     <string name="desk_camera_starting">Pornește camera…</string>
     <string name="desk_camera_none">Nu am găsit nicio cameră. Conectează una, apoi deschide din nou fereastra.</string>
@@ -3439,12 +3428,6 @@
     <string name="community_effect_version">%1$s (v%2$d)</string>
     <string name="community_effects_included">Efecte incluse</string>
     <string name="community_downloaded">Descărcat</string>
-    <string name="pack_update_title">%1$s are o actualizare</string>
-    <plurals name="pack_update_body">
-        <item quantity="one">%1$d efect nou sau actualizat.</item>
-        <item quantity="few">%1$d efecte noi sau actualizate.</item>
-        <item quantity="other">%1$d de efecte noi sau actualizate.</item>
-    </plurals>
     <string name="project_link_qr_failed">Nu am putut importa</string>
     <string name="project_link_qr_files">Fișiere</string>
     <string name="project_link_qr_found">Coduri QR găsite: %1$d</string>

@@ -343,22 +343,17 @@
     <string name="settings_summary_tools">Escolher e ordenar ferramentas</string>
     <string name="settings_summary_help">Guias e o tutorial</string>
     <string name="settings_summary_advanced">Gráficos, motor multimédia e mais</string>
-    <string name="update_check_on_open">Procurar uma nova versão sempre que a aplicação abre</string>
-    <string name="update_check_note">Só pede ao GitHub o número da versão mais recente.</string>
     <string name="update_check_now">Procurar atualização</string>
     <string name="update_available">O Frey Motion %1$s está disponível</string>
     <string name="update_download">Transferir</string>
     <string name="update_later">Mais tarde</string>
     <string name="update_latest">Tem a versão mais recente</string>
     <string name="update_failed">Não foi possível verificar, tente novamente quando tiver ligação</string>
-    <string name="update_turn_on">Ativar</string>
     <string name="update_not_now">Agora não</string>
     <string name="update_outdated">Isto pode estar corrigido na versão mais recente (instalada: %1$s, mais recente: %2$s).</string>
     <string name="update_changelog">Alterações</string>
     <string name="whats_new_see">Ver as novidades da %1$s</string>
     <string name="settings_whats_new">Novidades</string>
-    <string name="settings_auto_check_on">Verificação automática: sim</string>
-    <string name="settings_auto_check_off">Verificação automática: não</string>
     <string name="update_open_failed">Nenhuma aplicação neste dispositivo consegue abrir o link.</string>
     <string name="update_download_update">Transferir atualização</string>
     <string name="update_installed">Versão instalada: %1$s</string>
@@ -745,13 +740,11 @@
     <string name="community_ask_button">Ligar</string>
     <string name="community_too_new">Atualize o Frey Motion para ver a biblioteca da comunidade</string>
     <string name="community_filter_projects">Projetos</string>
-    <string name="community_filter_presets">Predefinições</string>
     <string name="community_empty">Parece que ainda não há nada publicado</string>
     <string name="community_read_more">Ler mais</string>
     <string name="community_show_less">Mostrar menos</string>
     <string name="community_adding">A adicionar…</string>
     <string name="community_add">Adicionar</string>
-    <string name="community_add_preset">Adicionar às predefinições</string>
     <string name="community_added_preset">Adicionado às predefinições</string>
     <string name="preset_share">Partilhar com a comunidade</string>
     <string name="preset_placeholder">Marcador de posição</string>
@@ -765,7 +758,7 @@
     <string name="community_download_damaged">A transferência veio danificada. Tente novamente.</string>
     <string name="tools_compress">Comprimir</string>
     <string name="tools_compress_about">Comprime os seus vídeos ou imagens.</string>
-    <string name="tools_downloader">Transferir vídeos</string>
+    <string name="tools_downloader">Baixar vídeos</string>
     <string name="tools_downloader_about">Transfira vídeos do YouTube, Instagram, TikTok e outros.</string>
     <string name="compress_pick">Escolher vídeo ou imagem</string>
     <string name="compress_pick_note">O original fica como está.</string>
@@ -902,6 +895,7 @@
     <string name="backup_webdav_password">Palavra-passe</string>
     <string name="backup_webdav_upload">Enviar</string>
     <string name="backup_webdav_done">Enviado para %1$s</string>
+    <string name="backup_webdav_http_warning">Este endereço usa http, sem encriptação. A sua cópia de segurança e a sua palavra-passe serão enviadas sem encriptação.</string>
     <string name="backup_backing_up_title">A fazer cópia de todos os projetos</string>
     <string name="backup_result_title">Cópia de segurança</string>
     <string name="backup_restore_result_title">Restauro</string>
@@ -933,7 +927,7 @@
     </plurals>
     <string name="about_version">Versão %1$s</string>
     <string name="about_licence_line">Gratuito e de código aberto, sob a licença Apache 2.0.</string>
-    <string name="about_independent_note">O AbsentMotion é um projeto independente. Não é afiliado, apoiado nem patrocinado por nenhum outro criador de aplicações; os nomes de outros produtos pertencem aos respetivos donos.</string>
+    <string name="about_independent_note">O Frey Motion é um projeto independente. Não é afiliado, apoiado nem patrocinado por nenhum outro criador de aplicações; os nomes de outros produtos pertencem aos respetivos donos.</string>
     <string name="about_compatibility_note">O Frey Motion abre ficheiros XML de cena e pacotes .amproj exportados do Alight Motion, e exporta XML de cena no mesmo formato. Guarda os seus próprios pacotes como .absproj.</string>
     <string name="about_loading">A carregar…</string>
     <string name="about_licence_unreadable">Não foi possível ler o texto da licença.</string>
@@ -1383,12 +1377,8 @@
     <string name="brushes_import">Importar pincéis</string>
     <string name="brushes_builtin">Incluídos</string>
     <string name="brushes_installed">Instalados</string>
-    <string name="brushes_none_installed">Ainda não há pincéis adicionados. Importe ficheiros de pincéis ou adicione alguns da Comunidade.</string>
+    <string name="brushes_none_installed">Ainda não há pincéis adicionados. Importe ficheiros de pincel para adicionar.</string>
     <string name="brushes_formats">Ficheiros de pincéis que pode importar: Frey Motion (.ambrush), Photoshop (.abr, pontas de imagem), Procreate (.brush, .brushset), Krita (.kpp, .bundle), GIMP (.gbr, .gih, .vbr), MyPaint (.myb) e qualquer imagem PNG, JPEG ou WebP como ponta de pincel.</string>
-    <string name="brushes_community_note">Os pincéis da comunidade são carregados do GitHub pela Internet. Nada é carregado até tocar em Ligar.</string>
-    <string name="brushes_community_empty">Ainda não há pincéis da comunidade.</string>
-    <string name="brushes_community_failed">Não foi possível carregar os pincéis da comunidade. Verifique a ligação e tente novamente.</string>
-    <string name="brushes_retry">Tentar de novo</string>
     <string name="brushes_remove_title">Remover este pincel?</string>
     <string name="brushes_import_failed_title">Não foi possível adicionar pincéis</string>
     <string name="brushes_import_some_failed_title">Não foi possível adicionar alguns pincéis</string>
@@ -2676,7 +2666,7 @@
     <string name="preset_numbered">Predefinição %1$s</string>
     <string name="recovery_your_project">o seu projeto</string>
     <string name="caption_layer_name">Legenda %1$s</string>
-    <string name="tier_needs_latest">Requer Android 13 (versão Latest)</string>
+    <string name="tier_needs_latest">Requer Android 13</string>
     <string name="tier_needs_vulkan">Requer um telemóvel com gráficos Vulkan</string>
     <string name="unlock_title">Este telemóvel não foi feito para isto</string>
     <string name="unlock_text">Isto precisa de mais capacidade do que este telemóvel ou esta versão da aplicação têm. Pode ficar muito lento, aquecer o telemóvel, falhar ou fechar a aplicação. Usar mesmo assim?</string>
@@ -2684,8 +2674,8 @@
     <string name="feature_flow_high">Fluxo ótico Alto</string>
     <string name="feature_ai_enhance">AI Enhance</string>
     <string name="feature_best_cutout">Remoção de fundo por IA 2.0</string>
-    <string name="about_version_compatible">Versão %1$s Compatible</string>
-    <string name="about_compatible_note">Esta é a versão Compatible para Android 8 a 12. %1$s funcionam melhor no Android 13 com a versão Latest, por isso aqui a aplicação pergunta antes de cada utilização.</string>
+    <string name="about_version_compatible">Versão %1$s (Android 8-12)</string>
+    <string name="about_compatible_note">Esta é a versão para Android 8 a 12. %1$s funcionam melhor no Android 13 com a versão, por isso aqui a aplicação pergunta antes de cada utilização.</string>
     <string name="low_memory_title">Pouca memória</string>
     <string name="low_memory_body">Este telemóvel tem %1$s GB de memória. O Frey Motion funciona melhor com 3 GB ou mais: projetos longos, vídeos grandes e muitos efeitos podem ficar lentos ou fechar a aplicação.</string>
     <string name="preview_cache_cancel_render">Parar de renderizar a pré-visualização</string>
@@ -3058,7 +3048,6 @@
     <string name="desk_tutorial_page_note">Visitas curtas num projeto de treino. Os seus projetos ficam intactos.</string>
     <string name="desk_welcome_title">Boas-vindas ao Frey Motion</string>
     <string name="desk_welcome_body">Um editor gratuito de animação gráfica. Escolha o idioma para começar.</string>
-    <string name="desk_welcome_updates_title">Mantenha-se a par</string>
     <string name="desk_welcome_start">Começar</string>
     <string name="desk_camera_starting">A iniciar a câmara…</string>
     <string name="desk_camera_none">Não foi encontrada nenhuma câmara. Ligue uma e abra esta janela outra vez.</string>
@@ -3439,12 +3428,6 @@
     <string name="community_effect_version">%1$s (v%2$d)</string>
     <string name="community_effects_included">Efeitos incluídos</string>
     <string name="community_downloaded">Transferido</string>
-    <string name="pack_update_title">%1$s tem atualização</string>
-    <plurals name="pack_update_body">
-        <item quantity="one">%1$d efeito novo ou atualizado.</item>
-        <item quantity="many">%1$d efeitos novos ou atualizados.</item>
-        <item quantity="other">%1$d efeitos novos ou atualizados.</item>
-    </plurals>
     <string name="project_link_qr_failed">Não foi possível importar</string>
     <string name="project_link_qr_files">Ficheiros</string>
     <string name="project_link_qr_found">%1$d códigos QR encontrados</string>
