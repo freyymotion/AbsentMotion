@@ -18,7 +18,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -45,13 +44,10 @@ import app.absentmotion.library.redactPaths
 import app.absentmotion.library.systemName
 import app.absentmotion.platform.Context
 import app.absentmotion.platform.LocalContext
-import app.absentmotion.platform.Log
-import app.absentmotion.platform.readAtMost
 import app.absentmotion.platform.versionName
 import app.absentmotion.ui.theme.Am
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.net.HttpURLConnection
 import java.net.URI
 import java.util.Locale
 
@@ -81,29 +77,7 @@ internal data class ReportLinks(val issues: String, val discord: String, val for
 
         private val busy = java.util.concurrent.locks.ReentrantLock()
 
-        fun refresh(context: Context): ReportLinks {
-            if (!busy.tryLock()) { busy.lock(); busy.unlock(); return stored(context) }
-            try {
-                fetched?.let { return it }
-                val now = stored(context)
-                val settings = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
-                if (!settings.getBoolean("checkUpdates", true) || !settings.getBoolean("updatesAsked", false)) return now
-                val readme = try {
-                    TrustedHttp(ReadmeSource, 5_000, 5_000, quiet = true).get(ReadmeSource.releases, mapOf("Accept" to "application/vnd.github.raw")) { connection ->
-                        if (connection.responseCode != HttpURLConnection.HTTP_OK) null else connection.inputStream.use { it.readAtMost(1 shl 20) }.decodeToString()
-                    }
-                } catch (e: Exception) {
-                    Log.i("AMReport", "readme fetch failed: $e")
-                    null
-                } ?: return now
-                val found = parseReportLinks(readme, now)
-                context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("discord", found.discord).putString("form", found.form).putString("feature", found.feature).apply()
-                fetched = found
-                return found
-            } finally {
-                busy.unlock()
-            }
-        }
+        fun refresh(context: Context): ReportLinks = stored(context)
     }
 }
 

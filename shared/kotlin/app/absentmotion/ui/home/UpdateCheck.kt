@@ -1,7 +1,5 @@
 package app.absentmotion.ui.home
 
-import app.absentmotion.platform.readAtMost
-import app.absentmotion.ui.AppDialog
 import app.absentmotion.globalState
 import android.os.Build
 import androidx.compose.foundation.background
@@ -22,16 +20,11 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import app.absentmotion.platform.sheetDialogProperties
-import app.absentmotion.ui.adaptive.AdaptiveWindow
-import app.absentmotion.ui.adaptive.adaptiveWindowIsWide
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Alignment
-import app.absentmotion.platform.LocalContext
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -56,7 +49,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
-import java.net.HttpURLConnection
 
 internal data class ApkAsset(val name: String, val url: String, val size: Long, val sha256: String?, val sums: String?, val manifest: String? = null)
 
@@ -76,17 +68,10 @@ internal object Updates {
     var answer by globalState { mutableStateOf<UpdateAnswer?>(null) }
     var installedOverride: String? = null
     var source: UpdateSource = GitHubSource
-    private var checkedAtStart = false
     private var quiet = false
     private val scope = MainScope()
 
     fun installed(context: Context): String = installedOverride ?: versionName(context)
-
-    fun atStart(context: Context, settings: AppSettings) {
-        if (checkedAtStart) return
-        checkedAtStart = true
-        check(context, settings, manual = false)
-    }
 
     fun hush() {
         quiet = true
@@ -110,7 +95,6 @@ internal object Updates {
                 }
                 release to (release?.apk == null || Updater.inApp(app, from))
             }
-            release?.let { settings.rememberNewest(it.version, it.link) }
             val result = offerFor(answerFor(release, current), inApp)
             if (manual) checking = false
             if (manual || (result is UpdateAnswer.Available && !quiet)) answer = result
@@ -225,12 +209,6 @@ internal fun outdatedHint(allowed: Boolean, installed: String, newest: String?, 
 }
 
 @Composable
-internal fun outdatedNow(settings: AppSettings): Outdated? {
-    val context = LocalContext.current
-    return outdatedHint(settings.autoUpdateCheck, Updates.installed(context), settings.newestVersion, settings.newestLink)
-}
-
-@Composable
 internal fun OutdatedHint(outdated: Outdated?, modifier: Modifier = Modifier) {
     outdated ?: return
     val links = LocalUriHandler.current
@@ -268,39 +246,6 @@ internal class Version private constructor(private val numbers: List<Int>, priva
             return Version(numbers, plain.substringAfter('-', "").split('.').filter { it.isNotEmpty() })
         }
     }
-}
-
-@Composable
-internal fun UpdateAskDialog(settings: AppSettings) {
-    if (adaptiveWindowIsWide()) {
-        Dialog({}, sheetDialogProperties()) {
-            AdaptiveWindow(900.dp, 300.dp) {
-                Column(Modifier.fillMaxSize().background(Am.Card).padding(24.dp)) {
-                    Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                        Text(stringResource(R.string.update_check_on_open), Modifier.weight(1f).verticalScroll(rememberScrollState()), color = Am.Navy, fontSize = 17.sp, lineHeight = 23.sp, fontWeight = FontWeight.Medium)
-                        Text(stringResource(R.string.update_check_note), Modifier.weight(1f).verticalScroll(rememberScrollState()), color = Am.HomeMid, fontSize = 14.sp, lineHeight = 20.sp)
-                    }
-                    Row(Modifier.align(Alignment.End).padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        DialogPill(stringResource(R.string.update_not_now), primary = false) { settings.chooseUpdates(false) }
-                        DialogPill(stringResource(R.string.update_turn_on)) { settings.chooseUpdates(true) }
-                    }
-                }
-            }
-        }
-        return
-    }
-    AppDialog(
-        onDismissRequest = {},
-        text = {
-            Column {
-                Text(stringResource(R.string.update_check_on_open), color = Am.Navy, fontSize = 17.sp, lineHeight = 23.sp, fontWeight = FontWeight.Medium)
-                Text(stringResource(R.string.update_check_note), Modifier.padding(top = 6.dp), color = Am.HomeMid, fontSize = 14.sp, lineHeight = 20.sp)
-            }
-        },
-        dismissButton = { DialogPill(stringResource(R.string.update_not_now), primary = false) { settings.chooseUpdates(false) } },
-        confirmButton = { DialogPill(stringResource(R.string.update_turn_on)) { settings.chooseUpdates(true) } },
-        containerColor = Am.Card,
-    )
 }
 
 @Composable

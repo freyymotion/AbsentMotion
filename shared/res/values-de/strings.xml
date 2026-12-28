@@ -342,22 +342,17 @@
     <string name="settings_summary_tools">Werkzeuge wählen und ordnen</string>
     <string name="settings_summary_help">Anleitungen und Tutorial</string>
     <string name="settings_summary_advanced">Grafik, Medien-Engine und mehr</string>
-    <string name="update_check_on_open">Bei jedem App-Start nach einer neuen Version suchen</string>
-    <string name="update_check_note">Dabei wird nur die neueste Versionsnummer bei GitHub abgefragt.</string>
     <string name="update_check_now">Nach Update suchen</string>
     <string name="update_available">Frey Motion %1$s ist verfügbar</string>
     <string name="update_download">Herunterladen</string>
     <string name="update_later">Später</string>
     <string name="update_latest">Du hast die neueste Version</string>
     <string name="update_failed">Prüfung fehlgeschlagen. Versuche es erneut, wenn du online bist</string>
-    <string name="update_turn_on">Aktivieren</string>
     <string name="update_not_now">Jetzt nicht</string>
     <string name="update_outdated">Dies ist möglicherweise in der neueren Version behoben (installiert: %1$s, neueste: %2$s).</string>
     <string name="update_changelog">Änderungsprotokoll</string>
     <string name="whats_new_see">Neuigkeiten in %1$s ansehen</string>
     <string name="settings_whats_new">Neuigkeiten</string>
-    <string name="settings_auto_check_on">Auto-Prüfung: Ein</string>
-    <string name="settings_auto_check_off">Auto-Prüfung: Aus</string>
     <string name="update_open_failed">Keine App auf diesem Gerät kann den Link öffnen.</string>
     <string name="update_download_update">Update herunterladen</string>
     <string name="update_installed">Installierte Version: %1$s</string>
@@ -739,13 +734,11 @@
     <string name="community_ask_button">Verbinden</string>
     <string name="community_too_new">Aktualisiere Frey Motion, um die Community-Bibliothek zu sehen</string>
     <string name="community_filter_projects">Projekte</string>
-    <string name="community_filter_presets">Voreinstellungen</string>
     <string name="community_empty">Es gibt anscheinend noch keine Einsendungen</string>
     <string name="community_read_more">Mehr anzeigen</string>
     <string name="community_show_less">Weniger anzeigen</string>
     <string name="community_adding">Wird hinzugefügt…</string>
     <string name="community_add">Hinzufügen</string>
-    <string name="community_add_preset">Voreinstellung hinzufügen</string>
     <string name="community_added_preset">Zu „Meine Voreinstellungen“ hinzugefügt</string>
     <string name="preset_share">Mit der Community teilen</string>
     <string name="preset_placeholder">Platzhalter</string>
@@ -896,6 +889,7 @@
     <string name="backup_webdav_password">Passwort</string>
     <string name="backup_webdav_upload">Hochladen</string>
     <string name="backup_webdav_done">Hochgeladen nach %1$s</string>
+    <string name="backup_webdav_http_warning">Diese Adresse nutzt http, ohne Verschlüsselung. Dein Backup und dein Passwort werden unverschlüsselt gesendet.</string>
     <string name="backup_backing_up_title">Alle Projekte werden gesichert</string>
     <string name="backup_result_title">Sicherung</string>
     <string name="backup_restore_result_title">Wiederherstellung</string>
@@ -924,7 +918,7 @@
     </plurals>
     <string name="about_version">Version %1$s</string>
     <string name="about_licence_line">Kostenlos und quelloffen, lizenziert unter der Apache License 2.0.</string>
-    <string name="about_independent_note">AbsentMotion ist ein unabhängiges Projekt. Es ist mit keinem anderen App-Hersteller verbunden und wird von keinem anderen App-Hersteller unterstützt oder gesponsert; die Namen anderer Produkte gehören ihren jeweiligen Eigentümern.</string>
+    <string name="about_independent_note">Frey Motion ist ein unabhängiges Projekt. Es ist mit keinem anderen App-Hersteller verbunden und wird von keinem anderen App-Hersteller unterstützt oder gesponsert; die Namen anderer Produkte gehören ihren jeweiligen Eigentümern.</string>
     <string name="about_compatibility_note">Frey Motion kann aus Alight Motion exportierte Szenen-XML-Dateien und .amproj-Pakete öffnen und exportiert Szenen-XML im selben Format. Eigene Pakete werden als .absproj gespeichert.</string>
     <string name="about_loading">Wird geladen…</string>
     <string name="about_licence_unreadable">Der Lizenztext konnte nicht gelesen werden.</string>
@@ -1367,12 +1361,8 @@
     <string name="brushes_import">Pinsel importieren</string>
     <string name="brushes_builtin">Integriert</string>
     <string name="brushes_installed">Installiert</string>
-    <string name="brushes_none_installed">Noch keine Pinsel hinzugefügt. Importiere Pinseldateien oder füge welche aus der Community hinzu.</string>
+    <string name="brushes_none_installed">Noch keine Pinsel hinzugefügt. Importiere Pinseldateien, um welche hinzuzufügen.</string>
     <string name="brushes_formats">Pinseldateien, die du importieren kannst: Frey Motion (.ambrush), Photoshop (.abr, Bildspitzen), Procreate (.brush, .brushset), Krita (.kpp, .bundle), GIMP (.gbr, .gih, .vbr), MyPaint (.myb) und jedes PNG-, JPEG- oder WebP-Bild als Pinselspitze.</string>
-    <string name="brushes_community_note">Community-Pinsel werden über das Internet von GitHub geladen. Es wird nichts geladen, bis du auf Verbinden tippst.</string>
-    <string name="brushes_community_empty">Noch keine Community-Pinsel.</string>
-    <string name="brushes_community_failed">Community-Pinsel konnten nicht geladen werden. Prüfe die Verbindung und versuche es erneut.</string>
-    <string name="brushes_retry">Erneut versuchen</string>
     <string name="brushes_remove_title">Diesen Pinsel entfernen?</string>
     <string name="brushes_import_failed_title">Pinsel konnten nicht hinzugefügt werden</string>
     <string name="brushes_import_some_failed_title">Einige Pinsel konnten nicht hinzugefügt werden</string>
@@ -2643,7 +2633,7 @@
     <string name="preset_numbered">Voreinstellung %1$s</string>
     <string name="recovery_your_project">dein Projekt</string>
     <string name="caption_layer_name">Untertitel %1$s</string>
-    <string name="tier_needs_latest">Benötigt Android 13 (Version „Latest“)</string>
+    <string name="tier_needs_latest">Benötigt Android 13</string>
     <string name="tier_needs_vulkan">Benötigt ein Telefon mit Vulkan-Grafik</string>
     <string name="unlock_title">Dieses Telefon ist dafür nicht gemacht</string>
     <string name="unlock_text">Das braucht mehr Leistung, als dieses Telefon oder diese Version der App hat. Es kann sehr langsam sein, das Telefon stark erhitzen, fehlschlagen oder die App schließen. Trotzdem verwenden?</string>
@@ -2651,8 +2641,8 @@
     <string name="feature_flow_high">Optischer Fluss: Hoch</string>
     <string name="feature_ai_enhance">AI-Verbesserung</string>
     <string name="feature_best_cutout">AI-Hintergrundentfernung 2.0</string>
-    <string name="about_version_compatible">Version %1$s Compatible</string>
-    <string name="about_compatible_note">Dies ist die Version „Compatible“ für Android 8 bis 12. %1$s: Diese Funktionen laufen am besten unter Android 13 mit der Version „Latest“, deshalb fragt die App hier vor jeder Nutzung nach.</string>
+    <string name="about_version_compatible">Version %1$s (Android 8-12)</string>
+    <string name="about_compatible_note">Dies ist die Version “ für Android 8 bis 12. %1$s: Diese Funktionen laufen am besten unter Android 13 mit der Version “, deshalb fragt die App hier vor jeder Nutzung nach.</string>
     <string name="low_memory_title">Wenig Arbeitsspeicher</string>
     <string name="low_memory_body">Dieses Telefon hat %1$s GB Arbeitsspeicher. Frey Motion funktioniert am besten mit mindestens 3 GB: Lange Projekte, große Videos und viele Effekte können langsam sein oder die App beenden.</string>
     <string name="preview_cache_cancel_render">Rendern der Vorschau stoppen</string>
@@ -3019,7 +3009,6 @@
     <string name="desk_tutorial_page_note">Kurze Rundgänge in einem Übungsprojekt. Deine eigenen Projekte bleiben unberührt.</string>
     <string name="desk_welcome_title">Willkommen bei Frey Motion</string>
     <string name="desk_welcome_body">Ein kostenloser Editor für Bewegungsgrafiken. Wähle zum Einstieg deine Sprache.</string>
-    <string name="desk_welcome_updates_title">Auf dem Laufenden bleiben</string>
     <string name="desk_welcome_start">Loslegen</string>
     <string name="desk_camera_starting">Kamera wird gestartet…</string>
     <string name="desk_camera_none">Keine Kamera gefunden. Schließe eine an und öffne dieses Fenster erneut.</string>
@@ -3395,11 +3384,6 @@
     <string name="community_effect_version">%1$s (v%2$d)</string>
     <string name="community_effects_included">Enthaltene Effekte</string>
     <string name="community_downloaded">Heruntergeladen</string>
-    <string name="pack_update_title">%1$s hat ein Update</string>
-    <plurals name="pack_update_body">
-        <item quantity="one">%1$d neuer oder aktualisierter Effekt.</item>
-        <item quantity="other">%1$d neue oder aktualisierte Effekte.</item>
-    </plurals>
     <string name="project_link_qr_failed">Import fehlgeschlagen</string>
     <string name="project_link_qr_files">Dateien</string>
     <string name="project_link_qr_found">Gefundene QR-Codes: %1$d</string>

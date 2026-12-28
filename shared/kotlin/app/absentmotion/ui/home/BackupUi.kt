@@ -73,6 +73,7 @@ internal fun BackupRows(settings: AppSettings, onRestored: () -> Unit) {
     val scope = rememberCoroutineScope()
     var task by remember { mutableStateOf<BackupTask?>(null) }
     var webdav by remember { mutableStateOf(false) }
+    var webdavHttpWarning by remember { mutableStateOf(false) }
     var webdavUrl by remember { mutableStateOf("") }
     var webdavUser by remember { mutableStateOf("") }
     var webdavPassword by remember { mutableStateOf("") }
@@ -155,12 +156,29 @@ internal fun BackupRows(settings: AppSettings, onRestored: () -> Unit) {
         confirmButton = {
             DialogPill(stringResource(R.string.backup_webdav_upload), primary = true) {
                 if (webdavUrl.isNotBlank()) {
-                    webdav = false
-                    uploadWebDav()
+                    if (webdavUrl.trim().startsWith("http://")) webdavHttpWarning = true
+                    else {
+                        webdav = false
+                        uploadWebDav()
+                    }
                 }
             }
         },
         dismissButton = { DialogPill(stringResource(R.string.cancel), primary = false) { webdav = false; webdavPassword = "" } },
+        containerColor = Am.Card,
+    )
+    if (webdavHttpWarning) AppDialog(
+        onDismissRequest = { webdavHttpWarning = false },
+        title = { Text(stringResource(R.string.backup_webdav), color = Am.Navy) },
+        text = { Text(stringResource(R.string.backup_webdav_http_warning), color = Am.Navy, fontSize = 15.sp, lineHeight = 21.sp) },
+        confirmButton = {
+            DialogPill(stringResource(R.string.action_continue), primary = true) {
+                webdavHttpWarning = false
+                webdav = false
+                uploadWebDav()
+            }
+        },
+        dismissButton = { DialogPill(stringResource(R.string.cancel), primary = false) { webdavHttpWarning = false } },
         containerColor = Am.Card,
     )
 }

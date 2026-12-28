@@ -238,7 +238,7 @@ object CrashLogs {
         this.app = app
         activities = app.getSystemService(ActivityManager::class.java)
         val code = runCatching { app.packageManager.getPackageInfo(app.packageName, 0).versionCodeLong }.getOrDefault(0L)
-        about = "AbsentMotion ${versionName(app)} ($code)\n${systemName()}"
+        about = "Frey Motion ${versionName(app)} ($code)\n${systemName()}"
         folder = File(app.filesDir, "crashlogs")
         publish()
         val chained = Thread.getDefaultUncaughtExceptionHandler()
@@ -324,7 +324,7 @@ object CrashLogs {
             ).joinToString(", ", "Device: ")
             lines += "GPU: ${gpu.ifEmpty { "not started yet" }}"
             val settings = app.getSharedPreferences("settings", Context.MODE_PRIVATE)
-            val flavour = when (BuildConfig.FLAVOR) { "foss" -> "Latest"; "compat" -> "Compatible"; "compat32" -> "Compatible 32-bit"; else -> BuildConfig.FLAVOR }
+            val flavour = when (BuildConfig.FLAVOR) { "foss" -> "Android 13+"; "compat" -> "Android 8-12"; "compat32" -> "Android 8-12 32-bit"; else -> BuildConfig.FLAVOR }
             val reader = if (runCatching { MediaReader.ffamp(app) }.getOrDefault(false)) "FFamp" else "system decoder"
             lines += "App: $flavour, media reader $reader, preview ${PreviewQuality.of(settings.getString("previewQuality", null), settings.getBoolean("lowQualityPreview", false)).name}"
         }

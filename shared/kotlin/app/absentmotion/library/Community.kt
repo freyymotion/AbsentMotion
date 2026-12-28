@@ -30,7 +30,6 @@ import java.io.InterruptedIOException
 import java.net.URI
 import java.security.MessageDigest
 import java.util.Locale
-import java.util.UUID
 import java.text.Collator
 import java.time.Instant
 import java.time.LocalDate
@@ -314,9 +313,7 @@ fun parseCommunityIndex(text: String, versionCode: Int): CommunityIndex {
         val obj = arr.optJSONObject(i) ?: continue
         val kind = when (obj.optString("kind", "")) {
             CommunityKind.Bundle.id -> CommunityKind.Bundle
-            CommunityKind.Preset.id -> CommunityKind.Preset
             CommunityKind.Effect.id -> CommunityKind.Effect
-            CommunityKind.Brush.id -> CommunityKind.Brush
             CommunityKind.Tool.id -> CommunityKind.Tool
             CommunityKind.Theme.id -> CommunityKind.Theme
             else -> continue
@@ -425,9 +422,7 @@ internal class CommunityClient(
                 File(cacheDir, "community/thumbs/" + sha256String(rel + item.sha256)).delete()
             }
         }
-        if (item.kind == CommunityKind.Preset && isSha256(item.sha256)) {
-            File(cacheDir, "community/thumbs/${item.sha256}.png").delete()
-        } else if (item.kind == CommunityKind.Effect && isSha256(item.sha256)) {
+        if (item.kind == CommunityKind.Effect && isSha256(item.sha256)) {
             File(cacheDir, "community/thumbs/${item.sha256}").deleteRecursively()
         }
     }
@@ -480,35 +475,6 @@ internal class CommunityClient(
             trimCommunityCache(thumbsDir, COMMUNITY_THUMBS_CACHE_BYTES, protect = cached)
             cached.takeIf { it.isFile } to bytes
         }
-    }
-
-    suspend fun presetPicture(item: CommunityItem, engine: EngineThread): ByteArray? {
-        if (item.kind != CommunityKind.Preset || !isSha256(item.sha256)) return null
-        val thumbsDir = File(cacheDir, "community/thumbs")
-        val cached = File(thumbsDir, "${item.sha256}.png")
-        if (cached.isFile && cached.length() in 1L..THUMB_MAX_BYTES) {
-            try {
-                val existing = cached.readBytes()
-                if (validPictureBytes(existing)) {
-                    val now = System.currentTimeMillis()
-                    if (now - cached.lastModified() > 60_000L) cached.setLastModified(now)
-                    return existing
-                }
-                cached.delete()
-            } catch (_: IOException) {
-            }
-        }
-        val file = download(item, preview = true)
-        val unpacked = File(cacheDir, "community/preview/${UUID.randomUUID()}")
-        val picture = (try {
-            val scene = if (file.extension == "absproj") bundleScene(file, unpacked) else communityScene(file, MediaAccess.forPhone(cacheDir))
-            scene?.let { renderPresetPicture(engine, it) }
-        } finally {
-            unpacked.deleteRecursively()
-        }) ?: return null
-        keepCached(cached, picture)
-        trimCommunityCache(thumbsDir, COMMUNITY_THUMBS_CACHE_BYTES, protect = cached)
-        return picture
     }
 
     suspend fun renderedEffectPictures(item: CommunityItem, engine: EngineThread, context: Context): Map<String, ByteArray> {

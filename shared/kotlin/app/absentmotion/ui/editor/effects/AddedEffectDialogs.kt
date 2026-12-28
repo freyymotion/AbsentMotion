@@ -226,11 +226,6 @@ internal class AddedEffectImport(private val context: Context, private val getEn
         error = null
         try {
             if (installWorking(working)) {
-                for (preview in working) preview.effect.json.optJSONObject("source")?.let { source ->
-                    val pack = source.optString("pack")
-                    val sha = source.optString("sha256")
-                    if (pack.isNotEmpty() && sha.isNotEmpty()) app.absentmotion.library.PackUpdates.remember(context, pack, sha)
-                }
                 previews = emptyList()
                 val missing = projectPrompt as? ProjectEffectPrompt.Missing
                 if (missing != null) {

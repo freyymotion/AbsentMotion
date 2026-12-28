@@ -106,9 +106,6 @@ import app.absentmotion.library.CommunityKind
 import app.absentmotion.ui.editor.effects.AddedEffectDialogs
 import app.absentmotion.ui.editor.effects.AddedEffectImport
 import app.absentmotion.library.CommunitySort
-import app.absentmotion.library.MediaAccess
-import app.absentmotion.library.PresetStore
-import app.absentmotion.library.addCommunityPreset
 import app.absentmotion.library.communityDays
 import app.absentmotion.library.communityMatches
 import app.absentmotion.media.pictureSample
@@ -172,14 +169,9 @@ internal fun communityConnect(prefs: android.content.SharedPreferences): Long {
     return now
 }
 
-internal suspend fun downloadCommunityItem(context: app.absentmotion.platform.Context, item: CommunityItem, http: TrustedHttp, hasBundleHandler: Boolean): File =
+internal suspend fun downloadCommunityItem(context: app.absentmotion.platform.Context, item: CommunityItem, http: TrustedHttp): File =
     withContext(Dispatchers.IO) {
-        val downloaded = runInterruptible { CommunityClient(context.cacheDir) { http }.download(item) }
-        if (item.kind == CommunityKind.Preset) {
-            if (downloaded.extension != "absproj") addCommunityPreset(downloaded, PresetStore(context), MediaAccess.forApp(context), runCatching { app.absentmotion.compat.EffectMigration.read(context) }.getOrNull())
-            else if (!hasBundleHandler) app.absentmotion.library.addPresetBundle(context, downloaded)
-        }
-        downloaded
+        runInterruptible { CommunityClient(context.cacheDir) { http }.download(item) }
     }
 
 internal fun deliverCommunityItem(
@@ -188,18 +180,13 @@ internal fun deliverCommunityItem(
     file: File,
     onImport: (File) -> Unit,
     onEffect: ((File) -> Unit)?,
-    onPresetBundle: ((File) -> Unit)?,
     onTool: ((File) -> Unit)?,
     onTheme: ((File) -> Unit)?,
 ) {
     when (item.kind) {
         CommunityKind.Bundle -> onImport(file)
         CommunityKind.Effect -> onEffect?.invoke(file)
-        CommunityKind.Preset -> {
-            if (file.extension == "absproj" && onPresetBundle != null) onPresetBundle(file)
-            else Toast.makeText(context, context.getString(R.string.community_added_preset), Toast.LENGTH_SHORT).show()
-        }
-        CommunityKind.Brush -> {}
+        CommunityKind.Preset, CommunityKind.Brush -> {}
         CommunityKind.Tool -> onTool?.invoke(file)
         CommunityKind.Theme -> onTheme?.invoke(file)
     }
@@ -270,11 +257,10 @@ internal suspend fun loadCommunityThumb(item: CommunityItem, client: CommunityCl
             val file = if (own == null) first?.let { client.effectPicture(item, it.thumbnail, hero = false) } else null
             val bytes = when (item.kind) {
                 CommunityKind.Bundle -> client.thumbnail(item)
-                CommunityKind.Preset -> engine?.let { client.presetPicture(item, it()) }
                 CommunityKind.Effect -> own ?: file?.readBytes() ?: engine?.let {
                     client.renderedEffectPictures(item, it(), context).let { rendered -> rendered[first?.id] ?: rendered.values.firstOrNull() }
                 }
-                CommunityKind.Brush, CommunityKind.Tool, CommunityKind.Theme -> null
+                CommunityKind.Preset, CommunityKind.Brush, CommunityKind.Tool, CommunityKind.Theme -> null
             }
             val still = decodeCommunityThumb(bytes)
             if (bytes != null && still == null) {
@@ -344,17 +330,6 @@ internal suspend fun applyCommunityTheme(context: app.absentmotion.platform.Cont
         throw e
     } catch (e: Exception) {
         Toast.makeText(context, (e as? ThemeError)?.text?.resolve(context) ?: context.getString(R.string.settings_theme_read_failed), Toast.LENGTH_LONG).show()
-    }
-}
-
-internal suspend fun addCommunityPresetFile(context: app.absentmotion.platform.Context, file: File, importer: AddedEffectImport) {
-    try {
-        app.absentmotion.library.addPresetBundle(context, file, importer::confirmImported)
-        Toast.makeText(context, context.getString(R.string.community_added_preset), Toast.LENGTH_SHORT).show()
-    } catch (e: CancellationException) {
-        throw e
-    } catch (_: Exception) {
-        Toast.makeText(context, context.getString(R.string.community_download_failed), Toast.LENGTH_LONG).show()
     }
 }
 
@@ -455,7 +430,6 @@ private val NewNeon = Brush.linearGradient(listOf(Color(0xFFFF7A1A), Color(0xFFF
 internal enum class CommunityCategory(val labelRes: Int, val kind: CommunityKind?) {
     New(R.string.community_filter_new, null),
     Projects(R.string.community_filter_projects, CommunityKind.Bundle),
-    Presets(R.string.community_filter_presets, CommunityKind.Preset),
     Effects(R.string.community_filter_effects, CommunityKind.Effect),
     Tools(R.string.community_filter_tools, CommunityKind.Tool),
     Themes(R.string.community_filter_themes, CommunityKind.Theme)
@@ -619,7 +593,7 @@ fun CommunityTab(modifier: Modifier, engine: (() -> EngineThread)? = null, onThe
 
         else -> {
             val itemsByKind = remember(current.items) { current.items.groupBy { it.kind } }
-            fun itemsOf(category: CommunityCategory) = category.kind?.let { itemsByKind[it].orEmpty() } ?: current.items.filter { it.kind != CommunityKind.Brush }
+            fun itemsOf(category: CommunityCategory) = category.kind?.let { itemsByKind[it].orEmpty() } ?: current.items.filter { it.kind != CommunityKind.Brush && it.kind != CommunityKind.Preset }
             Column(modifier.fillMaxSize()) {
                 header(itemsOf(CommunityCategory.entries[pager.currentPage]), CommunityCategory.entries[pager.currentPage].kind != null)
                 HorizontalPager(
@@ -670,7 +644,6 @@ fun CommunityTab(modifier: Modifier, engine: (() -> EngineThread)? = null, onThe
             },
             onTool = { file -> scope.launch { reviewCommunityTool(context, file, item)?.let { toolReview = it } } },
             onTheme = onTheme?.let { apply -> { file -> scope.launch { applyCommunityTheme(context, file, apply) } } },
-            onPresetBundle = effectImport?.let { importer -> { file -> scope.launch { addCommunityPresetFile(context, file, importer) } } },
         )
     }
     effectImport?.let { AddedEffectDialogs(it) }
@@ -1001,7 +974,6 @@ internal fun CommunityItemSheet(
     onDismiss: () -> Unit,
     onImport: (File) -> Unit,
     onEffect: ((File) -> Unit)?,
-    onPresetBundle: ((File) -> Unit)?,
     onTool: ((File) -> Unit)? = null,
     onTheme: ((File) -> Unit)? = null,
 ) {
@@ -1012,8 +984,7 @@ internal fun CommunityItemSheet(
     var activeDownload by remember(item) { mutableStateOf<ActiveDownload?>(null) }
     val downloading = activeDownload != null
     val addLabel = stringResource(
-        if (item.kind == CommunityKind.Preset) R.string.community_add_preset
-        else if (item.kind == CommunityKind.Theme) R.string.apply
+        if (item.kind == CommunityKind.Theme) R.string.apply
         else R.string.community_add
     )
 
@@ -1037,13 +1008,13 @@ internal fun CommunityItemSheet(
         val job = scope.launch {
             val me = coroutineContext.job
             try {
-                val file = downloadCommunityItem(context, item, http, onPresetBundle != null)
+                val file = downloadCommunityItem(context, item, http)
                 if (cancelled.get()) return@launch
                 if (activeDownload?.job === me) {
                     activeDownload = null
                 }
                 onDismiss()
-                deliverCommunityItem(context, item, file, onImport, onEffect, onPresetBundle, onTool, onTheme)
+                deliverCommunityItem(context, item, file, onImport, onEffect, onTool, onTheme)
             } catch (e: CancellationException) {
                 if (activeDownload?.job === me) {
                     activeDownload = null

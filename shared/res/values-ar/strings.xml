@@ -346,22 +346,17 @@
     <string name="settings_summary_tools">اختيار الأدوات وترتيبها</string>
     <string name="settings_summary_help">الأدلة والدرس التعليمي</string>
     <string name="settings_summary_advanced">الرسومات ومحرك الوسائط والمزيد</string>
-    <string name="update_check_on_open">التحقق من إصدار جديد عند كل فتح للتطبيق</string>
-    <string name="update_check_note">يطلب رقم أحدث إصدار من GitHub فقط.</string>
     <string name="update_check_now">التحقق من التحديث</string>
     <string name="update_available">‏Frey Motion %1$s متاح</string>
     <string name="update_download">تنزيل</string>
     <string name="update_later">لاحقًا</string>
     <string name="update_latest">لديك أحدث إصدار</string>
     <string name="update_failed">تعذر التحقق، أعد المحاولة عند الاتصال بالإنترنت</string>
-    <string name="update_turn_on">تشغيله</string>
     <string name="update_not_now">ليس الآن</string>
     <string name="update_outdated">قد يُصلَح هذا في الإصدار الأحدث (المثبت %1$s، الأحدث %2$s).</string>
     <string name="update_changelog">سجل التغييرات</string>
     <string name="whats_new_see">اطّلع على الجديد في %1$s</string>
     <string name="settings_whats_new">ما الجديد</string>
-    <string name="settings_auto_check_on">التحقق التلقائي: تشغيل</string>
-    <string name="settings_auto_check_off">التحقق التلقائي: إيقاف</string>
     <string name="update_open_failed">لا يوجد تطبيق على هذا الجهاز يمكنه فتح الرابط.</string>
     <string name="update_download_update">تنزيل التحديث</string>
     <string name="update_installed">الإصدار المثبّت: %1$s</string>
@@ -763,13 +758,11 @@
     <string name="community_ask_button">اتصال</string>
     <string name="community_too_new">حدّث Frey Motion لعرض مكتبة المجتمع</string>
     <string name="community_filter_projects">المشاريع</string>
-    <string name="community_filter_presets">إعدادات مسبقة</string>
     <string name="community_empty">يبدو أنه لا توجد مشاركات بعد</string>
     <string name="community_read_more">قراءة المزيد</string>
     <string name="community_show_less">عرض أقل</string>
     <string name="community_adding">جارٍ الإضافة…</string>
     <string name="community_add">إضافة</string>
-    <string name="community_add_preset">إضافة إلى إعداداتي المسبقة</string>
     <string name="community_added_preset">تمت الإضافة إلى إعداداتي المسبقة</string>
     <string name="preset_share">المشاركة مع المجتمع</string>
     <string name="preset_placeholder">العنصر النائب</string>
@@ -920,6 +913,7 @@
     <string name="backup_webdav_password">كلمة المرور</string>
     <string name="backup_webdav_upload">رفع</string>
     <string name="backup_webdav_done">تم الرفع إلى %1$s</string>
+    <string name="backup_webdav_http_warning">يستخدم هذا العنوان http بدون تشفير. سيتم إرسال النسخة الاحتياطية وكلمة المرور دون تشفير.</string>
     <string name="backup_backing_up_title">جارٍ النسخ الاحتياطي لكل المشاريع</string>
     <string name="backup_result_title">نسخ احتياطي</string>
     <string name="backup_restore_result_title">استعادة</string>
@@ -960,7 +954,7 @@
     </plurals>
     <string name="about_version">الإصدار %1$s</string>
     <string name="about_licence_line">مجاني ومفتوح المصدر، ومرخّص بموجب رخصة Apache الإصدار 2.0.</string>
-    <string name="about_independent_note">‏AbsentMotion مشروع مستقل، وهو غير تابع لأي صانع تطبيقات آخر ولا يحظى بتأييده أو رعايته؛ وأسماء المنتجات الأخرى ملك لأصحابها.</string>
+    <string name="about_independent_note">‏Frey Motion مشروع مستقل، وهو غير تابع لأي صانع تطبيقات آخر ولا يحظى بتأييده أو رعايته؛ وأسماء المنتجات الأخرى ملك لأصحابها.</string>
     <string name="about_compatibility_note">يمكن لـ Frey Motion فتح ملفات scene XML وحزم .amproj المصدّرة من Alight Motion، ويصدّر scene XML بالصيغة نفسها. ويحفظ حزمه الخاصة بامتداد .absproj.</string>
     <string name="about_loading">جارٍ التحميل…</string>
     <string name="about_licence_unreadable">تعذرت قراءة نص الترخيص.</string>
@@ -1431,12 +1425,8 @@
     <string name="brushes_import">استيراد الفرش</string>
     <string name="brushes_builtin">مدمجة</string>
     <string name="brushes_installed">المثبّتة</string>
-    <string name="brushes_none_installed">لم تُضف أي فرش بعد. استورد ملفات فرش أو أضف بعضها من المجتمع.</string>
+    <string name="brushes_none_installed">لم تتم إضافة أي فرش بعد. استورد ملفات فرش لإضافة بعضها.</string>
     <string name="brushes_formats">ملفات الفرش التي يمكنك استيرادها: Frey Motion (.ambrush)، وPhotoshop (.abr، أطراف الفرش المصورة)، وProcreate (.brush، .brushset)، وKrita (.kpp، .bundle)، وGIMP (.gbr، .gih، .vbr)، وMyPaint (.myb)، وأي صورة PNG أو JPEG أو WebP كطرف فرشاة.</string>
-    <string name="brushes_community_note">تُحمَّل فرش المجتمع من GitHub عبر الإنترنت. لا يُحمَّل أي شيء حتى تضغط على اتصال.</string>
-    <string name="brushes_community_empty">لا توجد فرش في المجتمع بعد.</string>
-    <string name="brushes_community_failed">تعذر تحميل فرش المجتمع. تحقق من الاتصال وحاول مرة أخرى.</string>
-    <string name="brushes_retry">إعادة المحاولة</string>
     <string name="brushes_remove_title">إزالة هذه الفرشاة؟</string>
     <string name="brushes_import_failed_title">تعذرت إضافة الفرش</string>
     <string name="brushes_import_some_failed_title">تعذرت إضافة بعض الفرش</string>
@@ -2775,7 +2765,7 @@
     <string name="preset_numbered">إعداد مسبق %1$s</string>
     <string name="recovery_your_project">مشروعك</string>
     <string name="caption_layer_name">تسمية توضيحية %1$s</string>
-    <string name="tier_needs_latest">يتطلب Android 13 (إصدار Latest)</string>
+    <string name="tier_needs_latest">يتطلب Android 13</string>
     <string name="tier_needs_vulkan">يتطلب هاتفًا يدعم رسومات Vulkan</string>
     <string name="unlock_title">هذا الهاتف غير مصمَّم لهذا</string>
     <string name="unlock_text">يتطلب ذلك قدرة أكبر مما يوفره هذا الهاتف أو هذه النسخة من التطبيق. قد يكون بطيئًا جدًا، أو يسخّن الهاتف، أو يفشل، أو يغلق التطبيق. هل تريد استخدامه على أي حال؟</string>
@@ -2783,8 +2773,8 @@
     <string name="feature_flow_high">التدفق البصري عالي</string>
     <string name="feature_ai_enhance">تحسين بالذكاء الاصطناعي</string>
     <string name="feature_best_cutout">إزالة الخلفية بالذكاء الاصطناعي 2.0</string>
-    <string name="about_version_compatible">الإصدار %1$s Compatible</string>
-    <string name="about_compatible_note">هذا إصدار Compatible لنظام Android 8 إلى 12. %1$s: تعمل هذه الميزات بأفضل شكل على Android 13 مع إصدار Latest، لذلك يسألك التطبيق هنا قبل كل استخدام.</string>
+    <string name="about_version_compatible">الإصدار %1$s (Android 8-12)</string>
+    <string name="about_compatible_note">هذا إصدار لنظام Android 8 إلى 12. %1$s: تعمل هذه الميزات بأفضل شكل على Android 13 مع إصدار ، لذلك يسألك التطبيق هنا قبل كل استخدام.</string>
     <string name="low_memory_title">ذاكرة منخفضة</string>
     <string name="low_memory_body">يمتلك هذا الهاتف ذاكرة بسعة %1$s GB. يعمل Frey Motion على أفضل وجه مع 3 GB أو أكثر: فقد تكون المشاريع الطويلة والفيديوهات الكبيرة والتأثيرات المتعددة بطيئة أو تتسبب في إغلاق التطبيق.</string>
     <string name="preview_cache_cancel_render">إيقاف تصيير المعاينة</string>
@@ -3175,7 +3165,6 @@
     <string name="desk_tutorial_page_note">جولات قصيرة في مشروع تدريبي. تبقى مشاريعك دون تغيير.</string>
     <string name="desk_welcome_title">مرحبًا بك في Frey Motion</string>
     <string name="desk_welcome_body">محرر مجاني للموشن جرافيك. اختر لغتك للبدء.</string>
-    <string name="desk_welcome_updates_title">ابقَ على اطلاع</string>
     <string name="desk_welcome_start">ابدأ</string>
     <string name="desk_camera_starting">جارٍ تشغيل الكاميرا…</string>
     <string name="desk_camera_none">لم يتم العثور على كاميرا. صِل واحدة ثم افتح هذه النافذة مرة أخرى.</string>
@@ -3571,15 +3560,6 @@
     <string name="community_effect_version">‏%1$s (الإصدار %2$d)</string>
     <string name="community_effects_included">التأثيرات المضمّنة</string>
     <string name="community_downloaded">تم التنزيل</string>
-    <string name="pack_update_title">‏%1$s لديه تحديث</string>
-    <plurals name="pack_update_body">
-        <item quantity="zero">‏%1$d تأثير جديد أو محدّث.</item>
-        <item quantity="one">‏%1$d تأثير جديد أو محدّث.</item>
-        <item quantity="two">‏%1$d تأثيران جديدان أو محدّثان.</item>
-        <item quantity="few">‏%1$d تأثيرات جديدة أو محدّثة.</item>
-        <item quantity="many">‏%1$d تأثيرًا جديدًا أو محدّثًا.</item>
-        <item quantity="other">‏%1$d تأثير جديد أو محدّث.</item>
-    </plurals>
     <string name="project_link_qr_failed">تعذّر الاستيراد</string>
     <string name="project_link_qr_files">الملفات</string>
     <string name="project_link_qr_found">رموز QR التي عُثر عليها: %1$d</string>
