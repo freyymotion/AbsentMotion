@@ -3333,14 +3333,9 @@
     <string name="added_effect_bundle_question">Dự án này có hiệu ứng: %1$s. Thêm chúng?</string>
     <string name="added_effect_open_without">Mở mà không có</string>
     <string name="added_effect_skipped">Không đọc được: %1$s</string>
-    <string name="added_effect_community_look">Tìm trong Cộng đồng</string>
-    <string name="added_effect_community_question">Dự án này dùng hiệu ứng bạn không có</string>
-    <string name="added_effect_community_pack">%1$s của %2$s (%3$s)</string>
-    <string name="added_effect_community_downloading">Đang tải %1$s…</string>
     <string name="added_effect_community_message">%1$s: %2$s</string>
     <string name="added_effect_community_unreachable">Không kết nối được Cộng đồng</string>
     <string name="added_effect_community_unavailable">Không còn nữa</string>
-    <string name="added_effect_community_update">Cập nhật AbsentMotion để có hiệu ứng này</string>
     <string name="added_effect_project_needs_update">Dự án này cần hiệu ứng đã cập nhật: %1$s.</string>
     <string name="added_effect_replaces_other">Thay thế hiệu ứng của %1$s</string>
     <string name="added_effect_badge">Hiệu ứng đã thêm</string>

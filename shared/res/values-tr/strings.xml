@@ -3376,14 +3376,9 @@
     <string name="added_effect_bundle_question">Bu proje efektler içeriyor: %1$s. Eklensin mi?</string>
     <string name="added_effect_open_without">Onlar olmadan aç</string>
     <string name="added_effect_skipped">Okunamadı: %1$s</string>
-    <string name="added_effect_community_look">Toplulukta ara</string>
-    <string name="added_effect_community_question">Bu proje sizde olmayan efektler kullanıyor</string>
-    <string name="added_effect_community_pack">%1$s, yapan: %2$s (%3$s)</string>
-    <string name="added_effect_community_downloading">%1$s indiriliyor…</string>
     <string name="added_effect_community_message">%1$s: %2$s</string>
     <string name="added_effect_community_unreachable">Topluluğa ulaşılamadı</string>
     <string name="added_effect_community_unavailable">Artık mevcut değil</string>
-    <string name="added_effect_community_update">Bu efekti almak için AbsentMotion\'ı güncelleyin</string>
     <string name="added_effect_project_needs_update">Bu proje güncellenmiş efektlere ihtiyaç duyuyor: %1$s.</string>
     <string name="added_effect_replaces_other">%1$s tarafından yapılan efektin yerini alır</string>
     <string name="added_effect_badge">Eklenen efekt</string>

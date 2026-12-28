@@ -3462,14 +3462,9 @@
     <string name="added_effect_bundle_question">У проєкті є ефекти: %1$s. Додати їх?</string>
     <string name="added_effect_open_without">Відкрити без них</string>
     <string name="added_effect_skipped">Не вдалося прочитати: %1$s</string>
-    <string name="added_effect_community_look">Пошукати в Спільноті</string>
-    <string name="added_effect_community_question">У проєкті є ефекти, яких у вас немає</string>
-    <string name="added_effect_community_pack">%1$s, автор: %2$s (%3$s)</string>
-    <string name="added_effect_community_downloading">Завантаження %1$s…</string>
     <string name="added_effect_community_message">%1$s: %2$s</string>
     <string name="added_effect_community_unreachable">Не вдалося під’єднатися до Спільноти</string>
     <string name="added_effect_community_unavailable">Більше недоступно</string>
-    <string name="added_effect_community_update">Оновіть AbsentMotion, щоб отримати цей ефект</string>
     <string name="added_effect_project_needs_update">Проєкту потрібні оновлені ефекти: %1$s.</string>
     <string name="added_effect_replaces_other">Замінює ефект автора %1$s</string>
     <string name="added_effect_badge">Доданий ефект</string>

@@ -3376,14 +3376,9 @@
     <string name="added_effect_bundle_question">اس پروجیکٹ میں ایفیکٹس ہیں: %1$s۔ انہیں شامل کریں؟</string>
     <string name="added_effect_open_without">ان کے بغیر کھولیں</string>
     <string name="added_effect_skipped">پڑھا نہیں جا سکا: %1$s</string>
-    <string name="added_effect_community_look">کمیونٹی میں تلاش کریں</string>
-    <string name="added_effect_community_question">یہ پروجیکٹ ایسے ایفیکٹس استعمال کرتا ہے جو آپ کے پاس نہیں</string>
-    <string name="added_effect_community_pack">‏%1$s از %2$s ‏(%3$s)</string>
-    <string name="added_effect_community_downloading">‏%1$s ڈاؤن لوڈ ہو رہا ہے…</string>
     <string name="added_effect_community_message">%1$s: %2$s</string>
     <string name="added_effect_community_unreachable">کمیونٹی تک رسائی نہیں ہو سکی</string>
     <string name="added_effect_community_unavailable">اب دستیاب نہیں</string>
-    <string name="added_effect_community_update">یہ ایفیکٹ حاصل کرنے کے لیے AbsentMotion اپ ڈیٹ کریں</string>
     <string name="added_effect_project_needs_update">اس پروجیکٹ کو اپ ڈیٹ شدہ ایفیکٹس چاہییں: %1$s۔</string>
     <string name="added_effect_replaces_other">‏%1$s کا ایفیکٹ بدل دیتا ہے</string>
     <string name="added_effect_badge">شامل کردہ ایفیکٹ</string>
