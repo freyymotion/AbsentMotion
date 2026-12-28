@@ -3376,14 +3376,9 @@
     <string name="added_effect_bundle_question">ఈ ప్రాజెక్ట్‌లో ఎఫెక్ట్‌లు ఉన్నాయి: %1$s. జోడించాలా?</string>
     <string name="added_effect_open_without">అవి లేకుండా తెరువు</string>
     <string name="added_effect_skipped">చదవలేకపోయాం: %1$s</string>
-    <string name="added_effect_community_look">కమ్యూనిటీలో చూడు</string>
-    <string name="added_effect_community_question">ఈ ప్రాజెక్ట్ మీ దగ్గర లేని ఎఫెక్ట్‌లు వాడుతుంది</string>
-    <string name="added_effect_community_pack">%1$s · తయారీ: %2$s (%3$s)</string>
-    <string name="added_effect_community_downloading">%1$s డౌన్‌లోడ్…</string>
     <string name="added_effect_community_message">%1$s: %2$s</string>
     <string name="added_effect_community_unreachable">కమ్యూనిటీని చేరలేకపోయాం</string>
     <string name="added_effect_community_unavailable">ఇక అందుబాటులో లేదు</string>
-    <string name="added_effect_community_update">ఈ ఎఫెక్ట్‌కు AbsentMotion అప్‌డేట్ చేయండి</string>
     <string name="added_effect_project_needs_update">ప్రాజెక్ట్‌కు అప్‌డేట్ ఎఫెక్ట్‌లు కావాలి: %1$s.</string>
     <string name="added_effect_replaces_other">%1$s చేసిన ఎఫెక్ట్‌ను మారుస్తుంది</string>
     <string name="added_effect_badge">జోడించిన ఎఫెక్ట్</string>

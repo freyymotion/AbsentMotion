@@ -3376,14 +3376,9 @@
     <string name="added_effect_bundle_question">இந்த ப்ராஜெக்டில் எஃபெக்ட்கள் உள்ளன: %1$s. சேர்க்கவா?</string>
     <string name="added_effect_open_without">அவை இன்றித் திற</string>
     <string name="added_effect_skipped">படிக்க முடியவில்லை: %1$s</string>
-    <string name="added_effect_community_look">கம்யூனிட்டியில் பார்</string>
-    <string name="added_effect_community_question">இந்த ப்ராஜெக்ட் உங்களிடம் இல்லாத எஃபெக்ட்களைப் பயன்படுத்துகிறது</string>
-    <string name="added_effect_community_pack">%2$s-ன் %1$s (%3$s)</string>
-    <string name="added_effect_community_downloading">%1$s பதிவிறங்குகிறது…</string>
     <string name="added_effect_community_message">%1$s: %2$s</string>
     <string name="added_effect_community_unreachable">கம்யூனிட்டியை அடைய முடியவில்லை</string>
     <string name="added_effect_community_unavailable">இனி கிடைக்காது</string>
-    <string name="added_effect_community_update">இந்த எஃபெக்ட் பெற AbsentMotion அப்டேட் செய்யவும்</string>
     <string name="added_effect_project_needs_update">இந்த ப்ராஜெக்டுக்கு அப்டேட் ஆன எஃபெக்ட்கள் தேவை: %1$s.</string>
     <string name="added_effect_replaces_other">%1$s-ன் எஃபெக்டை மாற்றும்</string>
     <string name="added_effect_badge">சேர்த்த எஃபெக்ட்</string>
