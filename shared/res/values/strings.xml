@@ -343,22 +343,17 @@
     <string name="settings_summary_tools">Choose and order the tools</string>
     <string name="settings_summary_help">Guides and the tutorial</string>
     <string name="settings_summary_advanced">Graphics, media engine and more</string>
-    <string name="update_check_on_open">Check for a new version each time the app opens</string>
-    <string name="update_check_note">It only asks GitHub for the latest version number.</string>
     <string name="update_check_now">Check for Update</string>
     <string name="update_available">Frey Motion %1$s is available</string>
     <string name="update_download">Download</string>
     <string name="update_later">Later</string>
     <string name="update_latest">You have the latest version</string>
     <string name="update_failed">Could not check, try again when you are online</string>
-    <string name="update_turn_on">Turn it on</string>
     <string name="update_not_now">Not now</string>
     <string name="update_outdated">This may be fixed in the newer version (installed %1$s, newest %2$s).</string>
     <string name="update_changelog">Changelog</string>
     <string name="whats_new_see">See what\'s new in %1$s</string>
     <string name="settings_whats_new">What\'s new</string>
-    <string name="settings_auto_check_on">Auto-check: On</string>
-    <string name="settings_auto_check_off">Auto-check: Off</string>
     <string name="update_open_failed">No app on this device can open the link.</string>
     <string name="update_download_update">Download update</string>
     <string name="update_installed">Installed version: %1$s</string>
@@ -740,13 +735,11 @@
     <string name="community_ask_button">Connect</string>
     <string name="community_too_new">Update Frey Motion to see the community library</string>
     <string name="community_filter_projects">Projects</string>
-    <string name="community_filter_presets">Presets</string>
     <string name="community_empty">Seems like there are no submissions yet</string>
     <string name="community_read_more">Read more</string>
     <string name="community_show_less">Show less</string>
     <string name="community_adding">Adding…</string>
     <string name="community_add">Add</string>
-    <string name="community_add_preset">Add to My Presets</string>
     <string name="community_added_preset">Added to My Presets</string>
     <string name="preset_share">Share to Community</string>
     <string name="preset_placeholder">Placeholder</string>
@@ -897,6 +890,7 @@
     <string name="backup_webdav_password">Password</string>
     <string name="backup_webdav_upload">Upload</string>
     <string name="backup_webdav_done">Uploaded to %1$s</string>
+    <string name="backup_webdav_http_warning">This address uses http, without encryption. Your backup and password will be sent unencrypted.</string>
     <string name="backup_backing_up_title">Backing up all projects</string>
     <string name="backup_result_title">Backup</string>
     <string name="backup_restore_result_title">Restore</string>
@@ -925,7 +919,7 @@
     </plurals>
     <string name="about_version">Version %1$s</string>
     <string name="about_licence_line">Free and open source, licensed under the Apache License 2.0.</string>
-    <string name="about_independent_note">AbsentMotion is an independent project. It is not affiliated with, endorsed by or sponsored by any other app maker; names of other products belong to their owners.</string>
+    <string name="about_independent_note">Frey Motion is an independent project. It is not affiliated with, endorsed by or sponsored by any other app maker; names of other products belong to their owners.</string>
     <string name="about_compatibility_note">Frey Motion can open scene XML files and .amproj packages exported from Alight Motion, and it exports scene XML in the same format. It saves its own packages as .absproj.</string>
     <string name="about_loading">Loading…</string>
     <string name="about_licence_unreadable">The license text could not be read.</string>
@@ -1387,12 +1381,8 @@
     <string name="brushes_import">Import brushes</string>
     <string name="brushes_builtin">Built-in</string>
     <string name="brushes_installed">Installed</string>
-    <string name="brushes_none_installed">No brushes added yet. Import brush files or add some from the Community.</string>
+    <string name="brushes_none_installed">No brushes added yet. Import brush files to add some.</string>
     <string name="brushes_formats">Brush files you can import: Frey Motion (.ambrush), Photoshop (.abr, picture tips), Procreate (.brush, .brushset), Krita (.kpp, .bundle), GIMP (.gbr, .gih, .vbr), MyPaint (.myb), and any PNG, JPEG or WebP picture as a brush tip.</string>
-    <string name="brushes_community_note">Community brushes are loaded from GitHub over the internet. Nothing is loaded until you press Connect.</string>
-    <string name="brushes_community_empty">No Community brushes yet.</string>
-    <string name="brushes_community_failed">Community brushes could not be loaded. Check the connection and try again.</string>
-    <string name="brushes_retry">Try again</string>
     <string name="brushes_remove_title">Remove this brush?</string>
     <string name="brushes_import_failed_title">Brushes could not be added</string>
     <string name="brushes_import_some_failed_title">Some brushes could not be added</string>
@@ -2680,7 +2670,7 @@
     <string name="preset_numbered">Preset %1$s</string>
     <string name="recovery_your_project">your project</string>
     <string name="caption_layer_name">Caption %1$s</string>
-    <string name="tier_needs_latest">Needs Android 13 (Latest version)</string>
+    <string name="tier_needs_latest">Needs Android 13</string>
     <string name="tier_needs_vulkan">Needs a phone with Vulkan graphics</string>
     <string name="unlock_title">This phone isn\'t made for this</string>
     <string name="unlock_text">It needs more power than this phone or this version of the app has. It may be very slow, make the phone hot, fail, or close the app. Use it anyway?</string>
@@ -2688,8 +2678,8 @@
     <string name="feature_flow_high">Optical flow High</string>
     <string name="feature_ai_enhance">AI Enhance</string>
     <string name="feature_best_cutout">AI background removal 2.0</string>
-    <string name="about_version_compatible">Version %1$s Compatible</string>
-    <string name="about_compatible_note">This is the Compatible version for Android 8 to 12. %1$s work best on Android 13 with the Latest version, so here the app asks before each use.</string>
+    <string name="about_version_compatible">Version %1$s (Android 8-12)</string>
+    <string name="about_compatible_note">This is the version for Android 8 to 12. %1$s work best on Android 13 with the version, so here the app asks before each use.</string>
     <string name="low_memory_title">Low memory</string>
     <string name="low_memory_body">This phone has %1$s GB of memory. Frey Motion works best with 3 GB or more: long projects, large videos and many effects can be slow or close the app.</string>
     <string name="preview_cache_cancel_render">Stop rendering the preview</string>
@@ -3056,7 +3046,6 @@
     <string name="desk_tutorial_page_note">Short tours in a practice project. Your own projects stay untouched.</string>
     <string name="desk_welcome_title">Welcome to Frey Motion</string>
     <string name="desk_welcome_body">A free editor for motion graphics. Pick your language to get started.</string>
-    <string name="desk_welcome_updates_title">Stay up to date</string>
     <string name="desk_welcome_start">Get started</string>
     <string name="desk_camera_starting">Starting the camera…</string>
     <string name="desk_camera_none">No camera was found. Connect one, then open this window again.</string>
@@ -3432,11 +3421,6 @@
     <string name="community_effect_version">%1$s (v%2$d)</string>
     <string name="community_effects_included">Effects included</string>
     <string name="community_downloaded">Downloaded</string>
-    <string name="pack_update_title">%1$s has an update</string>
-    <plurals name="pack_update_body">
-        <item quantity="one">%1$d new or updated effect.</item>
-        <item quantity="other">%1$d new or updated effects.</item>
-    </plurals>
     <string name="project_link_qr_failed">Could not import</string>
     <string name="project_link_qr_files">Files</string>
     <string name="project_link_qr_found">Found %1$d QR codes</string>

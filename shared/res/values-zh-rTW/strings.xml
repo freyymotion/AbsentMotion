@@ -341,22 +341,17 @@
     <string name="settings_summary_tools">選擇並排序工具</string>
     <string name="settings_summary_help">指南和教學</string>
     <string name="settings_summary_advanced">圖形、媒體引擎等</string>
-    <string name="update_check_on_open">每次開啟應用程式時檢查新版本</string>
-    <string name="update_check_note">只會向GitHub查詢最新版本號碼。</string>
     <string name="update_check_now">檢查更新</string>
     <string name="update_available">Frey Motion %1$s 已推出</string>
     <string name="update_download">下載</string>
     <string name="update_later">稍後</string>
     <string name="update_latest">你使用的是最新版本</string>
     <string name="update_failed">無法檢查，請連線後再試</string>
-    <string name="update_turn_on">開啟</string>
     <string name="update_not_now">現在不要</string>
     <string name="update_outdated">新版可能已修正此問題（已安裝 %1$s，最新版 %2$s）。</string>
     <string name="update_changelog">更新紀錄</string>
     <string name="whats_new_see">查看 %1$s 的新功能</string>
     <string name="settings_whats_new">新功能</string>
-    <string name="settings_auto_check_on">自動檢查：開啟</string>
-    <string name="settings_auto_check_off">自動檢查：關閉</string>
     <string name="update_open_failed">此裝置上沒有可開啟連結的應用程式。</string>
     <string name="update_download_update">下載更新</string>
     <string name="update_installed">已安裝版本： %1$s</string>
@@ -733,13 +728,11 @@
     <string name="community_ask_button">連線</string>
     <string name="community_too_new">請更新Frey Motion以查看社群資源庫</string>
     <string name="community_filter_projects">專案</string>
-    <string name="community_filter_presets">預設集</string>
     <string name="community_empty">看起來還沒有人投稿</string>
     <string name="community_read_more">閱讀更多</string>
     <string name="community_show_less">顯示較少</string>
     <string name="community_adding">正在新增…</string>
     <string name="community_add">新增</string>
-    <string name="community_add_preset">新增至我的預設集</string>
     <string name="community_added_preset">已新增至我的預設集</string>
     <string name="preset_share">分享到社群</string>
     <string name="preset_placeholder">預留圖</string>
@@ -890,6 +883,7 @@
     <string name="backup_webdav_password">密碼</string>
     <string name="backup_webdav_upload">上傳</string>
     <string name="backup_webdav_done">已上傳到 %1$s</string>
+    <string name="backup_webdav_http_warning">此地址使用 http，沒有加密。你的備份和密碼將以未加密方式傳送。</string>
     <string name="backup_backing_up_title">正在備份所有專案</string>
     <string name="backup_result_title">備份</string>
     <string name="backup_restore_result_title">還原</string>
@@ -915,7 +909,7 @@
     </plurals>
     <string name="about_version">版本 %1$s</string>
     <string name="about_licence_line">免費開放原始碼，採用Apache License 2.0授權。</string>
-    <string name="about_independent_note">AbsentMotion是獨立專案，與其他應用程式開發者無關，亦未獲其認可或贊助；其他產品名稱歸其所有者所有。</string>
+    <string name="about_independent_note">Frey Motion是獨立專案，與其他應用程式開發者無關，亦未獲其認可或贊助；其他產品名稱歸其所有者所有。</string>
     <string name="about_compatibility_note">Frey Motion可開啟從Alight Motion匯出的場景XML檔案和.amproj套件，也能以相同格式匯出場景XML。自身套件以.absproj格式儲存。</string>
     <string name="about_loading">載入中…</string>
     <string name="about_licence_unreadable">無法讀取授權條款。</string>
@@ -1351,12 +1345,8 @@
     <string name="brushes_import">匯入筆刷</string>
     <string name="brushes_builtin">內建</string>
     <string name="brushes_installed">已安裝</string>
-    <string name="brushes_none_installed">尚未新增任何筆刷。請匯入筆刷檔案，或從社群新增。</string>
+    <string name="brushes_none_installed">尚未新增筆刷。匯入筆刷檔案來新增。</string>
     <string name="brushes_formats">可匯入的筆刷檔案：Frey Motion（.ambrush）、Photoshop（.abr，圖片筆尖）、Procreate（.brush、.brushset）、Krita（.kpp、.bundle）、GIMP（.gbr、.gih、.vbr）、MyPaint（.myb），以及可作為筆尖的任何 PNG、JPEG 或 WebP 圖片。</string>
-    <string name="brushes_community_note">社群筆刷會透過網際網路從 GitHub 載入。在你按下「連線」之前不會載入任何內容。</string>
-    <string name="brushes_community_empty">社群目前沒有筆刷。</string>
-    <string name="brushes_community_failed">無法載入社群筆刷。請檢查網路連線後再試一次。</string>
-    <string name="brushes_retry">再試一次</string>
     <string name="brushes_remove_title">要移除此筆刷嗎？</string>
     <string name="brushes_import_failed_title">無法新增筆刷</string>
     <string name="brushes_import_some_failed_title">部分筆刷無法新增</string>
@@ -2610,7 +2600,7 @@
     <string name="preset_numbered">預設集 %1$s</string>
     <string name="recovery_your_project">您的專案</string>
     <string name="caption_layer_name">字幕 %1$s</string>
-    <string name="tier_needs_latest">需要Android 13（Latest版本）</string>
+    <string name="tier_needs_latest">需要Android 13</string>
     <string name="tier_needs_vulkan">需要支援Vulkan圖形的手機</string>
     <string name="unlock_title">這支手機不適合執行此功能</string>
     <string name="unlock_text">此功能需要的效能超出這支手機或此版本應用程式的能力。它可能會非常慢、讓手機發熱、執行失敗，或使應用程式關閉。仍要使用嗎？</string>
@@ -2618,8 +2608,8 @@
     <string name="feature_flow_high">光流：高</string>
     <string name="feature_ai_enhance">AI增強</string>
     <string name="feature_best_cutout">AI背景移除2.0</string>
-    <string name="about_version_compatible">版本 %1$s Compatible</string>
-    <string name="about_compatible_note">這是適用於Android 8至12的Compatible版本。%1$s：這些功能在Android 13上搭配Latest版本效果最好，因此此版本會在每次使用前先詢問。</string>
+    <string name="about_version_compatible">版本 %1$s (Android 8-12)</string>
+    <string name="about_compatible_note">這是適用於Android 8至12的版本。%1$s：這些功能在Android 13上搭配版本效果最好，因此此版本會在每次使用前先詢問。</string>
     <string name="low_memory_title">記憶體不足</string>
     <string name="low_memory_body">此手機有 %1$s GB記憶體。Frey Motion在3 GB以上的記憶體環境中運作最佳：長專案、大型影片及大量特效可能導致速度變慢或應用程式關閉。</string>
     <string name="preview_cache_cancel_render">停止預覽算圖</string>
@@ -2980,7 +2970,6 @@
     <string name="desk_tutorial_page_note">在練習專案中進行簡短導覽。你自己的專案不會受到影響。</string>
     <string name="desk_welcome_title">歡迎使用Frey Motion</string>
     <string name="desk_welcome_body">免費的動態圖像編輯器。選擇語言即可開始。</string>
-    <string name="desk_welcome_updates_title">掌握最新資訊</string>
     <string name="desk_welcome_start">開始使用</string>
     <string name="desk_camera_starting">正在啟動攝影機…</string>
     <string name="desk_camera_none">找不到攝影機。請連接攝影機，然後重新開啟此視窗。</string>
@@ -3351,10 +3340,6 @@
     <string name="community_effect_version">%1$s（v%2$d）</string>
     <string name="community_effects_included">包含的效果</string>
     <string name="community_downloaded">已下載</string>
-    <string name="pack_update_title">%1$s 有更新</string>
-    <plurals name="pack_update_body">
-        <item quantity="other">%1$d 個新增或更新的特效。</item>
-    </plurals>
     <string name="project_link_qr_failed">無法匯入</string>
     <string name="project_link_qr_files">檔案</string>
     <string name="project_link_qr_found">找到的 QR 碼：%1$d</string>
