@@ -325,8 +325,7 @@ fun HomeScreen(
                     onDelete = { deletingMany = picked },
                 ) else TopBar(onMenu = { scope.launch { drawer.open() } }, onSettings = { settingsOpen = true }, search, page, { search = it }, settings, onCustomizeTools = { customizingTools = true })
                 val fill = Modifier.weight(1f)
-                if (page == 3) CommunityTab(fill, engine, settings::importTheme) { onImportFile(Uri.fromFile(it)) }
-                else if (page == 2) ToolsTab(fill, store, settings, customizingTools, { customizingTools = it }, onImportLink = { onImportLink?.invoke() }) { id -> version++; onOpen(id) }
+                if (page == 2) ToolsTab(fill, store, settings, customizingTools, { customizingTools = it }, onImportLink = { onImportLink?.invoke() }) { id -> version++; onOpen(id) }
                 else if (page == 1) TemplatesTab(version + changes, onTemplate, onTemplateProject, fill, query, engine)
                 else if (tab == 2) Column(fill) {
                     Spacer(Modifier.height(if (wide) 8.dp else 24.dp))
@@ -468,14 +467,6 @@ private fun TopBar(onMenu: () -> Unit, onSettings: () -> Unit, search: String?, 
         Box(Modifier.align(Alignment.CenterStart).size(50.dp).clickable(onClick = onMenu), contentAlignment = Alignment.Center) {
             Icon(HomeIcons.Menu, stringResource(R.string.settings), Modifier.size(24.dp), tint = Am.Navy)
             HoldName(stringResource(R.string.settings))
-        }
-        AnimatedVisibility(
-            !searching,
-            Modifier.align(Alignment.CenterStart).padding(start = 50.dp),
-            enter = fadeIn(fade),
-            exit = fadeOut(fade),
-        ) {
-            ChangelogButton(settings)
         }
         AnimatedVisibility(
             !searching,

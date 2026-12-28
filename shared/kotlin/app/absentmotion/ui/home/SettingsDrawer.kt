@@ -132,7 +132,6 @@ fun SettingsDrawer(settings: AppSettings, drawer: androidx.compose.material3.Dra
         "shortcuts" -> HelpScreen("keyboard-shortcuts.html") { open = null }
         "about" -> AboutScreen() { open = null }
         "crash" -> CrashLogsScreen { open = null }
-        "whatsNew" -> CurrentWhatsNew(settings) { open = null }
     }
 }
 
@@ -160,7 +159,7 @@ internal fun DrawerCog(onClick: () -> Unit) {
 @Composable
 internal fun QuickItem(id: String, settings: AppSettings, onAdvanced: () -> Unit, onOpen: (String) -> Unit) {
     when (id) {
-        "app" -> AppCard(settings) { onOpen("whatsNew") }
+        "app" -> AppCard(settings)
         "advanced" -> LinkRow(stringResource(R.string.settings_advanced_open), onClick = onAdvanced)
         "language" -> LinkRow(stringResource(R.string.settings_language), currentLanguage(LocalContext.current).nativeName) { onOpen(id) }
         "help" -> Column(verticalArrangement = Arrangement.spacedBy(CardGap)) {
@@ -207,10 +206,9 @@ private fun QuickCard(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun AppCard(settings: AppSettings, onWhatsNew: () -> Unit) {
+private fun AppCard(settings: AppSettings) {
     val context = LocalContext.current
     val version = app.absentmotion.platform.appVersion().trim()
-    val notes = remember { WhatsNewNotes.currentName(context) != null }
     Column(Modifier.padding(horizontal = 6.dp).fillMaxWidth().clip(PanelShape).background(PanelColor).padding(start = 12.dp, end = 10.dp, top = 10.dp, bottom = 12.dp)) {
         Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
             Column(Modifier.widthIn(max = 140.dp).padding(end = 8.dp)) {

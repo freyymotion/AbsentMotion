@@ -3548,14 +3548,9 @@
     <string name="added_effect_bundle_question">يتضمن هذا المشروع تأثيرات: %1$s. هل تريد إضافتها؟</string>
     <string name="added_effect_open_without">افتح بدونها</string>
     <string name="added_effect_skipped">تعذّرت القراءة: %1$s</string>
-    <string name="added_effect_community_look">ابحث في المجتمع</string>
-    <string name="added_effect_community_question">يستخدم هذا المشروع تأثيرات ليست لديك</string>
-    <string name="added_effect_community_pack">‏%1$s من %2$s ‏(%3$s)</string>
-    <string name="added_effect_community_downloading">جارٍ تنزيل %1$s…</string>
     <string name="added_effect_community_message">%1$s: %2$s</string>
     <string name="added_effect_community_unreachable">تعذّر الوصول إلى المجتمع</string>
     <string name="added_effect_community_unavailable">لم يعد متاحًا</string>
-    <string name="added_effect_community_update">حدّث AbsentMotion للحصول على هذا التأثير</string>
     <string name="added_effect_project_needs_update">يحتاج هذا المشروع إلى تأثيرات محدّثة: %1$s.</string>
     <string name="added_effect_replaces_other">يستبدل التأثير الذي صنعه %1$s</string>
     <string name="added_effect_badge">تأثير مضاف</string>

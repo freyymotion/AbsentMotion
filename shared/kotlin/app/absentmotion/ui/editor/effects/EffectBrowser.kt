@@ -418,8 +418,6 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
     var category by remember { mutableStateOf<String?>(state.effectCategory ?: if (audio) "audio" else null) }
     var creator by remember { mutableStateOf<String?>(null) }
     var packCategory by remember { mutableStateOf<String?>(null) }
-    var askPack by remember { mutableStateOf<OfficialPackGroup?>(null) }
-    var openPack by remember { mutableStateOf<OfficialPackGroup?>(null) }
     val officialPacks = remember(context) { officialEffectPacks(context) }
     val officialGroups = remember(officialPacks) { officialPackGroups(officialPacks) }
     var searching by remember { mutableStateOf(false) }
@@ -690,21 +688,10 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
                     }
                 }
                 if (addedPage && creator == null) {
-                    val groupFolders = officialGroups.associate { group -> group.name to groupFolder(group, definitions) }
-                    val packTile: @Composable (OfficialPackGroup) -> Unit = { group ->
-                        val (folder, slugs) = groupFolders[group.name] ?: (null to emptyList())
-                        val shown = slugs.any { it in catalog.shownAddedCreators }
-                        val download = { if (app.absentmotion.ui.home.sessionAllowed) openPack = group else askPack = group }
-                        OfficialPackTile(group, 100f, slugs, shown, download) { if (folder != null) creator = folder else download() }
-                    }
-                    val (late, early) = officialGroups.partition { it.name in LatePacks }
-                    items(early, key = { "pack-${it.name}" }) { packTile(it) }
-                    val handledFolders = groupFolders.values.mapNotNullTo(HashSet()) { it.first }
-                    items(creatorTiles.filter { it.key !in handledFolders }, key = { "creator-${it.key}" }) { (slug, effects) ->
+                    items(creatorTiles, key = { "creator-${it.key}" }) { (slug, effects) ->
                         AddedCreatorTile(catalog, slug, creatorName(slug, effects), creatorPicture(effects, packCovers()), 100f) { creator = slug }
                     }
                     item(key = "add-effect") { AddEffectTile(100f, pickFile) }
-                    items(late, key = { "pack-${it.name}" }) { packTile(it) }
                     if (creators.isEmpty()) item(key = "added-empty", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) { AddedEffectsEmpty() }
                 }
                 items(actions, key = { "ai-${it.name}" }) { action -> AiTile(action, layer, ai) }
@@ -783,51 +770,6 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
             }
             detailPane()
         }
-        }
-    }
-    askPack?.let { pack ->
-        AppDialog(
-            onDismissRequest = { askPack = null },
-            title = { Text(stringResource(R.string.community_ask_title), color = Am.Navy) },
-            text = { Text(stringResource(R.string.community_ask_note), color = Am.HomeMid) },
-            confirmButton = { app.absentmotion.ui.home.DialogPill(stringResource(R.string.community_ask_button)) { app.absentmotion.ui.home.sessionAllowed = true; askPack = null; openPack = pack } },
-            dismissButton = { app.absentmotion.ui.home.DialogPill(stringResource(R.string.cancel), primary = false) { askPack = null } },
-            containerColor = Am.Card,
-        )
-    }
-    openPack?.let { group ->
-        val importer = LocalAddedEffectImport.current
-        val client = remember(context) { app.absentmotion.library.CommunityClient(context.cacheDir) }
-        val single = group.single
-        if (single != null) {
-            val live by androidx.compose.runtime.produceState(single, single.name) {
-                value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                    runCatching { client.index().items.firstOrNull { it.official && it.kind == single.kind && it.name == single.name } }.getOrNull()
-                }?.let { it.copy(cover = it.cover ?: single.cover) } ?: single
-            }
-            app.absentmotion.ui.home.CommunityItemSheet(
-                item = live, thumb = null, client = client, engine = { state.engine }, count = null, onDismiss = { openPack = null }, onImport = {},
-                onEffect = importer?.let { i -> { file -> scope.launch { i.pickCommunity(file, live) } } }, onPresetBundle = null,
-            )
-        } else {
-            val livePacks by androidx.compose.runtime.produceState(group.packs, group.name) {
-                value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                    val items = runCatching { client.index().items }.getOrNull().orEmpty()
-                    group.packs.map { fallback ->
-                        items.firstOrNull { it.official && it.kind == fallback.kind && it.name == fallback.name }
-                            ?.let { it.copy(cover = it.cover ?: fallback.cover) } ?: fallback
-                    }
-                }
-            }
-            app.absentmotion.ui.home.CommunityPackBundleSheet(
-                name = group.name,
-                title = group.title,
-                packs = livePacks,
-                client = client,
-                engine = { state.engine },
-                onDismiss = { openPack = null },
-                onBundle = importer?.let { i -> { files -> scope.launch { i.pickCommunityBundle(group.title, files) } } },
-            )
         }
     }
     AiVideoDialog(ai, state.scene)
@@ -1087,7 +1029,6 @@ internal fun officialEffectPacks(context: app.absentmotion.platform.Context): Li
 }.getOrDefault(emptyList())
 
 private val AePackNames = listOf("studio-fx", "compositor-fx", "classic-fx")
-internal val LatePacks = setOf("gold-motion-looks")
 
 private const val AeBundleName = "ae"
 private const val AeBundleTitle = "AE"
@@ -1122,41 +1063,6 @@ internal fun packSlug(pack: app.absentmotion.library.CommunityItem, definitions:
     val ids = pack.contents.mapTo(HashSet()) { AddedEffectPrefix + it.id }
     return definitions.firstOrNull { it.isAdded && it.id in ids }?.addedCreator
         ?: definitions.firstOrNull { it.isAdded && it.addedCreator == pack.name }?.addedCreator
-}
-
-@Composable
-private fun OfficialPackTile(group: OfficialPackGroup, width: Float, slugs: List<String>, shown: Boolean, onAdd: () -> Unit, onOpen: () -> Unit) {
-    val context = LocalContext.current
-    var menu by remember(group.name) { mutableStateOf(false) }
-    val logo by androidx.compose.runtime.produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, group.name) {
-        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            runCatching { context.assets.open("effect-packs/${group.name}.png").use { it.readBytes() } }.getOrNull()
-                ?.let { runCatching { app.absentmotion.platform.BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() }.getOrNull() }
-        }
-    }
-    val hold = { if (slugs.isNotEmpty()) menu = true }
-    Column(Modifier.width(width.dp).clip(RoundedCornerShape(6.dp)).hoverFill(6.dp, Am.Field).handCursor().rightClick(hold).combinedClickable(onClick = onOpen, onLongClick = hold).padding(5.dp),
-        horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.size((width - 7).dp).clip(RoundedCornerShape(5.dp)).background(RecommendedBg), Alignment.Center) {
-            logo?.let { androidx.compose.foundation.Image(it, group.title, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
-                ?: Icon(app.absentmotion.ui.home.HomeIcons.Folder, null, Modifier.size(30.dp), tint = Am.OnDark)
-            if (slugs.isNotEmpty()) {
-                Row(Modifier.align(Alignment.BottomEnd).padding(4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    val addLabel = stringResource(R.string.added_effect_add)
-                    Box(Modifier.size(24.dp).clip(RoundedCornerShape(4.dp)).background(RecommendedBg).clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = addLabel, onClick = onAdd)
-                        .semantics { contentDescription = addLabel }, Alignment.Center) {
-                        Icon(ChromeIcons.Plus, null, Modifier.size(16.dp), tint = Am.OnDark)
-                    }
-                    Box(Modifier.size(24.dp).clip(RoundedCornerShape(4.dp)).background(RecommendedBg), Alignment.Center) {
-                        Icon(app.absentmotion.ui.home.HomeIcons.Folder, null, Modifier.size(18.dp), tint = Am.OnDark)
-                    }
-                }
-                AddedCreatorMenu(slugs, shown, menu) { menu = false }
-            }
-        }
-        Text(group.title, Modifier.fillMaxWidth().padding(top = 4.dp), color = Am.OnDark, fontSize = if (deskLayout) 12.sp else 8.sp,
-            lineHeight = if (deskLayout) 14.sp else 9.sp, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
-    }
 }
 
 @Composable

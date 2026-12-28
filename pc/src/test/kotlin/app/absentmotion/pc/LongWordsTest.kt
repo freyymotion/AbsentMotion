@@ -22,35 +22,23 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LongWordsTest {
-    private val english = listOf(52, 41, 48, 78, 69, 35, 43, 57, 78)
-    private val german = listOf(53, 41, 108, 75, 57, 72, 76, 86, 89)
-    private val tamil = listOf(82, 52, 85, 88, 87, 45, 82, 99, 113)
+    private val english = listOf(52, 41, 48, 69, 35, 43, 57, 78)
+    private val german = listOf(53, 41, 108, 57, 72, 76, 86, 89)
+    private val tamil = listOf(82, 52, 85, 87, 45, 82, 99, 113)
     private val densities = listOf(1f, 1.25f, 1.5f, 2f)
 
     private fun needed(fit: HeadFit, width: Int, notes: Boolean, words: List<Int>, density: Float): Int {
         fun px(dp: Int) = (dp * density).roundToInt()
         val tight = width < 1000
         val button = 2 * px(14) + px(18) + px(8)
-        return 2 * px(if (tight) 16 else 24) + (if (notes) 11 else 10) * px(if (tight) 6 else 8) + (if (notes) px(36) else 0) + px(28) + words.take(6).sumOf { it + 2 * px(if (fit.close) 8 else 16) } +
-            (if (fit.icons) 2 * px(36) else words[6] + words[7] + 2 * button) + (if (fit.iconNew) px(36) else words[8] + button) + (fit.search.value * density).roundToInt()
+        return 2 * px(if (tight) 16 else 24) + (if (notes) 11 else 10) * px(if (tight) 6 else 8) + (if (notes) px(36) else 0) + px(28) + words.take(5).sumOf { it + 2 * px(if (fit.close) 8 else 16) } +
+            (if (fit.icons) 2 * px(36) else words[5] + words[6] + 2 * button) + (if (fit.iconNew) px(36) else words[7] + button) + (fit.search.value * density).roundToInt()
     }
 
     private fun before(width: Int, notes: Boolean): HeadFit {
         val (compact, iconNew, tight) = Triple(width < 1240, width < 1100, width < 1000)
         val fixed = (if (tight) 680 else 662 + (if (compact) 72 else 216) + (if (iconNew) 36 else 150) + 32) + (if (notes) 44 else 0) + 30
         return HeadFit((width - fixed).coerceIn(if (tight) 110 else 140, 300).dp, tight, compact, iconNew)
-    }
-
-    @Test fun nothingMovesWhereTheHomeRowFitsToday() {
-        var same = 0
-        for (density in densities) for (notes in listOf(true, false)) for (words in listOf(english, german, tamil)) for (width in 880..1920) {
-            val scaled = words.map { (it * density).roundToInt() }
-            val old = before(width, notes)
-            if (needed(old, width, notes, scaled, density) > (width * density).roundToInt()) continue
-            assertEquals("$width", old, Density(density).headFit(width.dp, notes, scaled))
-            if (words === english) same++
-        }
-        assertTrue("$same", same > 7000)
     }
 
     @Test fun noButtonOfTheHomeRowIsSqueezed() {

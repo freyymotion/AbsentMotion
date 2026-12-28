@@ -132,7 +132,7 @@ private val GridPad = 24.dp
 
 internal fun deskKey(letter: String): String = app.absentmotion.desk.ShortcutPlatform.commandKey + letter
 
-internal enum class DeskSection { Projects, Assets, Presets, Community, Templates, Tools }
+internal enum class DeskSection { Projects, Assets, Presets, Templates, Tools }
 
 @Composable
 internal fun DeskHome(
@@ -236,7 +236,6 @@ internal fun DeskHome(
                         DeskSection.Templates -> DeskTemplates(version + changes, query, onTemplate, onTemplateProject, engine)
                         DeskSection.Presets -> TemplatesTab(version + changes, onTemplate, onTemplateProject, Modifier.fillMaxSize(), query, engine, presetsOnly = true)
                         DeskSection.Tools -> ToolsTab(Modifier, store, settings, customizingTools, { customizingTools = it }, onImportLink = onImportLink) { id -> version++; onOpen(id) }
-                        DeskSection.Community -> CommunityTab(Modifier.fillMaxSize(), engine, settings::importTheme) { onImportFiles(listOf(Uri.fromFile(it))) }
                         else -> Column(Modifier.fillMaxSize()) {
                             if (app.absentmotion.platform.PlatformFeatures.desktop || settings.xmlUpload) HomeImportRow(
                                 assets, importToSection, Modifier.padding(start = GridPad, end = GridPad, top = 8.dp).then(WideCard), onImportLink, settings.vibration,
@@ -296,13 +295,11 @@ private fun DeskHeader(
     onNew: () -> Unit, onImport: () -> Unit, onSettings: () -> Unit, settings: AppSettings, onImportLink: () -> Unit,
 ) = SizedBox(Modifier.fillMaxWidth()) { maxWidth, _ ->
     val context = LocalContext.current
-    val notes = remember { WhatsNewNotes.currentName(context) != null }
-    var changelog by remember { mutableStateOf(false) }
     val words = HeadLabels.map { stringResource(it) }
     val style = androidx.compose.material3.LocalTextStyle.current.merge(androidx.compose.ui.text.TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Medium))
     val measurer = androidx.compose.ui.text.rememberTextMeasurer(HeadLabels.size)
     val density = androidx.compose.ui.platform.LocalDensity.current
-    val fit = remember(words, style, density, maxWidth, notes) { density.headFit(maxWidth, notes, words.map { measurer.measure(it, style, softWrap = false, maxLines = 1).size.width }) }
+    val fit = remember(words, style, density, maxWidth) { density.headFit(maxWidth, false, words.map { measurer.measure(it, style, softWrap = false, maxLines = 1).size.width }) }
     val compact = fit.icons
     val iconNew = fit.iconNew
     val tight = maxWidth < 1000.dp
@@ -312,15 +309,9 @@ private fun DeskHeader(
             DeskTab(stringResource(R.string.home_tab_projects), section == DeskSection.Projects, fit.close) { onSection(DeskSection.Projects) }
             DeskTab(stringResource(R.string.home_tab_assets), section == DeskSection.Assets, fit.close) { onSection(DeskSection.Assets) }
             DeskTab(stringResource(R.string.presets), section == DeskSection.Presets, fit.close) { onSection(DeskSection.Presets) }
-            DeskTab(stringResource(R.string.home_tab_community), section == DeskSection.Community, fit.close) { onSection(DeskSection.Community) }
             DeskTab(stringResource(R.string.home_tab_templates), section == DeskSection.Templates, fit.close) { onSection(DeskSection.Templates) }
             DeskTab(stringResource(R.string.home_tab_tools), section == DeskSection.Tools, fit.close) { onSection(DeskSection.Tools) }
             Spacer(Modifier.weight(1f))
-            if (notes) Hint(stringResource(R.string.update_changelog)) {
-                Box(Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).deskPress(10.dp).clickable(role = Role.Button) { changelog = true }, Alignment.Center) {
-                    ChangelogIcon(WhatsNewNotes.unseen(context, settings))
-                }
-            }
             SearchField(
                 search, onSearch, Modifier.width(searchWidth).height(36.dp),
                 hint = stringResource(if (searchWidth < 210.dp) R.string.home_search else if (templates) R.string.home_search_templates_hint else R.string.home_search_hint),
@@ -341,11 +332,10 @@ private fun DeskHeader(
             }
         }
     }
-    if (changelog) CurrentWhatsNew(settings) { changelog = false }
 }
 
 private val HeadLabels = listOf(
-    R.string.home_tab_projects, R.string.home_tab_assets, R.string.presets, R.string.home_tab_community, R.string.home_tab_templates, R.string.home_tab_tools,
+    R.string.home_tab_projects, R.string.home_tab_assets, R.string.presets, R.string.home_tab_templates, R.string.home_tab_tools,
     R.string.desk_import, R.string.settings, R.string.home_new_project,
 )
 
@@ -353,12 +343,12 @@ internal data class HeadFit(val search: Dp, val close: Boolean, val icons: Boole
 
 internal fun androidx.compose.ui.unit.Density.headFit(width: Dp, notes: Boolean, words: List<Int>): HeadFit {
     val tight = width < 1000.dp
-    val tabs = words.take(6)
+    val tabs = words.take(5)
     val button = 2 * 14.dp.roundToPx() + 18.dp.roundToPx() + 8.dp.roundToPx()
     val room = minOf(width, ContentMax).roundToPx() - 2 * (if (tight) 16.dp else GridPad).roundToPx() - (if (notes) 11 else 10) * (if (tight) 6.dp else 8.dp).roundToPx() -
         (if (notes) 36.dp.roundToPx() else 0) - 28.dp.roundToPx()
     fun left(close: Boolean, icons: Boolean, iconNew: Boolean) = room - tabs.sumOf { it + 2 * (if (close) 8.dp else 16.dp).roundToPx() } -
-        (if (icons) 2 * 36.dp.roundToPx() else words[6] + words[7] + 2 * button) - (if (iconNew) 36.dp.roundToPx() else words[8] + button)
+        (if (icons) 2 * 36.dp.roundToPx() else words[5] + words[6] + 2 * button) - (if (iconNew) 36.dp.roundToPx() else words[7] + button)
     val icons = width < 1240.dp
     val iconNew = width < 1100.dp
     val steps = listOf(HeadFit(0.dp, tight, icons, iconNew), HeadFit(0.dp, true, icons, iconNew), HeadFit(0.dp, true, true, iconNew), HeadFit(0.dp, true, true, true))

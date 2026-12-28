@@ -127,7 +127,6 @@ internal fun SettingsPage(settings: AppSettings, onRestored: () -> Unit, onClose
     var crashLogs by remember { mutableStateOf(false) }
     var language by remember { mutableStateOf(false) }
     var demoNote by remember { mutableStateOf(false) }
-    var whatsNew by remember { mutableStateOf(false) }
     var tools by remember { mutableStateOf(false) }
     val mainScroll = rememberScrollState()
     BackHandler { if (open != null) open = null else onClose() }
@@ -147,7 +146,7 @@ internal fun SettingsPage(settings: AppSettings, onRestored: () -> Unit, onClose
                         (slideInHorizontally(tween(300, easing = FastOutSlowInEasing)) { if (forward) it / 5 else -it / 5 } + fadeIn(tween(240, 60))) togetherWith
                             (slideOutHorizontally(tween(300, easing = FastOutSlowInEasing)) { if (forward) -it / 5 else it / 5 } + fadeOut(tween(160)))
                     }, label = "settings") { page ->
-                        if (page == null) Main(settings, mainScroll, ::choose, { whatsNew = true }, { about = true }, { crashLogs = true }, onClose)
+                        if (page == null) Main(settings, mainScroll, ::choose, { about = true }, { crashLogs = true }, onClose)
                         else Page(page, settings, onRestored, { help = true }, { demoNote = it }) { open = null }
                     }
                 }
@@ -158,7 +157,6 @@ internal fun SettingsPage(settings: AppSettings, onRestored: () -> Unit, onClose
         if (help) app.absentmotion.ui.editor.panels.NativeOverlayLayer { HelpScreen { help = false } }
         if (about) app.absentmotion.ui.editor.panels.NativeOverlayLayer { AboutScreen() { about = false } }
         if (crashLogs) app.absentmotion.ui.editor.panels.NativeOverlayLayer { CrashLogsScreen { crashLogs = false } }
-        if (whatsNew) CurrentWhatsNew(settings) { whatsNew = false }
         if (demoNote) AppDialog(
             onDismissRequest = { demoNote = false },
             title = { Text(stringResource(R.string.demo_mode_is_on), color = Am.Navy) },
@@ -228,7 +226,7 @@ private fun BubbleDivider() {
 
 @Composable
 private fun Main(
-    settings: AppSettings, scroll: ScrollState, onOpen: (SettingsSection) -> Unit, onWhatsNew: () -> Unit,
+    settings: AppSettings, scroll: ScrollState, onOpen: (SettingsSection) -> Unit,
     onAbout: () -> Unit, onCrashLogs: () -> Unit, onClose: () -> Unit,
 ) {
     val primarySections = listOf(
@@ -239,7 +237,7 @@ private fun Main(
     Column(Modifier.fillMaxSize()) {
         Header(stringResource(R.string.settings), scroll, onClose)
         Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 16.dp).padding(top = 8.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Appear(0) { AppCard(settings, onWhatsNew) }
+            Appear(0) { AppCard(settings) }
             Appear(1) { WideTile(SettingsSection.Customization, swatches = true) { onOpen(SettingsSection.Customization) } }
             Appear(2) {
                 SettingsBubble {
@@ -256,10 +254,9 @@ private fun Main(
 }
 
 @Composable
-private fun AppCard(settings: AppSettings, onWhatsNew: () -> Unit) {
+private fun AppCard(settings: AppSettings) {
     val context = LocalContext.current
     val version = app.absentmotion.platform.appVersion().trim()
-    val notes = remember { WhatsNewNotes.currentName(context) != null }
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Am.Card).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             AppLogo(56.dp)

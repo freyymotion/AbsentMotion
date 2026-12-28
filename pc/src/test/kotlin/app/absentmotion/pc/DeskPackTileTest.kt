@@ -32,7 +32,7 @@ import javax.imageio.ImageIO
 class DeskPackTileTest {
     @get:Rule val data = TemporaryFolder()
 
-    @Test fun theOfficialPacksAreSquareTilesWithTheirLogosAndNames() {
+    @Test fun officialPacksAreNotOfferedInMoreEffects() {
         val previousData = System.getProperty("am.data")
         System.setProperty("am.data", data.root.absolutePath)
         try {
@@ -44,18 +44,10 @@ class DeskPackTileTest {
                 runBlocking { app.openNow(app.store.create(scene)); app.engine.awaitEffects() }
                 runOnIdle { app.editor!!.selectedId = 1; app.editor!!.effectBrowserOpen = true }
                 onNodeWithText(Strings.get(R.string.added_effect_category)).performClick()
-                val packs = listOf("Toji Motion", "Ultra Motion", "AE")
-                packs.forEach { onNodeWithText(it).assertIsDisplayed() }
-                assertTrue(onAllNodesWithText("AE Studio").fetchSemanticsNodes().isEmpty())
-                assertTrue(onAllNodesWithText("AE Compositor").fetchSemanticsNodes().isEmpty())
-                assertTrue(onAllNodesWithText("AE Classic").fetchSemanticsNodes().isEmpty())
-                waitUntil(timeoutMillis = 5_000) { packs.all { onAllNodesWithContentDescription(it).fetchSemanticsNodes().isNotEmpty() } }
-                File("build/shots").mkdirs()
-                ImageIO.write(onAllNodes(isRoot()).onFirst().captureToImage().toAwtImage(), "png", File("build/shots/pack-tile.png"))
-                packs.forEach { name ->
-                    val logos = onAllNodesWithContentDescription(name, useUnmergedTree = true).fetchSemanticsNodes().map { it.boundsInRoot }
-                    assertTrue("$name square tile $logos", logos.any { kotlin.math.abs(it.width - it.height) < 2f && it.width > 60f })
+                listOf("Toji Motion", "Ultra Motion", "AE", "Gold Looks").forEach {
+                    assertTrue(it, onAllNodesWithText(it).fetchSemanticsNodes().isEmpty())
                 }
+                onNodeWithText(Strings.get(R.string.added_effect_card)).assertIsDisplayed()
             }
         } finally {
             if (previousData == null) System.clearProperty("am.data") else System.setProperty("am.data", previousData)
