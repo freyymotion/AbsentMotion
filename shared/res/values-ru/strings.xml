@@ -2952,7 +2952,6 @@
     <string name="tools_downloader_intro">Скачивает видео и картинки из YouTube, Instagram, TikTok и других соцсетей прямо в галерею. Нужно один раз загрузить дополнение на %1$d МБ.</string>
     <string name="tools_downloader_intro_plain">Скачивает видео и фото из YouTube, Instagram, TikTok и других соцсетей. Нужно один раз загрузить дополнение размером %1$d MB.</string>
     <string name="tools_download_progress">Загрузка %1$d%%</string>
-    <string name="tools_more">В будущих обновлениях появятся новые инструменты...</string>
     <string name="tools_suggestions">Есть предложения по инструментам? Поделитесь ими на %1$s, через %2$s или в %3$s!</string>
     <string name="tools_github">GitHub</string>
     <string name="tools_form">форму</string>

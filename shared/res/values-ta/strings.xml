@@ -2874,7 +2874,6 @@
     <string name="tools_downloader_intro">YouTube, Instagram, TikTok, பிற சோஷியல் மீடியாவிலிருந்து வீடியோ, படங்களை நேராகக் கேலரிக்குப் பதிவிறக்கும். ஒருமுறை %1$d MB ஆட்-ஆன் தேவை.</string>
     <string name="tools_downloader_intro_plain">YouTube, Instagram, TikTok, பிற சோஷியல் மீடியாவிலிருந்து வீடியோ, படங்களைப் பதிவிறக்கும். ஒருமுறை %1$d MB ஆட்-ஆன் தேவை.</string>
     <string name="tools_download_progress">பதிவிறங்குகிறது %1$d%%</string>
-    <string name="tools_more">எதிர்கால அப்டேட்களில் மேலும் டூல்கள் வரும்...</string>
     <string name="tools_suggestions">டூல் பரிந்துரை உள்ளதா? %1$s, %2$s அல்லது %3$s-ல் சொல்லுங்கள்!</string>
     <string name="tools_github">GitHub</string>
     <string name="tools_form">படிவம்</string>

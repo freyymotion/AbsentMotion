@@ -2913,7 +2913,6 @@
     <string name="tools_downloader_intro">Descarcă videoclipuri și poze de pe YouTube, Instagram, TikTok și alte rețele direct în galeria ta. Are nevoie o singură dată de un modul de %1$d MB.</string>
     <string name="tools_downloader_intro_plain">Descarcă videoclipuri și poze de pe YouTube, Instagram, TikTok și alte rețele. Are nevoie o singură dată de un modul de %1$d MB.</string>
     <string name="tools_download_progress">Se descarcă %1$d%%</string>
-    <string name="tools_more">Mai multe unelte vor apărea în actualizările viitoare...</string>
     <string name="tools_suggestions">Ai sugestii de unelte? Lasă-le pe %1$s, %2$s sau %3$s!</string>
     <string name="tools_github">GitHub</string>
     <string name="tools_form">formular</string>

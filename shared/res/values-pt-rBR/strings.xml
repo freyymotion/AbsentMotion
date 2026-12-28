@@ -934,7 +934,7 @@
     <string name="about_version">Versão %1$s</string>
     <string name="about_licence_line">Gratuito e de código aberto, licenciado sob a Licença Apache 2.0.</string>
     <string name="about_independent_note">O AbsentMotion é um projeto independente. Não tem vínculo, apoio nem patrocínio de qualquer outro criador de apps; os nomes de outros produtos pertencem aos seus donos.</string>
-    <string name="about_compatibility_note">O AbsentMotion abre arquivos de cena XML e pacotes .amproj exportados do Alight Motion e exporta cenas XML no mesmo formato. Ele salva os próprios pacotes como .absproj.</string>
+    <string name="about_compatibility_note">O Frey Motion abre arquivos de cena XML e pacotes .amproj exportados do Alight Motion e exporta cenas XML no mesmo formato. Ele salva os próprios pacotes como .absproj.</string>
     <string name="about_loading">Carregando…</string>
     <string name="about_licence_unreadable">Não foi possível ler o texto da licença.</string>
     <string name="template_use_title">Usar modelo</string>
@@ -2913,7 +2913,6 @@
     <string name="tools_downloader_intro">Baixa vídeos e imagens do YouTube, Instagram, TikTok e outras redes sociais direto para a sua galeria. Precisa de um complemento de %1$d MB, baixado uma única vez.</string>
     <string name="tools_downloader_intro_plain">Baixa vídeos e imagens do YouTube, Instagram, TikTok e outras redes sociais. Precisa de um complemento de %1$d MB, baixado uma única vez.</string>
     <string name="tools_download_progress">Baixando %1$d%%</string>
-    <string name="tools_more">Mais ferramentas chegarão em futuras atualizações...</string>
     <string name="tools_suggestions">Tem alguma sugestão de ferramenta? Deixe em %1$s, no %2$s ou no %3$s!</string>
     <string name="tools_github">GitHub</string>
     <string name="tools_form">formulário</string>
@@ -2962,7 +2961,7 @@
     <string name="desk_custom">Personalizado</string>
     <string name="desk_create_project">Criar projeto</string>
     <string name="desk_create_asset">Criar recurso</string>
-    <string name="desk_updates">Atualizações</string>
+    <string name="desk_updates">Versão</string>
     <string name="desk_language_note">Escolha o idioma do app.</string>
     <string name="desk_language_restart">Reinicie o Frey Motion para usar o novo idioma.</string>
     <string name="desk_menu">Menu</string>

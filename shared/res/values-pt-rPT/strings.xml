@@ -2913,7 +2913,6 @@
     <string name="tools_downloader_intro">Transfere vídeos e imagens do YouTube, Instagram, TikTok e outras redes sociais diretamente para a galeria. Precisa de um extra de %1$d MB, transferido uma vez.</string>
     <string name="tools_downloader_intro_plain">Transfere vídeos e imagens do YouTube, Instagram, TikTok e outras redes sociais. Precisa de um extra de %1$d MB, transferido uma vez.</string>
     <string name="tools_download_progress">A transferir %1$d%%</string>
-    <string name="tools_more">Vão aparecer mais ferramentas em futuras atualizações...</string>
     <string name="tools_suggestions">Tem sugestões de ferramentas? Deixe-as no %1$s, no %2$s ou no %3$s!</string>
     <string name="tools_github">GitHub</string>
     <string name="tools_form">formulário</string>
