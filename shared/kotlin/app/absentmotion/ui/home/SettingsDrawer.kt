@@ -129,7 +129,6 @@ fun SettingsDrawer(settings: AppSettings, drawer: androidx.compose.material3.Dra
     when (open) {
         "language" -> LanguageDialog { open = null }
         "help" -> HelpScreen { open = null }
-        "shortcuts" -> HelpScreen("keyboard-shortcuts.html") { open = null }
         "about" -> AboutScreen() { open = null }
         "crash" -> CrashLogsScreen { open = null }
     }
@@ -164,7 +163,6 @@ internal fun QuickItem(id: String, settings: AppSettings, onAdvanced: () -> Unit
         "language" -> LinkRow(stringResource(R.string.settings_language), currentLanguage(LocalContext.current).nativeName) { onOpen(id) }
         "help" -> Column(verticalArrangement = Arrangement.spacedBy(CardGap)) {
             LinkRow(stringResource(R.string.settings_help)) { onOpen(id) }
-            if (app.absentmotion.ui.adaptive.DeskLayout.keyboard) LinkRow(stringResource(R.string.desk_shortcuts)) { onOpen("shortcuts") }
         }
         "tutorial" -> app.absentmotion.ui.tutorial.TutorialRows(settings)
         "about" -> LinkRow(stringResource(R.string.settings_about)) { onOpen(id) }
