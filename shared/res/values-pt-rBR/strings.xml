@@ -97,7 +97,7 @@
     <string name="template">Modelo</string>
     <string name="one_absproj_package_with_the_project">Um pacote .absproj com o projeto e as mídias originais usadas por ele, salvo em Documents/AbsentMotion ou na pasta de pacotes. Guarde-o como backup ou mova o projeto para outro celular.</string>
     <string name="project_bundle">Pacote do projeto</string>
-    <string name="bundle_community">Pacote da comunidade</string>
+    <string name="bundle_community">Pacote local</string>
     <string name="bundle_community_note">Adiciona um título, uma miniatura do projeto, uma descrição, tags e seu nome para compartilhar com a comunidade.</string>
     <string name="community_thumbnail">Miniatura</string>
     <string name="community_choose_thumbnail">Escolher miniatura</string>
