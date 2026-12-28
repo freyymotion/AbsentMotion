@@ -109,8 +109,6 @@ import app.absentmotion.ui.home.DeskModal
 import app.absentmotion.ui.home.DeskMessage
 import app.absentmotion.ui.home.DeskSettings
 import app.absentmotion.ui.home.SettingsPage
-import app.absentmotion.ui.home.UpdateDialog
-import app.absentmotion.ui.home.PackUpdateAlert
 import app.absentmotion.ui.home.OpeningOverlay
 import app.absentmotion.library.ProjectLinkImportFailure
 import app.absentmotion.ui.home.LocalImportLink
@@ -656,7 +654,6 @@ private fun DeskContent(app: DeskAppState, scale: Float) {
             { picked()?.let { MediaPicks.addSounds(it) } },
         ) { app.editor?.projectId }
     }
-    LaunchedEffect(Unit) { if (app.settings.autoUpdateCheck) Updates.atStart(app.context, app.settings) }
     LaunchedEffect(Unit) { app.startup() }
     LaunchedEffect(Unit) {
         DeviceSend.importer = { file -> app.importFiles(listOf(Uri.fromFile(file)), quiet = true) }
@@ -697,7 +694,7 @@ private fun DeskContent(app: DeskAppState, scale: Float) {
             if (open != null) DeskTopBar(open, { scope.launch { app.closeEditor() } }, menu)
             else {
                 menu()
-                Text("AbsentMotion", Modifier.padding(start = 8.dp), color = if (barColor.luminance() > .5f) Am.Navy else Am.OnDark, fontSize = 15.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, maxLines = 1, softWrap = false)
+                Text("Frey Motion", Modifier.padding(start = 8.dp), color = if (barColor.luminance() > .5f) Am.Navy else Am.OnDark, fontSize = 15.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, maxLines = 1, softWrap = false)
             }
         }
     }
@@ -791,8 +788,6 @@ private fun DeskContent(app: DeskAppState, scale: Float) {
             }
             if (app.saveFailed && open != null) DeskSaveFailed(app)
             if (app.quitAsk) DeskQuitAsk(app)
-            if (first == null && whatsNew == null) PackUpdateAlert(app.settings) { app.engine }
-            if (first == null && whatsNew == null || Updater.step != DeskStep.Idle && !Updater.hidden) UpdateDialog(app::requestQuit)
             ToastHost(Modifier.align(Alignment.BottomCenter))
             if (open?.exportOpen != true && app.exportingFromList == null && PresetSharing.preset == null) DeskExportPill(Modifier.align(Alignment.BottomEnd).padding(end = 20.dp, bottom = 20.dp))
         }

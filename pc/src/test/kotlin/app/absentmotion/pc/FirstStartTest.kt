@@ -108,11 +108,10 @@ class FirstStartTest {
             assertEquals(cards, names.map { onNodeWithText(Strings.get(it.first)).getBoundsInRoot() })
         }
         assertFalse(AppSettings(Context()).lookChosen)
-        onNodeWithText(Strings.get(R.string.action_continue)).performClick()
+        onNodeWithText(Strings.get(R.string.desk_welcome_start)).performClick()
         waitForIdle()
         assertTrue(AppSettings(Context()).lookChosen)
-        onNodeWithText(Strings.get(R.string.desk_welcome_updates_title)).assertExists()
-        assertFalse(done)
+        assertTrue(done)
     }
 
     private fun seen(picture: BufferedImage, paper: BufferedImage, where: List<Int>): Double =
@@ -152,8 +151,6 @@ class FirstStartTest {
         val settings = AppSettings(Context())
         setContent { DeskOnboarding(settings, FirstRun(OnboardingStep.Language)) {} }
         fades("language-look") { onNodeWithText(Strings.get(R.string.action_continue)).performClick() }
-        fades("look-updates") { onNodeWithText(Strings.get(R.string.action_continue)).performClick() }
-        fades("updates-look") { onNodeWithText(Strings.get(R.string.topbar_back)).performClick() }
     }
 
     @Test fun thePagesFadeOnPhones() = runSkikoComposeUiTest(size = Size(360f, 716f)) {
@@ -170,10 +167,10 @@ class FirstStartTest {
         Tutorial.offerDismissed = true
         runSkikoComposeUiTest(size = Size(1024f, 700f)) {
             setContent { DeskApp(app) }
-            onNodeWithText(Strings.get(R.string.desk_welcome_updates_title)).assertExists()
-            fades("updates-home") { onNodeWithText(Strings.get(R.string.desk_welcome_start)).performClick() }
+            onNodeWithText(Strings.get(R.string.theme_select)).assertExists()
+            fades("look-home") { onNodeWithText(Strings.get(R.string.desk_welcome_start)).performClick() }
             assertEquals(ONBOARDING_DONE, app.settings.onboarding)
-            onNodeWithText(Strings.get(R.string.desk_welcome_updates_title)).assertDoesNotExist()
+            onNodeWithText(Strings.get(R.string.theme_select)).assertDoesNotExist()
             onNodeWithText(Strings.get(R.string.home_tab_projects)).assertExists()
         }
     }

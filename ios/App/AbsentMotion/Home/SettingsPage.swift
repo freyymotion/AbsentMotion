@@ -83,8 +83,6 @@ struct SettingsMain: View {
     let about: () -> Void
     let crashLogs: () -> Void
     let close: () -> Void
-    @State private var links = ReportLinks.companion.stored(context: Desk.shared.context)
-    @Environment(\.openURL) private var openURL
 
     private let primary: [SettingsSection] = [.editor, .playback, .projects, .ai, .backup, .tools, .language, .help, .advanced]
 
@@ -105,17 +103,10 @@ struct SettingsMain: View {
                 .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 28)
             }
         }
-        .modifier(FreshLinks(links: $links))
     }
 
     private var support: some View {
         SettingsBubble {
-            SupportRow(name: "flag", text: tr(R.settings_report_issue), tint: Color(argb: Int32(bitPattern: 0xFFE5484D))) { openLink(links.form, openURL) }
-            BubbleDivider()
-            SupportRow(name: "bulb", text: tr(R.settings_suggest_feature), tint: Color(argb: Int32(bitPattern: 0xFFE0A100))) { openLink(links.feature, openURL) }
-            BubbleDivider()
-            SupportRow(name: "chat", text: tr(R.join_discord), tint: Color(argb: Int32(bitPattern: 0xFF5865F2))) { openLink(links.discord, openURL) }
-            BubbleDivider()
             SupportRow(name: "alert", text: tr(R.crash_logs), tint: Color(argb: Int32(bitPattern: 0xFF8A8F98)), action: crashLogs)
             BubbleDivider()
             SupportRow(name: "info", text: tr(R.settings_about), tint: Color(argb: Int32(bitPattern: 0xFF8A8F98)), value: IosPlatformKt.appVersion().trimmingCharacters(in: .whitespacesAndNewlines), action: about)
@@ -202,14 +193,15 @@ struct MainAppCard: View {
             HStack(spacing: 14) {
                 AppLogo(size: 56)
                 VStack(alignment: .leading, spacing: 0) {
-                    label("AbsentMotion", 19, Am.HomeInk, .semibold)
+                    label("Frey Motion", 19, Am.HomeInk, .semibold)
                     if !version.isEmpty { label(tr(R.about_version, isolated(version, direction)), 14, Am.HomeDim) }
                 }
                 .wide(.leading)
             }
-            HStack(spacing: 10) {
-                CardButton(text: tr(R.update_check_now), primary: true, busy: Updates.shared.checking) { Updates.shared.check(context: Desk.shared.context, settings: settings, manual: true) }
-                if notes { CardButton(text: tr(R.settings_whats_new), primary: false, busy: false, action: whatsNew) }
+            if notes {
+                HStack(spacing: 10) {
+                    CardButton(text: tr(R.settings_whats_new), primary: false, busy: false, action: whatsNew)
+                }
             }
         }
         .padding(16).background(Am.Card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
@@ -301,7 +293,6 @@ struct SettingsSectionPage: View {
     }
 
     @ViewBuilder private var advanced: some View {
-        bubble(1, 4) { PrefSwitch(tr(R.update_check_on_open), settings.autoUpdateCheck) { settings.chooseUpdates(on: $0) } }
         bubble(2, 6) { PlaybackAdvancedRows(settings: settings) }
         if settings.demoModeShown || (host.gpuAvailable && host.gpuKnown) {
             bubble(3, 4) {

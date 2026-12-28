@@ -15,7 +15,6 @@ import app.absentmotion.editor.EditorState
 import app.absentmotion.i18n.AppText
 import app.absentmotion.ui.editor.MediaPicks
 import app.absentmotion.ui.home.HomeChrome
-import app.absentmotion.ui.home.Updates
 import java.io.File
 
 enum class MenuPage { Settings, Help, Shortcuts, About, CrashLogs }
@@ -33,7 +32,6 @@ class IosMenu(private val app: IosAppState, private val upload: () -> Unit) : De
     override fun importLink() { app.projectLinkInput = "" }
     override fun closeProject() = app.leave()
     override fun openHelp() { app.menuPage = MenuPage.Help }
-    override fun checkForUpdate() = Updates.check(context, app.settings, manual = true)
     override fun openShortcuts() { app.menuPage = MenuPage.Shortcuts }
     override fun openAbout() { app.menuPage = MenuPage.About }
     override fun openCrashLogs() { app.menuPage = MenuPage.CrashLogs }

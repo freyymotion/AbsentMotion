@@ -190,7 +190,6 @@ private struct Questions: View {
                 DialogPill(tr(R.home_save_failed_retry)) { retry() }
             }
         }
-        .modifier(UpdateNews(app: app, on: app.firstRun == nil && app.whatsNew == nil))
     }
 
     private func retry() {
@@ -252,37 +251,6 @@ private struct SharedFilesDialog: View {
     }
 }
 
-private struct UpdateNews: ViewModifier {
-    let app: IosAppState
-    let on: Bool
-    @Environment(\.openURL) private var openURL
-
-    func body(content: Content) -> some View {
-        content
-            .onChange(of: on && app.settings.autoUpdateCheck, initial: true) { _, check in if check { Updates.shared.atStart(context: app.context, settings: app.settings); app.findPackUpdate() } }
-            .layer(on && app.editor == nil && !app.settings.updatesAsked && app.recovered == nil && app.crashed == nil && app.sharedFiles.isEmpty && !HomeChrome.shared.covered) {
-                AppDialog(tr(R.update_check_on_open), tr(R.update_check_note)) {
-                    DialogPill(tr(R.update_not_now), primary: false) { app.settings.chooseUpdates(on: false) }
-                    DialogPill(tr(R.update_turn_on)) { app.settings.chooseUpdates(on: true) }
-                }
-            }
-            .layer(on ? Updates.shared.answer : nil) { answer in
-                let close = { Updates.shared.answer = nil }
-                if let newer = HomeHostKt.newerVersion(answer: answer) {
-                    AppDialog(tr(R.update_available, newer), tr(R.update_ios_body), cancel: close) {
-                        DialogPill(tr(R.update_later), primary: false, action: close)
-                        DialogPill(tr(R.update_open_website)) { close(); openURL(URL(string: "https://absentmotion.com/")!) }
-                    }
-                } else { AppDialog(tr(answer is UpdateAnswerLatest ? R.update_latest : R.update_failed), cancel: close) { DialogPill(tr(R.ok), action: close) } }
-            }
-            .layer(on && Updates.shared.answer == nil ? app.packUpdate : nil) { found in
-                AppDialog(tr(R.pack_update_title, found.item.title), trn(P.pack_update_body, Int32(found.changed.count), found.changed.count), cancel: { app.packUpdate = nil }) {
-                    DialogPill(tr(R.update_later), primary: false) { app.answerPackUpdate(found: found, update: false) }
-                    DialogPill(tr(R.added_effect_update)) { app.answerPackUpdate(found: found, update: true) }
-                }
-            }
-    }
-}
 
 private struct OpeningOverlay: View {
     @State private var step = 0

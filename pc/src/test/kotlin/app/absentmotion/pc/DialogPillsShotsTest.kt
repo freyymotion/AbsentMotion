@@ -14,14 +14,12 @@ import androidx.compose.ui.test.*
 import app.absentmotion.R
 import app.absentmotion.Risk
 import app.absentmotion.RiskAsk
-import app.absentmotion.desk.DeskAppState
 import app.absentmotion.i18n.UiText
 import app.absentmotion.ui.RiskDialog
 import app.absentmotion.ui.home.ClosedDialog
 import app.absentmotion.ui.home.DialogPill
 import app.absentmotion.ui.home.OpenFailedDialog
 import app.absentmotion.ui.home.Outdated
-import app.absentmotion.ui.home.UpdateAskDialog
 import app.absentmotion.ui.theme.Am
 import app.absentmotion.ui.theme.Palette
 import java.io.File
@@ -64,11 +62,6 @@ class DialogPillsShotsTest {
 
     @Test fun openFailedWithReportAndDownload() {
         each("open-failed") { OpenFailedDialog({}, Outdated("5.2.2", "5.2.3", "https://example.com")) {} }
-    }
-
-    @Test fun updateQuestion() {
-        val app = DeskAppState()
-        each("update-ask") { UpdateAskDialog(app.settings) }
     }
 
     @Test fun editorRiskAndLongLabels() {

@@ -34,10 +34,10 @@ struct HomeBar: View {
     private var tabs: some View {
         HStack(spacing: 0) {
             item(0, R.home_tab_projects, HomeIcons.shared.ProjectsTab, HomeIcons.shared.ProjectsTabOff)
-            item(3, R.home_tab_community, HomeIcons.shared.CommunityTabOn, HomeIcons.shared.CommunityTab)
-            Color.clear.frame(width: gap)
             item(1, R.home_tab_templates, HomeIcons.shared.TemplatesTabOn, HomeIcons.shared.TemplatesTab)
+            Color.clear.frame(width: gap)
             item(2, R.home_tab_tools, HomeIcons.shared.ToolsTabOn, HomeIcons.shared.ToolsTab)
+            Color.clear.fill()
         }
         .frame(height: 62).onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         .contentShape(Rectangle()).simultaneousGesture(slide)

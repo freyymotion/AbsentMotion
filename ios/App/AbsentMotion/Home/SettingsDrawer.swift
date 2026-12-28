@@ -99,23 +99,17 @@ struct DrawerAppCard: View {
 
     var body: some View {
         let version = IosPlatformKt.appVersion().trimmingCharacters(in: .whitespacesAndNewlines)
-        let on = settings.autoUpdateCheck
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 0) {
                 VStack(alignment: .leading, spacing: 0) {
-                    label("AbsentMotion", 15, Am.HomeInk, .bold).lineLimit(1)
+                    label("Frey Motion", 15, Am.HomeInk, .bold).lineLimit(1)
                     if !version.isEmpty { label(tr(R.about_version, isolated(version, direction)), 12, Am.HomeMid).lineLimit(1) }
                 }
                 .frame(maxWidth: 140, alignment: .leading).padding(.trailing, 8)
                 Spacer(minLength: 0)
-                Pill(text: tr(R.update_check_now), fill: Am.Navy, ink: Am.OnNavy, padding: 12, busy: Updates.shared.checking) {
-                    Updates.shared.check(context: Desk.shared.context, settings: settings, manual: true)
-                }
             }
             HStack(spacing: 8) {
                 if notes { Pill(text: tr(R.settings_whats_new), fill: Am.Card, ink: Am.HomeInk, action: whatsNew) }
-                Pill(text: tr(on ? R.settings_auto_check_on : R.settings_auto_check_off), fill: Am.Card, ink: Am.HomeInk) { settings.chooseUpdates(on: !on) }
-                    .accessibilityAddTraits(on ? .isSelected : [])
             }
         }
         .padding(EdgeInsets(top: 10, leading: 12, bottom: 12, trailing: 10)).wide(.leading)

@@ -41,7 +41,7 @@ private struct CommunityPage: View {
         .task(id: "\(host.allowed)-\(host.attempt)") { try? await host.load() }
         .task(id: host.polling) { if host.polling { try? await host.poll() } }
         .layer(picked) { pick in
-            CommunityItemSheet(item: pick.item, client: host.client, engine: app.engine, onDismiss: { picked = nil }, onEffect: { host.effect(file: $0, item: pick.item) }, thumb: pick.thumb, count: host.count(item: pick.item)?.int64Value, onImport: host.importFile, onPresetBundle: host.presetBundle, onTool: { host.reviewed(file: $0, item: pick.item) }, onTheme: host.applyTheme)
+            CommunityItemSheet(item: pick.item, client: host.client, engine: app.engine, onDismiss: { picked = nil }, onEffect: { host.effect(file: $0, item: pick.item) }, thumb: pick.thumb, count: host.count(item: pick.item)?.int64Value, onImport: host.importFile, onTool: { host.reviewed(file: $0, item: pick.item) }, onTheme: host.applyTheme)
         }
         .layer(host.toolReview) { review in ToolReviewDialog(review: review) { _ in host.toolReview = nil } }
     }

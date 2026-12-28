@@ -10,12 +10,11 @@ struct CommunityItemSheet: View {
     var thumb: UIImage?
     var count: Int64?
     var onImport: ((File) -> Void)?
-    var onPresetBundle: ((File) -> Void)?
     var onTool: ((File) -> Void)?
     var onTheme: ((File) -> Void)?
 
     var body: some View {
-        Hosted(make: { CommunityItemHost(context: Desk.shared.context, item: item, client: client, engine: engine, onDismiss: onDismiss, onImport: onImport, onEffect: onEffect, onPresetBundle: onPresetBundle, onTool: onTool, onTheme: onTheme) }, stop: { $0.dispose() }) { host in
+        Hosted(make: { CommunityItemHost(context: Desk.shared.context, item: item, client: client, engine: engine, onDismiss: onDismiss, onImport: onImport, onEffect: onEffect, onTool: onTool, onTheme: onTheme) }, stop: { $0.dispose() }) { host in
             ItemSheetBody(host: host, engine: engine, thumb: thumb, count: count)
         }
     }

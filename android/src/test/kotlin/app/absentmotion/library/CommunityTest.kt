@@ -144,7 +144,7 @@ class CommunityTest {
 
         val index = parseCommunityIndex(json, 52)
         assertFalse(index.tooNew)
-        assertEquals(2, index.items.size)
+        assertEquals(1, index.items.size)
 
         val bundle = index.items[0]
         assertEquals(CommunityKind.Bundle, bundle.kind)
@@ -162,10 +162,6 @@ class CommunityTest {
         assertEquals(1920, bundle.height)
         assertEquals(5000L, bundle.lengthMs)
 
-        val preset = index.items[1]
-        assertEquals(CommunityKind.Preset, preset.kind)
-        assertEquals("pop-scale", preset.name)
-        assertNull(preset.thumbnail)
     }
 
     @Test fun parseCommunityIndexReadsEffectsWithNoThumbnail() {

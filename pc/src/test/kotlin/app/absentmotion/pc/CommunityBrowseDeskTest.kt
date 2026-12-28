@@ -32,7 +32,7 @@ class CommunityBrowseDeskTest {
     private val projects = listOf(
         item("Été Glow", CommunityKind.Bundle, listOf("intro", "neon"), "2026-11-17"),
         item("Apple", CommunityKind.Bundle, listOf("intro"), "2026-11-16"),
-        item("Pulse", CommunityKind.Preset, listOf("intro", "neon"), "2026-11-15")
+        item("Pulse", CommunityKind.Bundle, listOf("intro", "neon"), "2026-11-15")
     )
 
     private fun item(title: String, kind: CommunityKind, tags: List<String>, added: String) =
@@ -55,12 +55,10 @@ class CommunityBrowseDeskTest {
                 onNodeWithText("neon").performClick()
                 onNodeWithContentDescription("Close").performClick()
                 onNodeWithText("Apple").assertDoesNotExist()
-                onNodeWithText("Presets").performClick()
-                mainClock.advanceTimeBy(1000)
-                onNodeWithText("Pulse").assertExists()
+                onAllNodesWithText("Pulse").onFirst().assertExists()
                 onNodeWithContentDescription("Remove neon filter").assertExists()
                 onNodeWithText("Tags").performClick()
-                onAllNodesWithText("1").assertCountEquals(2)
+                onAllNodesWithText("2").assertCountEquals(2)
                 onNodeWithContentDescription("Close").performClick()
                 onNode(hasSetTextAction()).assertTextContains("alice intro")
                 onNode(hasSetTextAction()).performTextReplacement("missing")
@@ -133,7 +131,7 @@ class CommunityBrowseDeskTest {
         sessionIndex = CommunityIndex(listOf(
             item("Late Project", CommunityKind.Bundle, listOf("intro"), "2026-11-24T12:00:00Z"),
             item("Late Effect", CommunityKind.Effect, listOf("glow"), "2026-11-24T11:00:00Z"),
-            item("Older Preset", CommunityKind.Preset, listOf("intro"), "2026-11-20T12:00:00Z"),
+            item("Older Project", CommunityKind.Bundle, listOf("intro"), "2026-11-20T12:00:00Z"),
         ))
         try {
             runSkikoComposeUiTest(size = Size(390f, 844f)) {
@@ -145,7 +143,7 @@ class CommunityBrowseDeskTest {
                 onNodeWithContentDescription("Sort").assertIsNotEnabled()
                 onAllNodesWithText("2026", substring = true).assertCountEquals(2)
                 val top = { title: String -> onAllNodesWithText(title).onFirst().fetchSemanticsNode().boundsInRoot.top }
-                assertTrue(top("Late Project") == top("Late Effect") && top("Late Effect") < top("Older Preset"))
+                assertTrue(top("Late Project") == top("Late Effect") && top("Late Effect") < top("Older Project"))
                 val tags = onNodeWithText("Tags").fetchSemanticsNode().boundsInRoot
                 onNodeWithText("Projects").performClick()
                 mainClock.advanceTimeBy(1000)

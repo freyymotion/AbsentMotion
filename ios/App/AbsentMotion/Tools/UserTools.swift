@@ -209,7 +209,6 @@ struct AddedToolsSection: View {
                 }
             }
         }
-        label(tr(R.ctool_get_more), 14, Am.HomeDim).lineSpacing(2.3).wide(.leading).padding(.top, 8)
         if off {
             Color.clear.frame(height: 8)
             BigButton(tr(R.ctool_add_from_file), icon: HomeIcons.shared.ImportFile, primary: false) { chooseToolFile { review = $0 } }

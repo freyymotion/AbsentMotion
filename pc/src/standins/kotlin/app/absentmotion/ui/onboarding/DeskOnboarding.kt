@@ -48,7 +48,6 @@ import app.absentmotion.library.AppSettings
 import app.absentmotion.platform.LocalContext
 import app.absentmotion.ui.editor.PanelIcons
 import app.absentmotion.ui.editor.deskScrollbar
-import app.absentmotion.ui.editor.panels.ThinSwitch
 import app.absentmotion.ui.home.DeskButton
 import app.absentmotion.ui.home.deskPress
 import app.absentmotion.ui.theme.Am
@@ -57,11 +56,11 @@ import java.util.Locale
 @Composable
 fun DeskOnboarding(settings: AppSettings, first: FirstRun, onDone: () -> Unit) {
     val context = LocalContext.current
-    var step by remember { mutableStateOf(first.step) }
+    var step by remember { mutableStateOf(if (first.step == OnboardingStep.Check) OnboardingStep.Look else first.step) }
     val initial = remember { phoneLanguage(context) }
     var chosen by remember { mutableStateOf(initial) }
-    DeskBack.Handler(step == OnboardingStep.Check || step == OnboardingStep.Look && settings.onboarding < ONBOARDING_DONE) {
-        step = if (step == OnboardingStep.Check) OnboardingStep.Look else OnboardingStep.Language
+    DeskBack.Handler(step == OnboardingStep.Look && settings.onboarding < ONBOARDING_DONE) {
+        step = OnboardingStep.Language
     }
     BoxWithConstraints(Modifier.fillMaxSize().background(Am.HomeBg)) { val large = (maxWidth / 2).coerceIn(760.dp, 960.dp); StepSwap(step) {
         Column(Modifier.align(Alignment.TopCenter).widthIn(max = if (step == OnboardingStep.Look) large else 760.dp).fillMaxSize().padding(horizontal = 32.dp, vertical = 36.dp)) {
@@ -79,7 +78,7 @@ fun DeskOnboarding(settings: AppSettings, first: FirstRun, onDone: () -> Unit) {
                         DeskButton(stringResource(R.string.action_continue), {
                             settings.onboarding = ONBOARDING_LANGUAGE_CHOSEN
                             applyLanguage(context, chosen)
-                            step = if (settings.lookChosen) OnboardingStep.Check else OnboardingStep.Look
+                            if (settings.lookChosen) { settings.onboarding = ONBOARDING_DONE; onDone() } else step = OnboardingStep.Look
                         }, primary = true, minWidth = 140.dp, height = 40.dp)
                     }
                 }
@@ -89,31 +88,8 @@ fun DeskOnboarding(settings: AppSettings, first: FirstRun, onDone: () -> Unit) {
                     LookChoices(settings, modifier = Modifier.padding(top = 28.dp))
                     Row(Modifier.fillMaxWidth().padding(top = 28.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(stringResource(R.string.onboarding_language_later), Modifier.weight(1f), color = Am.HomeMid, fontSize = 13.sp)
-                        DeskButton(stringResource(R.string.action_continue), {
+                        DeskButton(stringResource(if (settings.onboarding >= ONBOARDING_DONE) R.string.action_continue else R.string.desk_welcome_start), {
                             settings.lookChosen = true
-                            if (settings.onboarding >= ONBOARDING_DONE) onDone() else step = OnboardingStep.Check
-                        }, primary = true, minWidth = 140.dp, height = 40.dp)
-                    }
-                    Spacer(Modifier.weight(1.4f))
-                }
-                OnboardingStep.Check -> {
-                    var updates by remember { mutableStateOf(settings.checkUpdates) }
-                    Spacer(Modifier.weight(1f))
-                    Text(stringResource(R.string.desk_welcome_updates_title), color = Am.Navy, fontSize = 30.sp, fontWeight = FontWeight.Bold)
-                    Row(
-                        Modifier.padding(top = 24.dp).fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Am.Card).padding(start = 18.dp, end = 12.dp, top = 14.dp, bottom = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(Modifier.weight(1f)) {
-                            Text(stringResource(R.string.update_check_on_open), color = Am.HomeInk, fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium)
-                            Text(stringResource(R.string.update_check_note), Modifier.padding(top = 2.dp), color = Am.HomeMid, fontSize = 13.sp, lineHeight = 18.sp)
-                        }
-                        ThinSwitch(updates, enabled = true, offTrack = Am.SwitchOff, onTrack = Am.HomeAccent.copy(alpha = 0.5f), onThumb = Am.HomeAccent, onChange = { updates = it })
-                    }
-                    Row(Modifier.padding(top = 24.dp).fillMaxWidth(), Arrangement.spacedBy(10.dp, Alignment.End)) {
-                        DeskButton(stringResource(R.string.topbar_back), { step = OnboardingStep.Look }, height = 40.dp)
-                        DeskButton(stringResource(R.string.desk_welcome_start), {
-                            settings.chooseUpdates(updates)
                             settings.onboarding = ONBOARDING_DONE
                             onDone()
                         }, primary = true, minWidth = 140.dp, height = 40.dp)

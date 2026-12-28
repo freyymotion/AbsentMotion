@@ -41,8 +41,6 @@ struct ToolsTab: View {
                 Color.clear.frame(height: 16)
                 AddedToolsSection { userOpen = $0 }
                 Color.clear.frame(height: 28)
-                ToolsFooter()
-                Color.clear.frame(height: 28)
             }
             .padding(.horizontal, 16)
         }
@@ -179,29 +177,3 @@ private struct ToolCard: View {
     }
 }
 
-private struct ToolsFooter: View {
-    @State private var links = ReportLinks.companion.stored(context: Desk.shared.context)
-
-    var body: some View {
-        let github = tr(R.tools_github), form = tr(R.tools_form), discord = "Discord"
-        let message = tr(R.tools_suggestions, github, form, discord)
-        VStack(alignment: .leading, spacing: 6) {
-            Text(verbatim: tr(R.tools_more)).font(UiType.font(13)).foregroundStyle(Am.HomeDim).lineSpacing(3)
-            Text(linked(message, [(github, "\(AboutScreenKt.HOME_PAGE)/issues/new/choose"), (form, links.feature), (discord, links.discord)]))
-                .font(UiType.font(13)).foregroundStyle(Am.HomeDim).tint(Am.Navy).lineSpacing(3)
-        }
-        .wide(.leading).modifier(FreshLinks(links: $links))
-    }
-
-    private func linked(_ message: String, _ pairs: [(String, String)]) -> AttributedString {
-        var text = AttributedString(message)
-        for (name, url) in pairs {
-            if let range = text.range(of: name), let link = URL(string: url) {
-                text[range].link = link
-                text[range].underlineStyle = .single
-                text[range].foregroundColor = Am.Navy
-            }
-        }
-        return text
-    }
-}

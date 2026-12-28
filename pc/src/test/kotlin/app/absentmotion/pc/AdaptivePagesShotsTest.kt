@@ -35,7 +35,6 @@ import app.absentmotion.ui.home.ReportDialog
 import app.absentmotion.ui.home.VersionHistory
 import app.absentmotion.ui.home.ClosedDialog
 import app.absentmotion.ui.home.OpenFailedDialog
-import app.absentmotion.ui.home.UpdateAskDialog
 import app.absentmotion.ui.home.WideUpdateCard
 import app.absentmotion.ui.home.UpdateOfferContent
 import app.absentmotion.ui.home.UpdateAnswer
@@ -198,14 +197,6 @@ class AdaptivePagesShotsTest {
     @Test fun updateWindows() {
         val app = DeskAppState()
         for ((w, h) in sizes) {
-            runSkikoComposeUiTest(size = Size(w.toFloat(), h.toFloat())) {
-                setContent {
-                    Box(Modifier.fillMaxSize().background(Am.HomeBg))
-                    UpdateAskDialog(app.settings)
-                }
-                onNodeWithText("Check for a new version each time the app opens").assertExists()
-                shot("update-ask", w, h)
-            }
             runSkikoComposeUiTest(size = Size(w.toFloat(), h.toFloat())) {
                 setContent {
                     AdaptiveWindow(1000.dp, 440.dp) {

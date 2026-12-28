@@ -12,7 +12,7 @@ struct DeskHeader: View {
     let settings: () -> Void
 
     private var tabs: [(page: Int, tab: Int, name: Int32)] {
-        [(0, 0, R.home_tab_projects), (0, 1, R.home_tab_assets), (0, 2, R.presets), (3, 0, R.home_tab_community), (1, 0, R.home_tab_templates), (2, 0, R.home_tab_tools)]
+        [(0, 0, R.home_tab_projects), (0, 1, R.home_tab_assets), (0, 2, R.presets), (1, 0, R.home_tab_templates), (2, 0, R.home_tab_tools)]
     }
 
     var body: some View {

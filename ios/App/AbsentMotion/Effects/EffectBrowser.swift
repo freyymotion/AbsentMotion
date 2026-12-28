@@ -21,8 +21,6 @@ enum TileMenu {
     var fromAudio = false
     var helpPage: String?
     var captionClip: Int64?
-    var askPack: OfficialPackGroup?
-    var openPack: OfficialPackGroup?
     var menu: TileMenu?
     var shift: CGFloat = 0
     var pulled: CGFloat = 0
@@ -428,8 +426,6 @@ private struct BrowserLayers: ViewModifier {
     func body(content: Content) -> some View {
         content
             .layer(nav.menu) { menu in BrowserMenu(ctx: ctx, menu: menu) }
-            .layer(nav.askPack) { pack in AskPackDialog(nav: nav, pack: pack) }
-            .layer(nav.openPack) { group in OpenPack(ctx: ctx, group: group) }
             .layer(nav.captionClip) { id in CaptionsSheet(state: state, clipId: id) { nav.captionClip = nil; close() } }
             .aiDialogs(host.ai, state: state, sharpen: sharpen)
             .addedEffectDialogs(host.importer, showImport: true, pick: host.pickFiles)

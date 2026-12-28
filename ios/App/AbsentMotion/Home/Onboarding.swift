@@ -45,7 +45,6 @@ struct Onboarding: View {
     }
 
     private func finish() {
-        app.settings.chooseUpdates(on: app.settings.checkUpdates)
         app.settings.onboarding = OnboardingKt.ONBOARDING_DONE
         done()
     }
@@ -105,15 +104,6 @@ private struct CheckStep: View {
             }
             .scrollBounceBehavior(.basedOnSize).fill()
             FirstFooter {
-                HStack(spacing: 8) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        label(tr(R.update_check_on_open), 15, Am.HomeInk, .medium)
-                        label(tr(R.update_check_note), 13, Am.HomeMid)
-                    }
-                    .multilineTextAlignment(.leading).wide(.leading)
-                    ThinSwitch(settings.checkUpdates, tint: Am.HomeAccent, name: tr(R.update_check_on_open)) { settings.chooseUpdates(on: $0) }
-                }
-                .padding(EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 8)).background(Am.Card, in: RoundedRectangle(cornerRadius: 12, style: .continuous)).padding(.bottom, 10)
                 if host.finished { ContinueButton(action: onDone) }
                 else { ContinueButton(text: tr(host.running ? R.onboarding_check_running : R.onboarding_check_run), enabled: !host.running) { host.run() } }
                 Press(tr(R.action_skip), enabled: !host.finished, scale: 0.98, action: onDone) { label(tr(R.action_skip), 16, Am.Navy, .medium).wide().frame(height: 48) }.opacity(host.finished ? 0 : 1)

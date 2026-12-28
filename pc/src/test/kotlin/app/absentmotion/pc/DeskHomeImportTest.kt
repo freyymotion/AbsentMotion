@@ -91,7 +91,7 @@ class DeskHomeImportTest {
         properties.forEach(System::setProperty)
         try {
             runSkikoComposeUiTest(size = Size(1280f, 800f)) {
-                val app = DeskAppState().also { assertTrue(!it.settings.autoUpdateCheck) }
+                val app = DeskAppState()
                 setContent { DeskApp(app) }
                 body(app)
             }

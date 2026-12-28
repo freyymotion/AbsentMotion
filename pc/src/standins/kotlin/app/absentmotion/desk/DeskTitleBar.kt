@@ -45,7 +45,6 @@ import app.absentmotion.platform.Hint
 import app.absentmotion.ui.editor.ChromeIcons
 import app.absentmotion.ui.home.DeskModals
 import app.absentmotion.ui.home.SettingsPage
-import app.absentmotion.ui.home.Updates
 import app.absentmotion.ui.home.handCursor
 import app.absentmotion.ui.home.hoverFill
 import app.absentmotion.ui.theme.Am
@@ -321,7 +320,6 @@ private class DeskAppMenus(private val app: DeskAppState, private val scope: kot
     override fun importLink() { app.importLinkOpen = true }
     override fun closeProject() = app.closeSoon()
     override fun openHelp() = app.openSettings(SettingsPage.Help)
-    override fun checkForUpdate() = Updates.check(app.context, app.settings, manual = true)
     override fun openShortcuts() = app.openSettings(SettingsPage.Shortcuts)
     override fun openAbout() = app.openSettings(SettingsPage.About)
     override fun openCrashLogs() = app.openSettings(SettingsPage.Crash)

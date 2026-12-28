@@ -138,7 +138,6 @@ struct HomeScreen: View {
     @ViewBuilder private var page: some View {
         let version = Int(host.version)
         switch host.page {
-        case 3: CommunityTab(app: app)
         case 2: ToolsTab(app: app, customizing: $customizing) { host.reload(); open($0) }
         case 1: TemplatesTab(app: app, version: version, query: query)
         default:

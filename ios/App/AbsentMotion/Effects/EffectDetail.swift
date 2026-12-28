@@ -256,34 +256,3 @@ struct BrowserMenu: View {
     }
 }
 
-struct AskPackDialog: View {
-    let nav: BrowserNav
-    let pack: OfficialPackGroup
-
-    var body: some View {
-        AppDialog(cancel: { nav.askPack = nil }, title: { label(tr(R.community_ask_title), 19, Am.Navy, .semibold) }, content: { label(tr(R.community_ask_note), 15, Am.HomeMid) }, buttons: {
-            DialogPill(tr(R.cancel), primary: false) { nav.askPack = nil }
-            DialogPill(tr(R.community_ask_button)) { CommunityTabKt.sessionAllowed = true; nav.askPack = nil; nav.openPack = pack }
-        })
-    }
-}
-
-struct OpenPack: View {
-    let ctx: BrowserCtx
-    let group: OfficialPackGroup
-    @State private var live: [CommunityItem]?
-
-    var body: some View {
-        let host = ctx.host, packs = live ?? group.packs
-        Group {
-            if group.single != nil, let single = packs.first {
-                CommunityItemSheet(item: single, client: host.client, engine: ctx.state.engine, onDismiss: { ctx.nav.openPack = nil }, onEffect: { host.pickCommunity(file: $0, item: single) })
-            } else {
-                CommunityPackBundleSheet(name: group.name, title: group.title, packs: packs, client: host.client, engine: ctx.state.engine, onDismiss: { ctx.nav.openPack = nil },
-                                         onBundle: { host.pickCommunityBundle(title: group.title, packs: $0) })
-            }
-        }
-        .id(live != nil)
-        .task(id: group.name) { if let found = try? await host.livePacks(group: group), found != group.packs { live = found } }
-    }
-}

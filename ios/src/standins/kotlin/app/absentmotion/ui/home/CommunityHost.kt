@@ -121,7 +121,7 @@ class CommunityHost(private val app: IosAppState) {
     fun items(page: Int): List<CommunityItem> {
         val current = index ?: return emptyList()
         val kind = CommunityCategory.entries[page].kind
-        return if (kind == null) current.items.filter { it.kind != CommunityKind.Brush } else current.items.filter { it.kind == kind }
+        return if (kind == null) current.items.filter { it.kind != CommunityKind.Brush && it.kind != CommunityKind.Preset } else current.items.filter { it.kind == kind }
     }
 
     fun matches(page: Int): List<CommunityItem> = communityMatches(items(page), browse.query, browse.sort, browse.include, browse.exclude)
@@ -232,10 +232,6 @@ class CommunityHost(private val app: IosAppState) {
         scope.launch { app.addedEffects.pickCommunity(file, item) }
     }
 
-    fun presetBundle(file: File) {
-        scope.launch { addCommunityPresetFile(context, file, app.addedEffects) }
-    }
-
     fun applyTheme(file: File) {
         scope.launch { applyCommunityTheme(context, file) { app.settings.importTheme(it) } }
     }
@@ -249,7 +245,6 @@ class CommunityItemHost(
     private val onDismiss: () -> Unit,
     private val onImport: ((File) -> Unit)?,
     private val onEffect: ((File) -> Unit)?,
-    private val onPresetBundle: ((File) -> Unit)?,
     private val onTool: ((File) -> Unit)?,
     private val onTheme: ((File) -> Unit)?,
 ) {
@@ -259,7 +254,6 @@ class CommunityItemHost(
     val downloading: Boolean get() = active != null
     val canAdd: Boolean get() = (item.kind != CommunityKind.Effect || onEffect != null) && (item.kind != CommunityKind.Theme || onTheme != null)
     val addLabel: Int get() = when (item.kind) {
-        CommunityKind.Preset -> R.string.community_add_preset
         CommunityKind.Theme -> R.string.apply
         else -> R.string.community_add
     }
@@ -291,11 +285,11 @@ class CommunityItemHost(
         val job = scope.launch {
             val me = coroutineContext.job
             try {
-                val file = downloadCommunityItem(context, item, http, onPresetBundle != null)
+                val file = downloadCommunityItem(context, item, http)
                 if (cancelled.get()) return@launch
                 if (active?.job === me) active = null
                 onDismiss()
-                deliverCommunityItem(context, item, file, { onImport?.invoke(it) }, onEffect, onPresetBundle, onTool, onTheme)
+                deliverCommunityItem(context, item, file, { onImport?.invoke(it) }, onEffect, onTool, onTheme)
             } catch (e: CancellationException) {
                 if (active?.job === me) active = null
                 throw e

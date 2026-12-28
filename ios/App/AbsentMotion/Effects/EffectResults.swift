@@ -92,37 +92,32 @@ struct AddedHead: View {
         let folders = Dictionary(uniqueKeysWithValues: groups.map { ($0.name, EffectBrowserKt.groupFolder(group: $0, definitions: catalog.definitions)) })
         let handled = Set(folders.values.compactMap { $0.first as String? })
         let shownCreators = Set(catalog.shownAddedCreators.compactMap { $0 as? String })
+        let installed = groups.filter { folders[$0.name]?.first as String? != nil }
         let tile = { (group: OfficialPackGroup) -> PackTile in
             let folder = folders[group.name]?.first as String?
             let slugs = (folders[group.name]?.second as? [String]) ?? []
-            let download = { if CommunityTabKt.sessionAllowed { ctx.nav.openPack = group } else { ctx.nav.askPack = group } }
-            return PackTile(group: group, slugs: slugs, add: download,
-                            open: { if let folder { withAnimation(.enter) { ctx.nav.creator = folder } } else { download() } },
+            let open = { if let folder { withAnimation(.enter) { ctx.nav.creator = folder } } }
+            return PackTile(group: group, slugs: slugs, add: open, open: open,
                             hold: { ctx.nav.menu = .creator(slugs, slugs.contains { shownCreators.contains($0) }, $0) })
         }
         let late = EffectBrowserKt.LatePacks
-        ForEach(groups.filter { !late.contains($0.name) }, id: \.name) { tile($0) }
+        ForEach(installed.filter { !late.contains($0.name) }, id: \.name) { tile($0) }
         let rest = creators.sorted { ctx.name($0.key, $0.value).lowercased() < ctx.name($1.key, $1.value).lowercased() }.filter { !handled.contains($0.key) }
         ForEach(rest, id: \.key) { entry in
             CreatorTile(catalog: catalog, name: ctx.name(entry.key, entry.value), picture: EffectBrowserKt.creatorPicture(effects: entry.value, covers: ctx.host.covers),
                         tap: { withAnimation(.enter) { ctx.nav.creator = entry.key } }, hold: { ctx.nav.menu = .creator([entry.key], shownCreators.contains(entry.key), $0) })
         }
         AddTile { ctx.host.pickFiles() }
-        ForEach(groups.filter { late.contains($0.name) }, id: \.name) { tile($0) }
+        ForEach(installed.filter { late.contains($0.name) }, id: \.name) { tile($0) }
     }
 }
 
 struct AddedEffectsEmpty: View {
-    @Environment(\.openURL) private var open
-
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             label(tr(R.added_effect_empty_title), 16, Am.OnDark, .bold)
             label(tr(R.added_effect_empty_body), 14, Am.OnDarkDim)
             label(tr(R.added_effect_safety), 14, Am.OnDarkDim)
-            Press(tr(R.added_effect_guide), scale: 1, action: {
-                if let url = URL(string: "https://github.com/Comett1225/AbsentMotion-Community/blob/main/effects/README.md") { open(url) }
-            }) { label(tr(R.added_effect_guide), 14, Am.Accent).padding(.vertical, 8) }
         }
         .padding(12).frame(maxWidth: .infinity, alignment: .leading)
     }

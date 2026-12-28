@@ -14,6 +14,7 @@ private struct BackupContent: View {
     let settings: AppSettings
     let host: BackupHost
     @State private var webdav = false
+    @State private var webdavHttpWarning = false
     @State private var url = ""
     @State private var user = ""
     @State private var password = ""
@@ -33,6 +34,7 @@ private struct BackupContent: View {
         }
         .layer(host.task) { current in BackupProgress(task: current, host: host) }
         .layer(webdav) { webdavDialog }
+        .layer(webdavHttpWarning) { webdavHttpDialog }
     }
 
     private var webdavDialog: some View {
@@ -46,9 +48,7 @@ private struct BackupContent: View {
             DialogPill(tr(R.cancel), primary: false, action: dismiss)
             DialogPill(tr(R.backup_webdav_upload)) {
                 guard !url.trimmingCharacters(in: .whitespaces).isEmpty else { return }
-                let (folder, name, secret) = (url, user, password)
-                dismiss()
-                host.upload(url: folder, user: name, password: secret)
+                if url.trimmingCharacters(in: .whitespaces).hasPrefix("http://") { webdavHttpWarning = true } else { send() }
             }
         })
     }
@@ -59,6 +59,21 @@ private struct BackupContent: View {
             input().autocorrectionDisabled().textInputAutocapitalization(.never).font(UiType.font(16)).foregroundStyle(Am.HomeInk).tint(Am.HomeAccent).modifier(DoneKeyboard())
         }
         .padding(.horizontal, 14).padding(.vertical, 6).frame(minHeight: 52).background(Am.HomeBg, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+
+    private var webdavHttpDialog: some View {
+        AppDialog(cancel: { webdavHttpWarning = false }, title: { Text(verbatim: tr(R.backup_webdav)) }, content: {
+            label(tr(R.backup_webdav_http_warning), 15, Am.HomeInk).lineSpacing(3).wide(.leading)
+        }, buttons: {
+            DialogPill(tr(R.cancel), primary: false) { webdavHttpWarning = false }
+            DialogPill(tr(R.action_continue)) { webdavHttpWarning = false; send() }
+        })
+    }
+
+    private func send() {
+        let (folder, name, secret) = (url, user, password)
+        dismiss()
+        host.upload(url: folder, user: name, password: secret)
     }
 
     private func dismiss() { webdav = false; password = "" }

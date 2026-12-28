@@ -110,31 +110,6 @@ class IosAppState {
         WhatsNewNotes.seen(context, settings)
     }
 
-    var packUpdate by mutableStateOf<app.absentmotion.library.PackUpdate?>(null)
-
-    fun findPackUpdate() {
-        scope?.launch {
-            packUpdate = withContext(Dispatchers.IO) {
-                runCatching { app.absentmotion.library.PackUpdates.check(context, app.absentmotion.effects.EffectCatalog(app.absentmotion.effects.AddedEffectStore(context).definitions())) }.getOrNull()
-            }
-        }
-    }
-
-    fun answerPackUpdate(found: app.absentmotion.library.PackUpdate, update: Boolean) {
-        packUpdate = null
-        if (!update) return app.absentmotion.library.PackUpdates.skip(context, found.item)
-        scope?.launch {
-            try {
-                val file = withContext(Dispatchers.IO) { app.absentmotion.library.CommunityClient(context.cacheDir).download(found.item) }
-                addedEffects.pickCommunity(file, found.item, found.changed.map { it.id }.toSet())
-            } catch (e: kotlinx.coroutines.CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                android.widget.Toast.makeText(context, context.getString(app.absentmotion.R.string.added_effect_community_unreachable), android.widget.Toast.LENGTH_LONG).show()
-            }
-        }
-    }
-
     fun openTemplate(id: String) {
         if (!opening && editor == null) editingTemplate = id
     }
@@ -409,8 +384,7 @@ class IosAppState {
         crashed = null
     }
 
-    fun outdated(): app.absentmotion.ui.home.Outdated? =
-        app.absentmotion.ui.home.outdatedHint(settings.autoUpdateCheck, app.absentmotion.ui.home.Updates.installed(context), settings.newestVersion, settings.newestLink)
+    fun outdated(): app.absentmotion.ui.home.Outdated? = null
 
     private val idle: Boolean get() = editor == null && !opening && editingTemplate == null && exportingFromList == null && firstRun == null &&
         androidx.lifecycle.AppLifecycle.lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)

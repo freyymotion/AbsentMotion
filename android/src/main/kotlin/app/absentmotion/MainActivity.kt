@@ -101,7 +101,6 @@ import app.absentmotion.ui.home.OpenFailedDialog
 import app.absentmotion.ui.home.OpeningOverlay
 import app.absentmotion.ui.home.ClosedDialog
 import app.absentmotion.ui.home.OutdatedHint
-import app.absentmotion.ui.home.outdatedNow
 import app.absentmotion.library.CrashEntry
 import app.absentmotion.library.CrashLogs
 import androidx.compose.foundation.layout.Column
@@ -110,9 +109,6 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.absentmotion.ui.home.UnsupportedPhone
-import app.absentmotion.ui.home.UpdateAskDialog
-import app.absentmotion.ui.home.UpdateDialog
-import app.absentmotion.ui.home.UpdateService
 import app.absentmotion.ui.home.Updater
 import app.absentmotion.ui.home.Updates
 import app.absentmotion.ui.home.autoBackupIfDue
@@ -206,7 +202,6 @@ class MainActivity : ComponentActivity() {
         override fun importLink() { projectLinkInput = "" }
         override fun closeProject() = closeEditor()
         override fun openHelp() { deskSheet = DeskSheet.Help }
-        override fun checkForUpdate() = app.absentmotion.ui.home.Updates.check(this@MainActivity, settings, manual = true)
         override fun openShortcuts() { deskSheet = DeskSheet.Settings }
         override fun openAbout() { deskSheet = DeskSheet.About }
         override fun openCrashLogs() { deskSheet = DeskSheet.CrashLogs }
@@ -300,7 +295,6 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch { androidx.compose.runtime.snapshotFlow { settings.openGl }.drop(1).collect { engine.restart() } }
         engine.fonts?.let { fonts -> lifecycleScope.launch { fonts.revision.collect { settings.uiFont?.takeIf { FontName.parse(it).source == "imported" && fonts.localFile(it) == null }?.let { settings.uiFont = null } } } }
         Updater.calm = ::updateCalm
-        Updater.atLaunch(applicationContext, open = intent.action == UpdateService.OpenUpdate)
         lifecycleScope.launch { engineWorks() }
         firstRun = FirstRun.of(settings, TestHooks.onboarding(intent).takeIf { savedInstanceState == null })
         whatsNew = app.absentmotion.ui.home.WhatsNewNotes.pending(this, settings)
@@ -327,7 +321,7 @@ class MainActivity : ComponentActivity() {
             CompositionLocalProvider(androidx.compose.ui.platform.LocalHapticFeedback provides haptics, LocalIndication provides if (open == null) homePress else editorPress, LocalDensity provides remember(density, fontScale) { Density(density, fontScale.coerceAtMost(UI_FONT_LIMIT)) }) {
                 val first = firstRun
                 val firstPage = remember { firstRun }
-                val outdated = outdatedNow(settings)
+                val outdated: app.absentmotion.ui.home.Outdated? = null
                 val screen = when {
                     open != null -> "editing a project"
                     first != null -> "first start"
@@ -336,7 +330,6 @@ class MainActivity : ComponentActivity() {
                 }
                 LaunchedEffect(screen) { CrashLogs.onScreen(screen) }
                 if (open == null && first == null) {
-                    LaunchedEffect(settings.autoUpdateCheck) { if (settings.autoUpdateCheck) Updates.atStart(applicationContext, settings) }
                     val returning = remember { cameFromEditor }
                     Box(Modifier.fillMaxSize().then(if (returning) Modifier.enterFade() else Modifier)) {
                         val config = LocalConfiguration.current
@@ -461,8 +454,7 @@ class MainActivity : ComponentActivity() {
                 }
                 val offer = recovered
                 val homeFree = open == null && first == null && startupChecked && !opening && !openingProject && !recovering && editingTemplate == null && exportingFromList == null && app.absentmotion.ui.export.PresetSharing.preset == null && offer == null && crashed == null && !problemShown && imported.isEmpty() && whatsNew == null
-                if (Updater.fromNotification && !Updater.hidden && Updater.busy) UpdateDialog()
-                else if (problemShown) Unit
+                if (problemShown) Unit
                 else if (open == null && !opening && (offer != null || crashed != null)) ClosedDialog(
                     crashed, offer?.title, outdated,
                     onRestore = { seenCrash(outdated != null); offer?.let { answerRecovery(it, true) } },
@@ -477,7 +469,7 @@ class MainActivity : ComponentActivity() {
                         if (Tutorial.running || Tutorial.offerDismissed || settings.tutorialAsk != Tutorial.ASK) {
                             SharedMediaDialog(sharedMedia, store, projectsChanged, { openShared(null) }, ::openShared) { sharedMedia = emptyList() }
                         }
-                    } else if (settings.updatesAsked) { UpdateDialog(); app.absentmotion.ui.home.PackUpdateAlert(settings) { engine } } else UpdateAskDialog(settings)
+                    }
                 }
                 app.absentmotion.ui.tutorial.TutorialHost(
                     open, store, settings,
@@ -511,7 +503,7 @@ class MainActivity : ComponentActivity() {
 
     private fun updateCalm() = updateVisible() && editor == null && !closingEditor && !opening && !openingProject && !recovering &&
         editingTemplate == null && exportingFromList == null && app.absentmotion.ui.export.PresetSharing.preset == null && firstRun == null && recovered == null && crashed == null && !problemShown && whatsNew == null &&
-        settings.updatesAsked && !app.absentmotion.export.ExportRun.running
+        !app.absentmotion.export.ExportRun.running
 
     private fun ownSharedHooks() {
         CrashLogs.project = crashProject
@@ -1077,7 +1069,6 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        if (intent.action == UpdateService.OpenUpdate) Updater.atLaunch(applicationContext, open = true)
         if (BuildConfig.DEBUG && intent.hasExtra("desklayout")) {
             app.absentmotion.platform.DeskDetect.forced = intent.getBooleanExtra("desklayout", false)
             app.absentmotion.platform.DeskDetect.refresh(this)
@@ -1186,7 +1177,6 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         ownSharedHooks()
-        Updater.resumed(this)
         androidx.core.app.NotificationManagerCompat.from(this).cancel(app.absentmotion.ui.home.UPDATED_NOTIFICATION_ID)
         engine.refreshMedia()
         lifecycleScope.launch { recheckVideoThumbnails(applicationContext) }
