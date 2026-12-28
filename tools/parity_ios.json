@@ -613,7 +613,7 @@
     },
     "ui/home/SettingsDrawer.kt": {
       "swift": ["Home/SettingsDrawer.swift", "Home/SettingsRows.swift"],
-      "hash": "cc0a23707c7b"
+      "hash": "a1c31d7a2aa9"
     },
     "ui/home/SettingsPage.kt": {
       "swift": ["Home/SettingsPage.swift"],
