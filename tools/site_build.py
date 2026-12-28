@@ -1271,9 +1271,27 @@ def disk_files(folder):
     return {str(p.relative_to(folder)): p.read_bytes() for p in sorted(folder.rglob("*")) if p.is_file()} if folder.is_dir() else {}
 
 
+FORK_PRUNED_PAGES = {"ai-apps.html", "compatible.html", "keyboard-shortcuts.html"}
+FORK_PRUNED_ASSETS = {"assets/img/home-screen.webp", "assets/img/settings-drawer.webp", "assets/img/tools-tab.webp"}
+
+
+def fork_help_problems(have, english_paths):
+    problems = []
+    for path in sorted(have):
+        if path.rsplit("/", 1)[-1] in FORK_PRUNED_PAGES or path in FORK_PRUNED_ASSETS:
+            problems.append("shared/assets/help/%s is pruned from the Frey Motion guide and must not ship" % path)
+    problems += check_links(have, "app") + check_text(have) + check_app_html(have)
+    navigable = {path: data for path, data in have.items()
+                 if not ("/effects/" in "/" + path and path.rsplit("/", 1)[-1][:-len(".html")] in MOVED)}
+    tags = sorted({path.split("/")[0] for path in have if re.match(r"^[a-z]{2,3}(-[A-Z]{2})?/", path)})
+    for tag in tags:
+        problems += check_navigation(navigable, tag, english_paths - FORK_PRUNED_PAGES)
+    return problems
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--check", action="store_true", help="exit 1, changing nothing, if the in-app help is out of date or a link, a device entry or a rule is broken")
+    parser.add_argument("--check", action="store_true", help="exit 1, changing nothing, if the Frey Motion in-app help has a broken link or rule, or a device entry is broken")
     parser.add_argument("--chrome-keys", action="store_true", help="print the English interface labels each help translation must translate, as JSON")
     args = parser.parse_args()
     if args.chrome_keys:
@@ -1299,9 +1317,7 @@ def main():
     problems += check_text(site_files) + check_text(app_files) + check_app_html(app_files)
     if args.check:
         have = disk_files(HELP)
-        for path in sorted(set(have) | set(app_files)):
-            if have.get(path) != app_files.get(path):
-                problems.append("shared/assets/help/%s is out of date: run python3 tools/site_build.py" % path)
+        problems += fork_help_problems(have, english_paths)
         node = shutil.which("node")
         test = ROOT / "tools/site_test.js"
         if node and test.is_file():
@@ -1315,7 +1331,7 @@ def main():
             problems.append("tools/site_help_test.py failed:\n" + (helptest.stdout + helptest.stderr).strip()[-3000:])
         for line in problems[:60]:
             print(line, file=sys.stderr)
-        print("site_build: %d problem(s); %d site files, %d help files" % (len(problems), len(site_files), len(app_files)))
+        print("site_build: %d problem(s); %d site files, %d help files" % (len(problems), len(site_files), len(have)))
         return 1 if problems else 0
     if problems:
         for line in problems[:60]:
@@ -1323,8 +1339,7 @@ def main():
         print("site_build: %d problem(s); nothing written" % len(problems), file=sys.stderr)
         return 1
     write(site_files, OUT)
-    write(app_files, HELP)
-    print("site_build: %d site files in build/site, %d help files in shared/assets/help (%d languages)" % (len(site_files), len(app_files), len({p.split("/")[0] for p in app_files if re.match(r"^[a-z]{2,3}(-[A-Z]{2})?/", p)})))
+    print("site_build: %d site files in build/site; the Frey Motion help in shared/assets/help is maintained in place and was not rewritten" % len(site_files))
     return 0
 
 
