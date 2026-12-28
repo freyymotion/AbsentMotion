@@ -513,12 +513,12 @@ class CommunityTest {
 
     @Test fun aRepeatedKindAndNameIsListedOnce() {
         fun entry(kind: String, name: String, title: String) =
-            """{"kind":"$kind","name":"$name","title":"$title","file":"${kind}s/$name/$name.${if (kind == "preset") "xml" else "absproj"}","bytes":10,"sha256":"$shaA"}"""
-        val json = """{"format":"absentmotion-community","version":2,"items":[${entry("preset", "glow", "First")},${entry("preset", "glow", "Copy")},${entry("bundle", "glow", "Bundle")}]}"""
+            """{"kind":"$kind","name":"$name","title":"$title","file":"${kind}s/$name/$name.${if (kind == "effect") "abmfx" else "absproj"}","bytes":10,"sha256":"$shaA"}"""
+        val json = """{"format":"absentmotion-community","version":2,"items":[${entry("bundle", "glow", "First")},${entry("bundle", "glow", "Copy")},${entry("effect", "glow", "Effect")}]}"""
         val items = parseCommunityIndex(json, 52).items
-        assertEquals(listOf("First", "Bundle"), items.map { it.title })
-        val misplaced = entry("preset", "glow", "Misplaced").replace("presets/glow/", "presets/glow-copy/")
-        val valid = """{"format":"absentmotion-community","version":2,"items":[$misplaced,${entry("preset", "glow", "First")}]}"""
+        assertEquals(listOf("First", "Effect"), items.map { it.title })
+        val misplaced = entry("bundle", "glow", "Misplaced").replace("bundles/glow/", "bundles/glow-copy/")
+        val valid = """{"format":"absentmotion-community","version":2,"items":[$misplaced,${entry("bundle", "glow", "First")}]}"""
         assertEquals(listOf("First"), parseCommunityIndex(valid, 52).items.map { it.title })
     }
 

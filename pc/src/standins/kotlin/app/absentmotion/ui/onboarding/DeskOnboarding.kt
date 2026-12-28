@@ -96,6 +96,7 @@ fun DeskOnboarding(settings: AppSettings, first: FirstRun, onDone: () -> Unit) {
                     }
                     Spacer(Modifier.weight(1.4f))
                 }
+                OnboardingStep.Check -> {}
             }
         }
     } }
