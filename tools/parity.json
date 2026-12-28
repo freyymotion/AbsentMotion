@@ -2060,6 +2060,24 @@
       "files": [
         "shared/kotlin/app/absentmotion/ui/editor/StillLayer.kt"
       ]
+    },
+    {
+      "id": "ai.assistant",
+      "name": "AI assistant for a selected text layer (own Gemini key)",
+      "where": "assistant/AssistantActions.kt, ui/editor/AssistantSheet.kt, ui/home/SettingsDrawer.kt AiRows",
+      "android": "untested",
+      "macos": "missing",
+      "windows": "missing",
+      "linux": "missing",
+      "ios": "missing",
+      "note": "Android only in v1; the API key vault uses AndroidKeyStore, desktop has no entry",
+      "ios_gate": "assistant",
+      "ios_note": "PlatformFeatures.assistant is false on iPhone; the API key vault uses AndroidKeyStore",
+      "gate": "assistant",
+      "files": [
+        "shared/kotlin/app/absentmotion/ui/home/SettingsDrawer.kt",
+        "shared/kotlin/app/absentmotion/ui/editor/EditorMenus.kt"
+      ]
     }
   ],
   "android_only": {
