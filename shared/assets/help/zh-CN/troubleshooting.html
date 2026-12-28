@@ -2,9 +2,9 @@
 <html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>故障排除和常见问题 | Frey Motion</title><meta name="description" content="常见问题的解答：崩溃、媒体缺失、导出错误、存储空间和播放缓慢。"><meta name="color-scheme" content="light dark"><link rel="stylesheet" href="../assets/site.css"></head><body class="app" data-page="guide"><header class="top appbar"><nav class="main" aria-label="帮助"><a href="index.html">目录</a><a href="effects/index.html">特效</a></nav></header><div class="wrap"><main id="main"><h1>故障排除和常见问题</h1><p class="lead">常见问题的解答：崩溃、媒体缺失、导出错误、存储空间和播放缓慢。</p><details class="toc"><summary>本页内容</summary><ul><li><a href="#the-app-closed-by-itself">应用自行关闭</a></li><li><a href="#this-phone-cannot-run-the-editor">此手机无法运行编辑器</a></li><li><a href="#missing-media">媒体缺失</a></li><li><a href="#export-problems">导出问题</a></li><li><a href="#storage-is-full">存储空间已满</a></li><li><a href="#it-is-slow">运行缓慢</a></li><li><a href="#the-text-uses-the-wrong-font">文本使用了错误的字体</a></li><li><a href="#questions">常见问题</a></li></ul></details><h2 id="the-app-closed-by-itself">应用自行关闭</h2>
 <p>Android会关闭占用内存过多的应用。这种情况最可能出现在 4K 视频、大量复杂特效，或同时打开其他应用时。</p>
 <ol><li>重新打开 Frey Motion。如果它显示 <strong>Frey Motion意外关闭</strong>，请点按<strong>恢复</strong>，找回你最近的编辑。</li><li>关闭其他应用，然后重新尝试该项目。</li><li>在预览条或<strong>设置</strong>中，将<strong>预览画质</strong>降低到一半或四分之一。</li><li>在设置中开启 <strong>为大视频生成代理文件</strong>（默认已开启），或在视频片段菜单中使用 <strong>创建代理文件</strong>。</li><li>以较低的分辨率导出，或将很长的项目拆分开。</li></ol>
-<p>在<strong>设置</strong>的<strong>崩溃日志</strong>中，每次崩溃都会用一句话说明发生了什么。点按<strong>复制</strong>即可复制内容，然后将其附在 <a href="https://github.com/Comett1225/AbsentMotion/issues">GitHub</a> 的错误报告中发送。不会自动发送任何内容。</p>
+
 <h2 id="this-phone-cannot-run-the-editor">此手机无法运行编辑器</h2>
-<p>Frey Motion 通过 Vulkan 1.1 使用图形芯片绘制预览和导出画面；如果手机不支持 Vulkan，则改用 OpenGL ES 3.0。如果两者都无法启动，应用会显示 <strong>此手机无法运行编辑器</strong>，并附带 Android 版本和图形芯片信息，而不是直接关闭。你的项目、设置、备份和崩溃日志仍然可以打开。点按<strong>复制详情</strong>可复制这些信息，以便添加到 <a href="https://github.com/Comett1225/AbsentMotion/issues">GitHub</a> 的错误报告中。参见<a href="requirements.html">系统要求和版本</a>。如果编辑器能打开，但预览或导出画面看起来不对，请前往<strong>设置</strong>中的<strong>图形</strong>，选择 <strong>OpenGL</strong>。</p>
+
 <p>如果 Frey Motion 在图形启动过程中自行关闭，它会记住这一点。当<strong>图形</strong>设为<strong>自动</strong>时，下次启动会改用另一种图形接口，例如用 OpenGL 代替 Vulkan，从而让应用能够再次打开。这一设置会针对此手机上的此版本应用保留。</p>
 <h2 id="missing-media">媒体缺失</h2>
 <p>图层为空，或导出时显示<strong>媒体缺失</strong>：项目使用的某个照片、视频或音频文件已不在手机上。</p>
@@ -21,10 +21,10 @@
 <p>项目使用了此手机上没有的字体。请打开项目，在<strong>此手机没有这些字体</strong>中点按<strong>下载</strong>。字体下载需要联网一次。</p>
 <h2 id="questions">常见问题</h2>
 <p><strong>真的免费吗？</strong> 是的。没有订阅、没有账号、没有水印，也没有广告。它是开源软件，采用 Apache License 2.0 许可。</p>
-<p><strong>需要联网吗？</strong> 不需要。只有一些可选功能会使用网络：下载 Google 字体、下载一次字幕模型，以及可选的更新检查。参见<a href="privacy.html">隐私</a>。</p>
+
 <p><strong>我的项目在哪里？</strong> 保存在应用的私有存储中，包括你添加的所有媒体文件。可以在<strong>设置</strong>中备份。导出的文件位于 Movies、Pictures、Music 和 Documents 下的 Frey Motion 文件夹中。</p>
 <p><strong>可以把项目移到另一部手机上吗？</strong> 可以：导出<strong>项目包</strong>，将 <code>.absproj</code> 文件复制到另一部手机上，然后在那里打开。</p>
 <p><strong>可以打开其他编辑器的项目吗？</strong> 部分可以。参见<a href="projects.html">项目、备份和导入</a>。</p>
 <p><strong>支持哪些语言？</strong> 应用支持31种语言。列表在<a href="settings.html#language">设置</a>中，也可以在那里更改语言。</p>
-<p><strong>如何报告问题或提出功能建议？</strong> 请在 <a href="https://github.com/Comett1225/AbsentMotion/issues">GitHub</a> 上提交 issue。请不要在其中包含私人信息。</p>
-<p><strong>源代码在哪里？</strong> 位于 <a href="https://github.com/Comett1225/AbsentMotion">GitHub上的项目页面</a>。</p><nav class="pager" aria-label="上一页和下一页"><a rel="next" href="privacy.html">隐私与许可证 &rarr;</a></nav></main></div></body></html>
+
+<nav class="pager" aria-label="上一页和下一页"><a rel="next" href="privacy.html">隐私与许可证 &rarr;</a></nav></main></div></body></html>
