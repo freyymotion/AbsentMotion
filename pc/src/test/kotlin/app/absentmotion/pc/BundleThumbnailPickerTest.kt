@@ -24,7 +24,7 @@ class BundleThumbnailPickerTest {
             repeat(10) { mainClock.advanceTimeBy(200); Thread.sleep(30) }
             onAllNodesWithText("Project Bundle").filter(hasClickAction()).onFirst().performClick()
             repeat(5) { mainClock.advanceTimeBy(200); Thread.sleep(30) }
-            onAllNodesWithText("Community bundle").filter(hasClickAction()).onFirst().performClick()
+            onAllNodesWithText("Local package").filter(hasClickAction()).onFirst().performClick()
             repeat(5) { mainClock.advanceTimeBy(200); Thread.sleep(30) }
             assertTrue(onAllNodesWithText("Choose thumbnail").fetchSemanticsNodes().isNotEmpty())
             onAllNodesWithText("Choose thumbnail").filter(hasClickAction()).onFirst().performScrollTo().performClick()
