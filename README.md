@@ -236,10 +236,10 @@ There will be weekly updates at minimum, whether it's bug patches, improvement t
 
 ## Limits / Problems
 
-AbsentMotion is a young project. Please know these before you rely on it:
+Frey Motion is an unofficial fork. Please know these before you rely on it:
 
-- **Some Alight Motion effects are still missing.** - Please if you're able to, make sure to make an issue for anything that isn't implemented correctly or is broken. If you can't or don't want to use GitHub issues, use the [bug report form](https://forms.gle/6bY8KBPMKc2iUypV6) instead.
-- **It's a new project, so it needs lots of feedback.** Tell us what breaks, what is confusing and what is missing: [GitHub issues](https://github.com/Comett1225/AbsentMotion/issues), the [bug report form](https://forms.gle/6bY8KBPMKc2iUypV6) or the [feature request form](https://forms.gle/5ZohVpB2eBPvzhu4A). Check the [roadmap](https://absentmotion.com/roadmap.html) before suggesting something, it might already be planned.
+- **Some Alight Motion effects are still missing.**
+- **No support is promised.** Bug reports for this fork go to [this repository's issues](https://github.com/freyymotion/frey-motion/issues); security problems go through [`SECURITY.md`](SECURITY.md). Please do not send Frey Motion reports to the original project.
 
 ## Why?
 
@@ -257,24 +257,6 @@ The code has one folder per platform: `shared/` (the code every platform runs: t
 of Skia, effects and texts), `android/` (the phone app, built with Gradle from the root), `pc/` (the desktop app, built with
 `cd pc && ./gradlew createDistributable`), and `macos/`, `windows/` and `linux/` for each desktop system. Skia is built from
 source. See [`docs/BUILD.md`](docs/BUILD.md).
-
-## Code signing policy
-
-Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by
-[SignPath Foundation](https://signpath.org/).
-
-- **Status:** releases are not signed yet. Signing starts with the first release after SignPath Foundation has issued the
-  project's certificate.
-- **What is signed:** the Windows files built from this repository by its
-  [GitHub Actions workflow](.github/workflows/windows.yml): the app launcher
-  `AbsentMotion.exe`, the engine `amdesktop.dll`, the updater `AbsentMotionSetup.exe` and the setup program
-  (`-windows-x64-setup.exe`). Files made by other projects that ship inside the app are not signed with this certificate:
-  the Java runtime's files are signed by JetBrains and Microsoft, and Skiko's `skiko-windows-x64.dll` (JetBrains) comes
-  unsigned from its project.
-- **Committers and reviewers:** the [repository](https://github.com/Comett1225/AbsentMotion) owner. Changes from anyone else
-  come as pull requests and are reviewed by the owner before they are merged.
-- **Approvers:** the repository owner approves every release signing request by hand.
-- **Privacy:** see the [privacy policy](PRIVACY.md) and the [code signing page](https://absentmotion.com/code-signing.html).
 
 ## Contributing and security
 
