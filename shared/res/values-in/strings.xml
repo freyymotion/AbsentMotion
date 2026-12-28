@@ -3333,14 +3333,9 @@
     <string name="added_effect_bundle_question">Proyek ini berisi efek: %1$s. Tambahkan?</string>
     <string name="added_effect_open_without">Buka tanpa efek itu</string>
     <string name="added_effect_skipped">Tidak bisa dibaca: %1$s</string>
-    <string name="added_effect_community_look">Cari di Komunitas</string>
-    <string name="added_effect_community_question">Proyek ini memakai efek yang tidak kamu punya</string>
-    <string name="added_effect_community_pack">%1$s oleh %2$s (%3$s)</string>
-    <string name="added_effect_community_downloading">Mengunduh %1$s…</string>
     <string name="added_effect_community_message">%1$s: %2$s</string>
     <string name="added_effect_community_unreachable">Tidak bisa terhubung ke Komunitas</string>
     <string name="added_effect_community_unavailable">Tidak tersedia lagi</string>
-    <string name="added_effect_community_update">Perbarui AbsentMotion untuk mendapatkan efek ini</string>
     <string name="added_effect_project_needs_update">Proyek ini butuh efek yang diperbarui: %1$s.</string>
     <string name="added_effect_replaces_other">Mengganti efek dari %1$s</string>
     <string name="added_effect_badge">Efek tambahan</string>

@@ -3333,14 +3333,9 @@
     <string name="added_effect_bundle_question">이 프로젝트에 효과가 들어 있어요: %1$s. 추가할까요?</string>
     <string name="added_effect_open_without">효과 없이 열기</string>
     <string name="added_effect_skipped">읽을 수 없음: %1$s</string>
-    <string name="added_effect_community_look">커뮤니티에서 찾기</string>
-    <string name="added_effect_community_question">이 프로젝트에 없는 효과가 쓰였어요</string>
-    <string name="added_effect_community_pack">%1$s, 제작: %2$s (%3$s)</string>
-    <string name="added_effect_community_downloading">%1$s 다운로드 중…</string>
     <string name="added_effect_community_message">%1$s: %2$s</string>
     <string name="added_effect_community_unreachable">커뮤니티에 연결할 수 없어요</string>
     <string name="added_effect_community_unavailable">더 이상 받을 수 없어요</string>
-    <string name="added_effect_community_update">이 효과를 받으려면 AbsentMotion을 업데이트하세요</string>
     <string name="added_effect_project_needs_update">이 프로젝트에는 업데이트된 효과가 필요해요: %1$s.</string>
     <string name="added_effect_replaces_other">%1$s의 효과를 바꿔요</string>
     <string name="added_effect_badge">추가한 효과</string>

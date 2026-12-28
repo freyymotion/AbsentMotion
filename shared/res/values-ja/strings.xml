@@ -3333,14 +3333,9 @@
     <string name="added_effect_bundle_question">このプロジェクトにはエフェクトが含まれています：%1$s。追加しますか？</string>
     <string name="added_effect_open_without">追加せずに開く</string>
     <string name="added_effect_skipped">読み込めません：%1$s</string>
-    <string name="added_effect_community_look">コミュニティで探す</string>
-    <string name="added_effect_community_question">このプロジェクトはお持ちでないエフェクトを使っています</string>
-    <string name="added_effect_community_pack">%1$s（作成：%2$s、%3$s）</string>
-    <string name="added_effect_community_downloading">%1$sをダウンロード中…</string>
     <string name="added_effect_community_message">%1$s：%2$s</string>
     <string name="added_effect_community_unreachable">コミュニティに接続できませんでした</string>
     <string name="added_effect_community_unavailable">現在は入手できません</string>
-    <string name="added_effect_community_update">このエフェクトを入手するには AbsentMotion を更新してください</string>
     <string name="added_effect_project_needs_update">このプロジェクトには更新されたエフェクトが必要です：%1$s。</string>
     <string name="added_effect_replaces_other">%1$sのエフェクトを置き換えます</string>
     <string name="added_effect_badge">追加したエフェクト</string>

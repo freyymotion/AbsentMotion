@@ -3333,14 +3333,9 @@
     <string name="added_effect_bundle_question">Projek ini mengandungi kesan: %1$s. Tambah?</string>
     <string name="added_effect_open_without">Buka tanpanya</string>
     <string name="added_effect_skipped">Tidak dapat dibaca: %1$s</string>
-    <string name="added_effect_community_look">Cari dalam Komuniti</string>
-    <string name="added_effect_community_question">Projek ini menggunakan kesan yang anda tiada</string>
-    <string name="added_effect_community_pack">%1$s oleh %2$s (%3$s)</string>
-    <string name="added_effect_community_downloading">Memuat turun %1$s…</string>
     <string name="added_effect_community_message">%1$s: %2$s</string>
     <string name="added_effect_community_unreachable">Tidak dapat menghubungi Komuniti</string>
     <string name="added_effect_community_unavailable">Tidak lagi tersedia</string>
-    <string name="added_effect_community_update">Kemas kini AbsentMotion untuk mendapatkan kesan ini</string>
     <string name="added_effect_project_needs_update">Projek ini memerlukan kesan yang dikemas kini: %1$s.</string>
     <string name="added_effect_replaces_other">Menggantikan kesan oleh %1$s</string>
     <string name="added_effect_badge">Kesan tambahan</string>
