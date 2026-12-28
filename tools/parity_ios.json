@@ -51,7 +51,7 @@
     },
     "ui/editor/BrushBrowser.kt": {
       "swift": ["Editor/BrushBrowser.swift"],
-      "hash": "5ae80eea96ac"
+      "hash": "c8d6cbc1b2c7"
     },
     "ui/editor/CameraUi.kt": {
       "swift": ["Editor/MotionSheets.swift", "Editor/Preview.swift"],
@@ -494,7 +494,7 @@
     },
     "ui/home/BackupUi.kt": {
       "swift": ["Home/Backup.swift"],
-      "hash": "326dd79175c5"
+      "hash": "9409f9835959"
     },
     "ui/home/CommunityGuidelines.kt": {
       "swift": ["Export/ExportScreen.swift"],
@@ -502,7 +502,7 @@
     },
     "ui/home/CommunityTab.kt": {
       "swift": ["Sharing/CommunityTab.swift", "Sharing/CommunitySheets.swift", "Sharing/CommunityKit.swift"],
-      "hash": "3c1c3043d4ff"
+      "hash": "bebbc179edcf"
     },
     "ui/home/CompatibleNotes.kt": {
       "swift": [],
@@ -587,10 +587,6 @@
       "swift": ["Home/NewProjectSheet.swift"],
       "hash": "c0f4004992bb"
     },
-    "ui/home/PackUpdateAlert.kt": {
-      "swift": ["Core/Root.swift"],
-      "hash": "51ccb3996182"
-    },
     "ui/home/PresetsPage.kt": {
       "swift": ["Home/Templates.swift"],
       "hash": "cd023586e74f"
@@ -666,11 +662,11 @@
     "ui/home/UpdateCheck.kt": {
       "swift": [],
       "reason": "an iPhone app cannot install itself; it says that a newer version is out and opens the website",
-      "hash": "ce727e13e54d"
+      "hash": "49d09bd72cdd"
     },
     "ui/home/UserTools.kt": {
       "swift": ["Tools/UserTools.swift"],
-      "hash": "25db3864707f"
+      "hash": "7640a83c2160"
     },
     "ui/home/WhatsNew.kt": {
       "swift": ["Home/WhatsNew.swift"],
@@ -708,7 +704,7 @@
     "behind PlatformFeatures.dragPastEdge, false on iPhone (feature set.drag_past_edge)": ["settings_drag_past_edge"],
     "behind PlatformFeatures.graphicsChoice, false on iPhone (feature set.graphics)": ["settings_graphics", "settings_graphics_auto", "settings_graphics_hint", "settings_graphics_note", "settings_graphics_opengl"],
     "behind PlatformFeatures.ffamp, false on iPhone (feature set.media_reader)": ["settings_media", "settings_media_ffamp", "settings_media_hint", "settings_media_standard"],
-    "an iPhone app cannot install itself; it says that a newer version is out and opens the website": ["update_download", "update_download_update", "update_external", "update_installed", "update_metered", "update_size"],
+    "no update check in this fork; the update dialog texts stay unused on iPhone": ["update_available", "update_download", "update_download_update", "update_external", "update_failed", "update_installed", "update_later", "update_latest", "update_metered", "update_size"],
     "Python is part of the iPhone app, so its add-on texts name yt-dlp only; downloads need no notification": ["downloader_engine_about", "downloader_engine_unavailable", "downloader_notify_title", "tools_downloader_intro"],
     "the iPhone always offers the version history here, so it uses the text that mentions it": ["the_project_file_is_missing_or"],
     "the graphics-chip interpolation switch, behind PlatformFeatures.opticalFlow, is for computers only": ["export_hardware_interpolation", "export_hardware_interpolation_hint"],
@@ -716,7 +712,8 @@
     "texts of the computer app that Android never shows either: they sit behind PlatformFeatures.desktop, userFiles or a computer-only dialog": ["desk_export_hide", "desk_export_hide_note", "desk_folder_back", "desk_pin_folder", "desk_remove_media", "desk_remove_media_note", "desk_remove_media_used", "desk_reveal_file", "desk_unlink_folder_plain", "desk_unpin_folder", "live_active", "live_or_type", "live_pair_time", "live_paired_with", "live_scan_with", "live_turn_off", "project_link_import_from_phone", "project_link_scan_image", "send_help", "send_receive_from_phone", "send_to_phone", "settings_lighter_preview"],
     "iPad has the editable list in Menu > Help > Keyboard shortcuts instead of a right click on one tool": ["desk_shortcut_change", "desk_shortcut_reset"],
     "the iPad computer layout uses the same new-project sheet as the phone, with the same choices": ["desk_aspect_ratio", "desk_create_asset", "desk_create_project", "desk_custom", "desk_new_asset"],
-    "the unsupported-phone screen checks the Android graphics driver; every iPhone that runs iOS 17 has Metal": ["unsupported_copied", "unsupported_copy", "unsupported_driver_features", "unsupported_fact_android", "unsupported_fact_gpu", "unsupported_fact_none", "unsupported_fact_unknown", "unsupported_fact_vulkan", "unsupported_no_opengl", "unsupported_no_vulkan", "unsupported_old_vulkan", "unsupported_requirements", "unsupported_skia", "unsupported_still_usable", "unsupported_title", "unsupported_unknown"],
+    "the iOS licences page is not built in Swift yet; the unreadable-licence fallback only exists in the shared page": ["about_licence_unreadable"],
+    "the unsupported-phone screen checks the Android graphics driver; every iPhone that runs iOS 17 has Metal": ["unsupported_copied", "unsupported_copy", "unsupported_driver_features", "unsupported_fact_android", "unsupported_fact_gpu", "unsupported_fact_none", "unsupported_fact_unknown", "unsupported_fact_vulkan", "unsupported_no_opengl", "unsupported_no_vulkan", "unsupported_old_vulkan", "unsupported_skia", "unsupported_still_usable", "unsupported_title", "unsupported_unknown"],
     "installing an update from inside the app and its notification: an iPhone app cannot install itself": ["update_background_hint", "update_channel", "update_checking_download", "update_downloading", "update_foreground_hint", "update_hide", "update_not_installed", "update_notification_downloading", "update_notification_install", "update_notification_ready", "update_notify_channel", "update_notify_done", "update_open_failed", "update_permission_body", "update_permission_denied", "update_permission_first", "update_permission_title", "update_ready_to_install", "update_reconnecting", "update_stopped", "update_waiting"],
     "notification of an Android background service; iOS has none": ["downloader_notify_done", "downloader_notify_failed", "export_notify_channel", "import_notify_done", "import_notify_failed", "import_notify_title"],
     "Android permissions that iOS does not have (nearby devices, storage, one camera notice)": ["send_camera", "send_nearby", "send_nearby_blocked", "storage_permission_explain"],

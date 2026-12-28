@@ -214,8 +214,8 @@
     },
     {
       "id": "tool.custom_brushes",
-      "name": "Brush library: built-in, installed and Community brushes with previews, importing .ambrush, Photoshop .abr, Procreate .brush/.brushset, Krita .kpp/.bundle, GIMP .gbr/.gih/.vbr, MyPaint .myb and pictures",
-      "where": "BrushBrowser.kt, brushes/CustomBrush.kt, brushes/BrushImport.kt, brushes/BrushLibrary.kt, library/Community.kt, model/DrawingModel.kt (brushImage), shared/cpp/drawing.cpp (tip and texture)",
+      "name": "Brush library: built-in and installed brushes with previews, importing .ambrush, Photoshop .abr, Procreate .brush/.brushset, Krita .kpp/.bundle, GIMP .gbr/.gih/.vbr, MyPaint .myb and pictures",
+      "where": "BrushBrowser.kt, brushes/CustomBrush.kt, brushes/BrushImport.kt, brushes/BrushLibrary.kt, model/DrawingModel.kt (brushImage), shared/cpp/drawing.cpp (tip and texture)",
       "android": "untested",
       "macos": "works",
       "windows": "untested",
