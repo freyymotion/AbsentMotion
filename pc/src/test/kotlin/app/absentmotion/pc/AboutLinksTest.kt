@@ -20,7 +20,7 @@ import javax.imageio.ImageIO
 
 @OptIn(ExperimentalTestApi::class)
 class AboutLinksTest {
-    @Test fun theAboutPageOpensTikTokAndYouTube() {
+    @Test fun theAboutPageOnlyOpensTheBaseCredit() {
         val opened = mutableListOf<String>()
         val handler = object : UriHandler { override fun openUri(uri: String) { opened += uri } }
         val dir = File("build/ui-shots/about").also { it.mkdirs() }
@@ -29,11 +29,13 @@ class AboutLinksTest {
             for ((name, size) in listOf("phone" to Size(400f, 860f), "computer" to Size(1280f, 800f))) for ((look, palette) in listOf("light" to Palette.AbsentMotion, "dark" to Palette.Dark)) runSkikoComposeUiTest(size = size) {
                 opened.clear()
                 Am.palette = palette
-                setContent { CompositionLocalProvider(LocalUriHandler provides handler) { Box(Modifier.fillMaxSize().background(Am.SheetBg)) { AboutPage({}, {}, {}) } } }
+                setContent { CompositionLocalProvider(LocalUriHandler provides handler) { Box(Modifier.fillMaxSize().background(Am.SheetBg)) { AboutPage({}, {}) } } }
                 waitForIdle()
-                for (label in listOf("TikTok", "YouTube")) onNodeWithText(label).performScrollTo().performClick()
+                onNodeWithText("TikTok").assertDoesNotExist()
+                onNodeWithText("YouTube").assertDoesNotExist()
+                onNodeWithText("Baseado em AbsentMotion").performScrollTo().performClick()
                 waitForIdle()
-                assertEquals(listOf("https://www.tiktok.com/@absentmotionapp", "https://www.youtube.com/@absentmotion"), opened)
+                assertEquals(listOf("https://github.com/Comett1225/AbsentMotion"), opened)
                 ImageIO.write(onAllNodes(isRoot()).onFirst().captureToImage().toAwtImage(), "png", dir.resolve("$name-$look.png"))
             }
         } finally { Am.palette = before }
