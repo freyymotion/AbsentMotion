@@ -341,22 +341,17 @@
     <string name="settings_summary_tools">เลือกและจัดเรียงเครื่องมือ</string>
     <string name="settings_summary_help">คู่มือและบทแนะนำ</string>
     <string name="settings_summary_advanced">กราฟิก เอนจินสื่อ และอื่นๆ</string>
-    <string name="update_check_on_open">ตรวจหาเวอร์ชันใหม่ทุกครั้งที่เปิดแอป</string>
-    <string name="update_check_note">จะสอบถาม GitHub เพื่อขอแค่หมายเลขเวอร์ชันล่าสุดเท่านั้น</string>
     <string name="update_check_now">ตรวจหาอัปเดต</string>
     <string name="update_available">Frey Motion %1$s พร้อมใช้งาน</string>
     <string name="update_download">ดาวน์โหลด</string>
     <string name="update_later">ไว้ทีหลัง</string>
     <string name="update_latest">คุณใช้เวอร์ชันล่าสุดแล้ว</string>
     <string name="update_failed">ตรวจสอบไม่สำเร็จ ลองอีกครั้งเมื่อออนไลน์</string>
-    <string name="update_turn_on">เปิดใช้งาน</string>
     <string name="update_not_now">ไม่ใช่ตอนนี้</string>
     <string name="update_outdated">อาจแก้ไขแล้วในเวอร์ชันใหม่ (ติดตั้ง %1$s, ล่าสุด %2$s)</string>
     <string name="update_changelog">บันทึกการอัปเดต</string>
     <string name="whats_new_see">ดูสิ่งใหม่ใน %1$s</string>
     <string name="settings_whats_new">มีอะไรใหม่</string>
-    <string name="settings_auto_check_on">ตรวจอัตโนมัติ: เปิด</string>
-    <string name="settings_auto_check_off">ตรวจอัตโนมัติ: ปิด</string>
     <string name="update_open_failed">ไม่มีแอปในเครื่องนี้ที่เปิดลิงก์ได้</string>
     <string name="update_download_update">ดาวน์โหลดอัปเดต</string>
     <string name="update_installed">เวอร์ชันที่ติดตั้ง: %1$s</string>
@@ -733,13 +728,11 @@
     <string name="community_ask_button">เชื่อมต่อ</string>
     <string name="community_too_new">อัปเดต Frey Motion เพื่อดูคลังชุมชน</string>
     <string name="community_filter_projects">โปรเจกต์</string>
-    <string name="community_filter_presets">พรีเซ็ต</string>
     <string name="community_empty">ดูเหมือนว่ายังไม่มีผลงานที่ส่งเข้ามา</string>
     <string name="community_read_more">อ่านเพิ่มเติม</string>
     <string name="community_show_less">แสดงน้อยลง</string>
     <string name="community_adding">กำลังเพิ่ม…</string>
     <string name="community_add">เพิ่ม</string>
-    <string name="community_add_preset">เพิ่มไปยังพรีเซ็ตของฉัน</string>
     <string name="community_added_preset">เพิ่มไปยังพรีเซ็ตของฉันแล้ว</string>
     <string name="preset_share">แชร์ไปยังชุมชน</string>
     <string name="preset_placeholder">ภาพตัวอย่าง</string>
@@ -890,6 +883,7 @@
     <string name="backup_webdav_password">รหัสผ่าน</string>
     <string name="backup_webdav_upload">อัปโหลด</string>
     <string name="backup_webdav_done">อัปโหลดไปยัง %1$s</string>
+    <string name="backup_webdav_http_warning">ที่อยู่นี้ใช้ http โดยไม่มีการเข้ารหัส ข้อมูลสำรองและรหัสผ่านของคุณจะถูกส่งโดยไม่มีการเข้ารหัส</string>
     <string name="backup_backing_up_title">กำลังสำรองข้อมูลโปรเจกต์ทั้งหมด</string>
     <string name="backup_result_title">สำรองข้อมูล</string>
     <string name="backup_restore_result_title">กู้คืน</string>
@@ -915,7 +909,7 @@
     </plurals>
     <string name="about_version">เวอร์ชัน %1$s</string>
     <string name="about_licence_line">ฟรีและโอเพนซอร์ส เผยแพร่ภายใต้สัญญาอนุญาต Apache License 2.0</string>
-    <string name="about_independent_note">AbsentMotion เป็นโปรเจกต์อิสระ ไม่มีความเกี่ยวข้อง ไม่ได้รับการรับรอง และไม่ได้รับการสนับสนุนจากผู้พัฒนาแอปอื่นใด ชื่อผลิตภัณฑ์อื่นเป็นของผู้เป็นเจ้าของ</string>
+    <string name="about_independent_note">Frey Motion เป็นโปรเจกต์อิสระ ไม่มีความเกี่ยวข้อง ไม่ได้รับการรับรอง และไม่ได้รับการสนับสนุนจากผู้พัฒนาแอปอื่นใด ชื่อผลิตภัณฑ์อื่นเป็นของผู้เป็นเจ้าของ</string>
     <string name="about_compatibility_note">Frey Motion สามารถเปิดไฟล์ scene XML และแพ็กเกจ .amproj ที่ส่งออกจาก Alight Motion ได้ และส่งออก scene XML ในรูปแบบเดียวกัน แพ็กเกจของแอปจะถูกบันทึกเป็น .absproj</string>
     <string name="about_loading">กำลังโหลด…</string>
     <string name="about_licence_unreadable">อ่านข้อความใบอนุญาตไม่ได้</string>
@@ -1351,12 +1345,8 @@
     <string name="brushes_import">นำเข้าแปรง</string>
     <string name="brushes_builtin">ในตัว</string>
     <string name="brushes_installed">ติดตั้งแล้ว</string>
-    <string name="brushes_none_installed">ยังไม่มีแปรงที่เพิ่มไว้ นำเข้าไฟล์แปรงหรือเพิ่มจากชุมชน</string>
+    <string name="brushes_none_installed">ยังไม่มีแปรงที่เพิ่ม นำเข้าไฟล์แปรงเพื่อเพิ่ม</string>
     <string name="brushes_formats">ไฟล์แปรงที่นำเข้าได้: Frey Motion (.ambrush), Photoshop (.abr, หัวแปรงแบบรูปภาพ), Procreate (.brush, .brushset), Krita (.kpp, .bundle), GIMP (.gbr, .gih, .vbr), MyPaint (.myb) และรูปภาพ PNG, JPEG หรือ WebP ใดก็ได้เป็นหัวแปรง</string>
-    <string name="brushes_community_note">แปรงจากชุมชนโหลดจาก GitHub ผ่านอินเทอร์เน็ต จะไม่มีการโหลดอะไรจนกว่าคุณจะกดเชื่อมต่อ</string>
-    <string name="brushes_community_empty">ยังไม่มีแปรงจากชุมชน</string>
-    <string name="brushes_community_failed">โหลดแปรงจากชุมชนไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
-    <string name="brushes_retry">ลองอีกครั้ง</string>
     <string name="brushes_remove_title">นำแปรงนี้ออกไหม</string>
     <string name="brushes_import_failed_title">เพิ่มแปรงไม่สำเร็จ</string>
     <string name="brushes_import_some_failed_title">เพิ่มแปรงบางส่วนไม่สำเร็จ</string>
@@ -2610,7 +2600,7 @@
     <string name="preset_numbered">พรีเซ็ต %1$s</string>
     <string name="recovery_your_project">โปรเจกต์ของคุณ</string>
     <string name="caption_layer_name">คำบรรยาย %1$s</string>
-    <string name="tier_needs_latest">ต้องใช้ Android 13 (เวอร์ชัน Latest)</string>
+    <string name="tier_needs_latest">ต้องใช้ Android 13</string>
     <string name="tier_needs_vulkan">ต้องใช้โทรศัพท์ที่รองรับกราฟิก Vulkan</string>
     <string name="unlock_title">โทรศัพท์เครื่องนี้ไม่เหมาะกับฟีเจอร์นี้</string>
     <string name="unlock_text">ฟีเจอร์นี้ต้องใช้กำลังมากกว่าที่โทรศัพท์เครื่องนี้หรือแอปเวอร์ชันนี้มี อาจช้ามาก ทำให้เครื่องร้อน ล้มเหลว หรือทำให้แอปปิดตัว ยังต้องการใช้อยู่หรือไม่</string>
@@ -2618,8 +2608,8 @@
     <string name="feature_flow_high">ออปติคัลโฟลว์ ระดับสูง</string>
     <string name="feature_ai_enhance">เพิ่มคุณภาพด้วย AI</string>
     <string name="feature_best_cutout">การลบพื้นหลังด้วย AI 2.0</string>
-    <string name="about_version_compatible">เวอร์ชัน %1$s Compatible</string>
-    <string name="about_compatible_note">นี่คือเวอร์ชัน Compatible สำหรับ Android 8 ถึง 12 ฟีเจอร์ %1$s ทำงานได้ดีที่สุดบน Android 13 กับเวอร์ชัน Latest แอปจึงถามก่อนใช้งานทุกครั้ง</string>
+    <string name="about_version_compatible">เวอร์ชัน %1$s (Android 8-12)</string>
+    <string name="about_compatible_note">นี่คือเวอร์ชัน สำหรับ Android 8 ถึง 12 ฟีเจอร์ %1$s ทำงานได้ดีที่สุดบน Android 13 กับเวอร์ชัน แอปจึงถามก่อนใช้งานทุกครั้ง</string>
     <string name="low_memory_title">แรมน้อย</string>
     <string name="low_memory_body">โทรศัพท์นี้มีแรม %1$s GB Frey Motion ทำงานได้ดีที่สุดเมื่อมีแรม 3 GB ขึ้นไป โปรเจกต์ยาว วิดีโอขนาดใหญ่ และเอฟเฟกต์จำนวนมากอาจทำให้แอปทำงานช้าหรือปิดตัวลง</string>
     <string name="preview_cache_cancel_render">หยุดเรนเดอร์ตัวอย่าง</string>
@@ -2980,7 +2970,6 @@
     <string name="desk_tutorial_page_note">ทัวร์สั้น ๆ ในโปรเจกต์ฝึกหัด โปรเจกต์ของคุณจะไม่ถูกแตะต้อง</string>
     <string name="desk_welcome_title">ยินดีต้อนรับสู่ Frey Motion</string>
     <string name="desk_welcome_body">ตัวแก้ไขโมชันกราฟิกฟรี เลือกภาษาของคุณเพื่อเริ่มต้น</string>
-    <string name="desk_welcome_updates_title">อัปเดตอยู่เสมอ</string>
     <string name="desk_welcome_start">เริ่มต้นใช้งาน</string>
     <string name="desk_camera_starting">กำลังเปิดกล้อง…</string>
     <string name="desk_camera_none">ไม่พบกล้อง เชื่อมต่อกล้องแล้วเปิดหน้าต่างนี้อีกครั้ง</string>
@@ -3351,10 +3340,6 @@
     <string name="community_effect_version">%1$s (v%2$d)</string>
     <string name="community_effects_included">เอฟเฟกต์ที่รวมอยู่</string>
     <string name="community_downloaded">ดาวน์โหลดแล้ว</string>
-    <string name="pack_update_title">%1$s มีอัปเดต</string>
-    <plurals name="pack_update_body">
-        <item quantity="other">เอฟเฟกต์ใหม่หรืออัปเดต %1$d รายการ</item>
-    </plurals>
     <string name="project_link_qr_failed">นำเข้าไม่ได้</string>
     <string name="project_link_qr_files">ไฟล์</string>
     <string name="project_link_qr_found">พบโค้ด QR: %1$d</string>

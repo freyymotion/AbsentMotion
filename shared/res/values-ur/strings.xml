@@ -342,22 +342,17 @@
     <string name="settings_summary_tools">ٹولز منتخب اور ترتیب دیں</string>
     <string name="settings_summary_help">گائیڈز اور ٹیوٹوریل</string>
     <string name="settings_summary_advanced">گرافکس، میڈیا انجن اور مزید</string>
-    <string name="update_check_on_open">ہر بار ایپ کھلنے پر نیا ورژن چیک کریں</string>
-    <string name="update_check_note">یہ صرف GitHub سے تازہ ترین ورژن نمبر پوچھتا ہے۔</string>
     <string name="update_check_now">اپ ڈیٹ چیک کریں</string>
     <string name="update_available">‏Frey Motion %1$s دستیاب ہے</string>
     <string name="update_download">ڈاؤن لوڈ</string>
     <string name="update_later">بعد میں</string>
     <string name="update_latest">آپ کے پاس تازہ ترین ورژن ہے</string>
     <string name="update_failed">چیک نہیں ہو سکا، آن لائن ہونے پر دوبارہ کوشش کریں</string>
-    <string name="update_turn_on">اسے آن کریں</string>
     <string name="update_not_now">ابھی نہیں</string>
     <string name="update_outdated">یہ نئی ورژن میں ٹھیک ہو سکتا ہے (نصب شدہ %1$s، تازہ ترین %2$s)۔</string>
     <string name="update_changelog">چینج لاگ</string>
     <string name="whats_new_see">‏%1$s میں نیا کیا ہے دیکھیں</string>
     <string name="settings_whats_new">نیا کیا ہے</string>
-    <string name="settings_auto_check_on">آٹو چیک: آن</string>
-    <string name="settings_auto_check_off">آٹو چیک: بند</string>
     <string name="update_open_failed">اس ڈیوائس پر کوئی ایپ یہ لنک نہیں کھول سکتی۔</string>
     <string name="update_download_update">اپ ڈیٹ ڈاؤن لوڈ کریں</string>
     <string name="update_installed">نصب شدہ ورژن: %1$s</string>
@@ -739,13 +734,11 @@
     <string name="community_ask_button">کنیکٹ</string>
     <string name="community_too_new">کمیونٹی لائبریری دیکھنے کے لیے Frey Motion اپ ڈیٹ کریں</string>
     <string name="community_filter_projects">پروجیکٹس</string>
-    <string name="community_filter_presets">پریسیٹس</string>
     <string name="community_empty">لگتا ہے ابھی تک کوئی جمع کرائی گئی چیز نہیں ہے</string>
     <string name="community_read_more">مزید پڑھیں</string>
     <string name="community_show_less">کم دکھائیں</string>
     <string name="community_adding">شامل کیا جا رہا ہے…</string>
     <string name="community_add">شامل کریں</string>
-    <string name="community_add_preset">میرے پریسیٹس میں شامل کریں</string>
     <string name="community_added_preset">میرے پریسیٹس میں شامل کر دیا گیا</string>
     <string name="preset_share">کمیونٹی میں شیئر کریں</string>
     <string name="preset_placeholder">پلیس ہولڈر</string>
@@ -896,6 +889,7 @@
     <string name="backup_webdav_password">پاس ورڈ</string>
     <string name="backup_webdav_upload">اپ لوڈ</string>
     <string name="backup_webdav_done">‏%1$s پر اپ لوڈ ہو گیا</string>
+    <string name="backup_webdav_http_warning">یہ پتہ بغیر خفیہ کاری کے http استعمال کرتا ہے۔ آپ کا بیک اپ اور پاس ورڈ بغیر خفیہ کاری کے بھیجا جائے گا۔</string>
     <string name="backup_backing_up_title">تمام پروجیکٹس کا بیک اپ بنایا جا رہا ہے</string>
     <string name="backup_result_title">بیک اپ</string>
     <string name="backup_restore_result_title">بحالی</string>
@@ -924,7 +918,7 @@
     </plurals>
     <string name="about_version">ورژن %1$s</string>
     <string name="about_licence_line">مفت اور اوپن سورس، Apache License 2.0 کے تحت لائسنس یافتہ۔</string>
-    <string name="about_independent_note">‏AbsentMotion ایک آزاد پروجیکٹ ہے۔ یہ کسی دوسرے ایپ بنانے والے سے وابستہ نہیں، نہ ان کی توثیق یا سرپرستی حاصل ہے؛ دیگر مصنوعات کے نام ان کے مالکان کے ہیں۔</string>
+    <string name="about_independent_note">‏Frey Motion ایک آزاد پروجیکٹ ہے۔ یہ کسی دوسرے ایپ بنانے والے سے وابستہ نہیں، نہ ان کی توثیق یا سرپرستی حاصل ہے؛ دیگر مصنوعات کے نام ان کے مالکان کے ہیں۔</string>
     <string name="about_compatibility_note">‏Frey Motion، Alight Motion سے ایکسپورٹ کی گئی scene XML فائلیں اور .amproj پیکجز کھول سکتا ہے، اور scene XML اسی فارمیٹ میں ایکسپورٹ کرتا ہے۔ یہ اپنے پیکجز .absproj کے طور پر محفوظ کرتا ہے۔</string>
     <string name="about_loading">لوڈ ہو رہا ہے…</string>
     <string name="about_licence_unreadable">لائسنس کا متن پڑھا نہیں جا سکا۔</string>
@@ -1367,12 +1361,8 @@
     <string name="brushes_import">برشز امپورٹ کریں</string>
     <string name="brushes_builtin">بلٹ اِن</string>
     <string name="brushes_installed">شامل کردہ</string>
-    <string name="brushes_none_installed">ابھی تک کوئی برش شامل نہیں کیا گیا۔ برش فائلیں امپورٹ کریں یا کمیونٹی سے کچھ شامل کریں۔</string>
+    <string name="brushes_none_installed">ابھی کوئی برش شامل نہیں کیا گیا۔ شامل کرنے کے لیے برش فائلیں درآمد کریں۔</string>
     <string name="brushes_formats">وہ برش فائلیں جو آپ امپورٹ کر سکتے ہیں: Frey Motion (.ambrush)، Photoshop (.abr، تصویری ٹپس)، Procreate (.brush، .brushset)، Krita (.kpp، .bundle)، GIMP (.gbr، .gih، .vbr)، MyPaint (.myb)، اور کوئی بھی PNG، JPEG یا WebP تصویر بطور برش ٹپ۔</string>
-    <string name="brushes_community_note">کمیونٹی برشز انٹرنیٹ پر GitHub سے لوڈ ہوتے ہیں۔ جب تک آپ کنیکٹ نہیں دباتے، کچھ بھی لوڈ نہیں ہوتا۔</string>
-    <string name="brushes_community_empty">ابھی تک کوئی کمیونٹی برش نہیں ہے۔</string>
-    <string name="brushes_community_failed">کمیونٹی برشز لوڈ نہیں ہو سکے۔ کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
-    <string name="brushes_retry">دوبارہ کوشش کریں</string>
     <string name="brushes_remove_title">یہ برش ہٹائیں؟</string>
     <string name="brushes_import_failed_title">برشز شامل نہیں ہو سکے</string>
     <string name="brushes_import_some_failed_title">کچھ برشز شامل نہیں ہو سکے</string>
@@ -2643,7 +2633,7 @@
     <string name="preset_numbered">پریسیٹ %1$s</string>
     <string name="recovery_your_project">آپ کا پروجیکٹ</string>
     <string name="caption_layer_name">کیپشن %1$s</string>
-    <string name="tier_needs_latest">‏Android 13 (Latest ورژن) درکار ہے</string>
+    <string name="tier_needs_latest">‏Android 13 درکار ہے</string>
     <string name="tier_needs_vulkan">‏Vulkan گرافکس والا فون درکار ہے</string>
     <string name="unlock_title">یہ فون اس کام کے لیے نہیں بنا</string>
     <string name="unlock_text">اس کے لیے اس فون یا ایپ کے اس ورژن سے زیادہ طاقت درکار ہے۔ یہ بہت سست ہو سکتا ہے، فون گرم کر سکتا ہے، ناکام ہو سکتا ہے یا ایپ بند کر سکتا ہے۔ پھر بھی استعمال کریں؟</string>
@@ -2651,8 +2641,8 @@
     <string name="feature_flow_high">آپٹیکل فلو ہائی</string>
     <string name="feature_ai_enhance">‏AI اینہانس</string>
     <string name="feature_best_cutout">‏AI بیک گراؤنڈ ریموول 2.0</string>
-    <string name="about_version_compatible">ورژن %1$s Compatible</string>
-    <string name="about_compatible_note">یہ Android 8 سے 12 کے لیے Compatible ورژن ہے۔ %1$s: یہ Android 13 اور Latest ورژن پر سب سے بہتر چلتے ہیں، اس لیے یہاں ایپ ہر استعمال سے پہلے پوچھتی ہے۔</string>
+    <string name="about_version_compatible">ورژن %1$s (Android 8-12)</string>
+    <string name="about_compatible_note">یہ Android 8 سے 12 کے لیے ورژن ہے۔ %1$s: یہ Android 13 اور ورژن پر سب سے بہتر چلتے ہیں، اس لیے یہاں ایپ ہر استعمال سے پہلے پوچھتی ہے۔</string>
     <string name="low_memory_title">کم میموری</string>
     <string name="low_memory_body">اس فون میں %1$s GB میموری ہے۔ Frey Motion 3 GB یا اس سے زیادہ کے ساتھ بہترین کام کرتا ہے: لمبے پروجیکٹس، بڑی ویڈیوز اور بہت سے ایفیکٹس سست ہو سکتے ہیں یا ایپ بند ہو سکتی ہے۔</string>
     <string name="preview_cache_cancel_render">پری ویو کی رینڈرنگ روکیں</string>
@@ -3019,7 +3009,6 @@
     <string name="desk_tutorial_page_note">پریکٹس پروجیکٹ میں مختصر ٹورز۔ آپ کے اپنے پروجیکٹس جوں کے توں رہتے ہیں۔</string>
     <string name="desk_welcome_title">‏Frey Motion میں خوش آمدید</string>
     <string name="desk_welcome_body">موشن گرافکس کے لیے ایک مفت ایڈیٹر۔ شروع کرنے کے لیے اپنی زبان منتخب کریں۔</string>
-    <string name="desk_welcome_updates_title">اپ ٹو ڈیٹ رہیں</string>
     <string name="desk_welcome_start">شروع کریں</string>
     <string name="desk_camera_starting">کیمرہ شروع ہو رہا ہے…</string>
     <string name="desk_camera_none">کوئی کیمرہ نہیں ملا۔ ایک کنیکٹ کریں، پھر یہ ونڈو دوبارہ کھولیں۔</string>
@@ -3395,11 +3384,6 @@
     <string name="community_effect_version">‏%1$s (v%2$d)</string>
     <string name="community_effects_included">شامل ایفیکٹس</string>
     <string name="community_downloaded">ڈاؤن لوڈ ہو گیا</string>
-    <string name="pack_update_title">‏%1$s کے لیے اپ ڈیٹ موجود ہے</string>
-    <plurals name="pack_update_body">
-        <item quantity="one">‏%1$d نیا یا اپ ڈیٹ شدہ ایفیکٹ۔</item>
-        <item quantity="other">‏%1$d نئے یا اپ ڈیٹ شدہ ایفیکٹس۔</item>
-    </plurals>
     <string name="project_link_qr_failed">امپورٹ نہیں ہو سکا</string>
     <string name="project_link_qr_files">فائلز</string>
     <string name="project_link_qr_found">ملے ہوئے QR کوڈ: %1$d</string>

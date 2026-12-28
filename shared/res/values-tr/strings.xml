@@ -342,22 +342,17 @@
     <string name="settings_summary_tools">Araçları seçin ve sıralayın</string>
     <string name="settings_summary_help">Kılavuzlar ve eğitim</string>
     <string name="settings_summary_advanced">Grafik, medya motoru ve daha fazlası</string>
-    <string name="update_check_on_open">Uygulama her açıldığında yeni sürümü denetle</string>
-    <string name="update_check_note">Yalnızca GitHub\'dan en son sürüm numarasını ister.</string>
     <string name="update_check_now">Güncellemeyi denetle</string>
     <string name="update_available">Frey Motion %1$s kullanılabilir</string>
     <string name="update_download">İndir</string>
     <string name="update_later">Daha sonra</string>
     <string name="update_latest">En son sürümdesiniz</string>
     <string name="update_failed">Denetlenemedi, çevrimiçi olduğunuzda tekrar deneyin</string>
-    <string name="update_turn_on">Aç</string>
     <string name="update_not_now">Şimdi değil</string>
     <string name="update_outdated">Bu, yeni sürümde düzeltilmiş olabilir (yüklü %1$s, en yeni %2$s).</string>
     <string name="update_changelog">Sürüm notları</string>
     <string name="whats_new_see">%1$s sürümündeki yenilikleri gör</string>
     <string name="settings_whats_new">Yenilikler</string>
-    <string name="settings_auto_check_on">Otomatik denetim: Açık</string>
-    <string name="settings_auto_check_off">Otomatik denetim: Kapalı</string>
     <string name="update_open_failed">Bu cihazda bağlantıyı açabilecek bir uygulama yok.</string>
     <string name="update_download_update">Güncellemeyi indir</string>
     <string name="update_installed">Yüklü sürüm: %1$s</string>
@@ -739,13 +734,11 @@
     <string name="community_ask_button">Bağlan</string>
     <string name="community_too_new">Topluluk kitaplığını görmek için Frey Motion\'ı güncelleyin</string>
     <string name="community_filter_projects">Projeler</string>
-    <string name="community_filter_presets">Ön ayarlar</string>
     <string name="community_empty">Henüz gönderim yok gibi görünüyor</string>
     <string name="community_read_more">Devamını oku</string>
     <string name="community_show_less">Daha az göster</string>
     <string name="community_adding">Ekleniyor…</string>
     <string name="community_add">Ekle</string>
-    <string name="community_add_preset">Ön ayarlarıma ekle</string>
     <string name="community_added_preset">Ön ayarlarıma eklendi</string>
     <string name="preset_share">Topluluğa paylaş</string>
     <string name="preset_placeholder">Yer tutucu</string>
@@ -896,6 +889,7 @@
     <string name="backup_webdav_password">Parola</string>
     <string name="backup_webdav_upload">Yükle</string>
     <string name="backup_webdav_done">%1$s konumuna yüklendi</string>
+    <string name="backup_webdav_http_warning">Bu adres şifreleme olmadan http kullanıyor. Yedeğiniz ve parolanız şifrelenmeden gönderilecek.</string>
     <string name="backup_backing_up_title">Tüm projeler yedekleniyor</string>
     <string name="backup_result_title">Yedekleme</string>
     <string name="backup_restore_result_title">Geri yükleme</string>
@@ -924,7 +918,7 @@
     </plurals>
     <string name="about_version">Sürüm %1$s</string>
     <string name="about_licence_line">Ücretsiz ve açık kaynak, Apache Lisansı 2.0 ile lisanslanmıştır.</string>
-    <string name="about_independent_note">AbsentMotion bağımsız bir projedir. Başka hiçbir uygulama üreticisiyle bağlantılı değildir, onlar tarafından onaylanmamış veya desteklenmemiştir; diğer ürünlerin adları sahiplerine aittir.</string>
+    <string name="about_independent_note">Frey Motion bağımsız bir projedir. Başka hiçbir uygulama üreticisiyle bağlantılı değildir, onlar tarafından onaylanmamış veya desteklenmemiştir; diğer ürünlerin adları sahiplerine aittir.</string>
     <string name="about_compatibility_note">Frey Motion, Alight Motion\'dan dışa aktarılan sahne XML dosyalarını ve .amproj paketlerini açabilir ve sahne XML\'ini aynı biçimde dışa aktarır. Kendi paketlerini .absproj olarak kaydeder.</string>
     <string name="about_loading">Yükleniyor…</string>
     <string name="about_licence_unreadable">Lisans metni okunamadı.</string>
@@ -1367,12 +1361,8 @@
     <string name="brushes_import">Fırçaları içe aktar</string>
     <string name="brushes_builtin">Yerleşik</string>
     <string name="brushes_installed">Yüklü</string>
-    <string name="brushes_none_installed">Henüz fırça eklenmedi. Fırça dosyalarını içe aktarın veya Topluluk\'tan ekleyin.</string>
+    <string name="brushes_none_installed">Henüz fırça eklenmedi. Eklemek için fırça dosyalarını içe aktarın.</string>
     <string name="brushes_formats">İçe aktarabileceğiniz fırça dosyaları: Frey Motion (.ambrush), Photoshop (.abr, görsel uçlar), Procreate (.brush, .brushset), Krita (.kpp, .bundle), GIMP (.gbr, .gih, .vbr), MyPaint (.myb) ve fırça ucu olarak kullanılabilen tüm PNG, JPEG veya WebP görselleri.</string>
-    <string name="brushes_community_note">Topluluk fırçaları internet üzerinden GitHub\'dan yüklenir. Bağlan\'a basana kadar hiçbir şey yüklenmez.</string>
-    <string name="brushes_community_empty">Henüz Topluluk fırçası yok.</string>
-    <string name="brushes_community_failed">Topluluk fırçaları yüklenemedi. Bağlantıyı kontrol edip tekrar deneyin.</string>
-    <string name="brushes_retry">Tekrar dene</string>
     <string name="brushes_remove_title">Bu fırça kaldırılsın mı?</string>
     <string name="brushes_import_failed_title">Fırçalar eklenemedi</string>
     <string name="brushes_import_some_failed_title">Bazı fırçalar eklenemedi</string>
@@ -2643,7 +2633,7 @@
     <string name="preset_numbered">Ön ayar %1$s</string>
     <string name="recovery_your_project">projeniz</string>
     <string name="caption_layer_name">Altyazı %1$s</string>
-    <string name="tier_needs_latest">Android 13 (Latest sürümü) gerekir</string>
+    <string name="tier_needs_latest">Android 13 gerekir</string>
     <string name="tier_needs_vulkan">Vulkan grafik destekli bir telefon gerekir</string>
     <string name="unlock_title">Bu telefon buna uygun değil</string>
     <string name="unlock_text">Bu, telefonunuzun veya uygulamanın bu sürümünün sunabileceğinden daha fazla güç gerektiriyor. Çok yavaş çalışabilir, telefonu ısıtabilir, başarısız olabilir veya uygulamayı kapatabilir. Yine de kullanılsın mı?</string>
@@ -2651,8 +2641,8 @@
     <string name="feature_flow_high">Optik akış High</string>
     <string name="feature_ai_enhance">AI İyileştirme</string>
     <string name="feature_best_cutout">AI arka plan kaldırma 2.0</string>
-    <string name="about_version_compatible">Sürüm %1$s Compatible</string>
-    <string name="about_compatible_note">Bu, Android 8 ile 12 için Compatible sürümüdür. %1$s en iyi Android 13\'te Latest sürümüyle çalışır; bu yüzden uygulama burada her kullanımdan önce sorar.</string>
+    <string name="about_version_compatible">Sürüm %1$s (Android 8-12)</string>
+    <string name="about_compatible_note">Bu, Android 8 ile 12 için sürümüdür. %1$s en iyi Android 13\'te sürümüyle çalışır; bu yüzden uygulama burada her kullanımdan önce sorar.</string>
     <string name="low_memory_title">Düşük bellek</string>
     <string name="low_memory_body">Bu telefonda %1$s GB bellek var. Frey Motion en iyi 3 GB veya daha fazlasıyla çalışır: uzun projeler, büyük videolar ve çok sayıda efekt yavaşlayabilir veya uygulamayı kapatabilir.</string>
     <string name="preview_cache_cancel_render">İşlemeyi durdur</string>
@@ -3019,7 +3009,6 @@
     <string name="desk_tutorial_page_note">Alıştırma projesinde kısa turlar. Kendi projelerinize dokunulmaz.</string>
     <string name="desk_welcome_title">Frey Motion\'a hoş geldiniz</string>
     <string name="desk_welcome_body">Hareketli grafikler için ücretsiz bir düzenleyici. Başlamak için dilinizi seçin.</string>
-    <string name="desk_welcome_updates_title">Güncel kalın</string>
     <string name="desk_welcome_start">Başla</string>
     <string name="desk_camera_starting">Kamera başlatılıyor…</string>
     <string name="desk_camera_none">Kamera bulunamadı. Bir kamera bağlayın, sonra bu pencereyi yeniden açın.</string>
@@ -3395,11 +3384,6 @@
     <string name="community_effect_version">%1$s (v%2$d)</string>
     <string name="community_effects_included">İçerdiği efektler</string>
     <string name="community_downloaded">İndirildi</string>
-    <string name="pack_update_title">%1$s için güncelleme var</string>
-    <plurals name="pack_update_body">
-        <item quantity="one">%1$d yeni veya güncellenmiş efekt.</item>
-        <item quantity="other">%1$d yeni veya güncellenmiş efekt.</item>
-    </plurals>
     <string name="project_link_qr_failed">İçe aktarılamadı</string>
     <string name="project_link_qr_files">Dosyalar</string>
     <string name="project_link_qr_found">Bulunan QR kodu: %1$d</string>

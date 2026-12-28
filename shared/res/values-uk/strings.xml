@@ -344,22 +344,17 @@
     <string name="settings_summary_tools">Вибір і порядок інструментів</string>
     <string name="settings_summary_help">Посібники та навчання</string>
     <string name="settings_summary_advanced">Графіка, медіарушій та інше</string>
-    <string name="update_check_on_open">Перевіряти наявність нової версії щоразу, коли відкривається застосунок</string>
-    <string name="update_check_note">Він лише запитує в GitHub номер останньої версії.</string>
     <string name="update_check_now">Перевірити оновлення</string>
     <string name="update_available">Доступна версія Frey Motion %1$s</string>
     <string name="update_download">Завантажити</string>
     <string name="update_later">Пізніше</string>
     <string name="update_latest">У вас остання версія</string>
     <string name="update_failed">Не вдалося перевірити, спробуйте ще раз, коли будете онлайн</string>
-    <string name="update_turn_on">Увімкнути</string>
     <string name="update_not_now">Не зараз</string>
     <string name="update_outdated">Це могло бути виправлено в новішій версії (встановлено %1$s, найновіша %2$s).</string>
     <string name="update_changelog">Список змін</string>
     <string name="whats_new_see">Що нового у %1$s</string>
     <string name="settings_whats_new">Що нового</string>
-    <string name="settings_auto_check_on">Автоперевірка: увімк.</string>
-    <string name="settings_auto_check_off">Автоперевірка: вимк.</string>
     <string name="update_open_failed">На цьому пристрої немає застосунку, який може відкрити посилання.</string>
     <string name="update_download_update">Завантажити оновлення</string>
     <string name="update_installed">Встановлена версія: %1$s</string>
@@ -751,13 +746,11 @@
     <string name="community_ask_button">Під’єднатися</string>
     <string name="community_too_new">Оновіть Frey Motion, щоб побачити бібліотеку спільноти</string>
     <string name="community_filter_projects">Проєкти</string>
-    <string name="community_filter_presets">Пресети</string>
     <string name="community_empty">Схоже, поки що немає жодних надісланих матеріалів</string>
     <string name="community_read_more">Читати далі</string>
     <string name="community_show_less">Згорнути</string>
     <string name="community_adding">Додавання…</string>
     <string name="community_add">Додати</string>
-    <string name="community_add_preset">Додати до «Мої пресети»</string>
     <string name="community_added_preset">Додано до «Мої пресети»</string>
     <string name="preset_share">Поділитися зі спільнотою</string>
     <string name="preset_placeholder">Зразок</string>
@@ -908,6 +901,7 @@
     <string name="backup_webdav_password">Пароль</string>
     <string name="backup_webdav_upload">Завантажити</string>
     <string name="backup_webdav_done">Завантажено до %1$s</string>
+    <string name="backup_webdav_http_warning">Ця адреса використовує http, без шифрування. Резервну копію та пароль буде надіслано без шифрування.</string>
     <string name="backup_backing_up_title">Резервне копіювання всіх проєктів</string>
     <string name="backup_result_title">Резервна копія</string>
     <string name="backup_restore_result_title">Відновлення</string>
@@ -942,7 +936,7 @@
     </plurals>
     <string name="about_version">Версія %1$s</string>
     <string name="about_licence_line">Вільне програмне забезпечення з відкритим кодом за ліцензією Apache 2.0.</string>
-    <string name="about_independent_note">AbsentMotion — незалежний проєкт. Він не пов\'язаний з іншими розробниками застосунків, не схвалений і не спонсорований ними; назви інших продуктів належать їхнім власникам.</string>
+    <string name="about_independent_note">Frey Motion — незалежний проєкт. Він не пов\'язаний з іншими розробниками застосунків, не схвалений і не спонсорований ними; назви інших продуктів належать їхнім власникам.</string>
     <string name="about_compatibility_note">Frey Motion відкриває XML-файли сцен і пакети .amproj, експортовані з Alight Motion, а також експортує XML сцен у тому самому форматі. Власні пакети він зберігає як .absproj.</string>
     <string name="about_loading">Завантаження…</string>
     <string name="about_licence_unreadable">Не вдалося прочитати текст ліцензії.</string>
@@ -1399,12 +1393,8 @@
     <string name="brushes_import">Імпортувати пензлі</string>
     <string name="brushes_builtin">Вбудовані</string>
     <string name="brushes_installed">Установлені</string>
-    <string name="brushes_none_installed">Пензлі ще не додано. Імпортуйте файли пензлів або додайте їх зі спільноти.</string>
+    <string name="brushes_none_installed">Пензлів ще не додано. Імпортуйте файли пензлів, щоб додати.</string>
     <string name="brushes_formats">Файли пензлів, які можна імпортувати: Frey Motion (.ambrush), Photoshop (.abr, відбитки-зображення), Procreate (.brush, .brushset), Krita (.kpp, .bundle), GIMP (.gbr, .gih, .vbr), MyPaint (.myb), а також будь-яке зображення PNG, JPEG або WebP як відбиток пензля.</string>
-    <string name="brushes_community_note">Пензлі спільноти завантажуються з GitHub через інтернет. Нічого не завантажується, доки ви не натиснете «Під’єднатися».</string>
-    <string name="brushes_community_empty">Пензлів спільноти поки немає.</string>
-    <string name="brushes_community_failed">Не вдалося завантажити пензлі спільноти. Перевірте з’єднання та спробуйте ще раз.</string>
-    <string name="brushes_retry">Спробувати ще раз</string>
     <string name="brushes_remove_title">Видалити цей пензель?</string>
     <string name="brushes_import_failed_title">Не вдалося додати пензлі</string>
     <string name="brushes_import_some_failed_title">Не вдалося додати деякі пензлі</string>
@@ -2709,7 +2699,7 @@
     <string name="preset_numbered">Пресет %1$s</string>
     <string name="recovery_your_project">ваш проєкт</string>
     <string name="caption_layer_name">Субтитри %1$s</string>
-    <string name="tier_needs_latest">Потрібен Android 13 (версія Latest)</string>
+    <string name="tier_needs_latest">Потрібен Android 13</string>
     <string name="tier_needs_vulkan">Потрібен телефон із графікою Vulkan</string>
     <string name="unlock_title">Цей телефон на таке не розрахований</string>
     <string name="unlock_text">Для цього потрібно більше потужності, ніж має цей телефон або ця версія застосунку. Робота може бути дуже повільною, телефон може нагрітися, операція може не вдатися, а застосунок — закритися. Усе одно використати?</string>
@@ -2717,8 +2707,8 @@
     <string name="feature_flow_high">Оптичний потік: високий</string>
     <string name="feature_ai_enhance">ШІ-покращення</string>
     <string name="feature_best_cutout">ШІ-видалення фону 2.0</string>
-    <string name="about_version_compatible">Версія %1$s Compatible</string>
-    <string name="about_compatible_note">Це версія Compatible для Android 8–12. %1$s: ці функції найкраще працюють на Android 13 у версії Latest, тому тут застосунок питає перед кожним використанням.</string>
+    <string name="about_version_compatible">Версія %1$s (Android 8-12)</string>
+    <string name="about_compatible_note">Це версія для Android 8–12. %1$s: ці функції найкраще працюють на Android 13 у версії, тому тут застосунок питає перед кожним використанням.</string>
     <string name="low_memory_title">Мало пам\'яті</string>
     <string name="low_memory_body">У цього телефона %1$s ГБ пам\'яті. Frey Motion працює найкраще з 3 ГБ і більше: довгі проєкти, великі відео та багато ефектів можуть гальмувати або закривати застосунок.</string>
     <string name="preview_cache_cancel_render">Зупинити рендеринг перегляду</string>
@@ -3097,7 +3087,6 @@
     <string name="desk_tutorial_page_note">Короткі огляди в навчальному проєкті. Ваші власні проєкти залишаються недоторканими.</string>
     <string name="desk_welcome_title">Ласкаво просимо до Frey Motion</string>
     <string name="desk_welcome_body">Безкоштовний редактор для моушн-графіки. Виберіть мову, щоб почати.</string>
-    <string name="desk_welcome_updates_title">Будьте в курсі</string>
     <string name="desk_welcome_start">Почати</string>
     <string name="desk_camera_starting">Запуск камери…</string>
     <string name="desk_camera_none">Камеру не знайдено. Підключіть її та знову відкрийте це вікно.</string>
@@ -3483,13 +3472,6 @@
     <string name="community_effect_version">%1$s (v%2$d)</string>
     <string name="community_effects_included">Ефекти в наборі</string>
     <string name="community_downloaded">Завантажено</string>
-    <string name="pack_update_title">Є оновлення для %1$s</string>
-    <plurals name="pack_update_body">
-        <item quantity="one">%1$d новий або оновлений ефект.</item>
-        <item quantity="few">%1$d нові або оновлені ефекти.</item>
-        <item quantity="many">%1$d нових або оновлених ефектів.</item>
-        <item quantity="other">%1$d нових або оновлених ефектів.</item>
-    </plurals>
     <string name="project_link_qr_failed">Не вдалося імпортувати</string>
     <string name="project_link_qr_files">Файли</string>
     <string name="project_link_qr_found">Знайдено QR-кодів: %1$d</string>
