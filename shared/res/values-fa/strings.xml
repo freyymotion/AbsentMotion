@@ -342,22 +342,17 @@
     <string name="settings_summary_tools">انتخاب و ترتیب ابزارها</string>
     <string name="settings_summary_help">راهنماها و آموزش</string>
     <string name="settings_summary_advanced">گرافیک، موتور رسانه و بیشتر</string>
-    <string name="update_check_on_open">هر بار بازشدن برنامه، نسخه جدید بررسی شود</string>
-    <string name="update_check_note">فقط شماره آخرین نسخه از GitHub پرسیده می‌شود.</string>
     <string name="update_check_now">بررسی به‌روزرسانی</string>
     <string name="update_available">‏Frey Motion %1$s در دسترس است</string>
     <string name="update_download">دانلود</string>
     <string name="update_later">بعداً</string>
     <string name="update_latest">شما آخرین نسخه را دارید</string>
     <string name="update_failed">بررسی ممکن نشد؛ وقتی آنلاین بودید دوباره امتحان کنید</string>
-    <string name="update_turn_on">روشنش کنید</string>
     <string name="update_not_now">الان نه</string>
     <string name="update_outdated">این مشکل ممکن است در نسخه جدیدتر برطرف شده باشد (نصب‌شده %1$s، جدیدترین %2$s).</string>
     <string name="update_changelog">تغییرات</string>
     <string name="whats_new_see">ببینید در %1$s چه چیزهایی تازه است</string>
     <string name="settings_whats_new">چه چیزهایی تازه است</string>
-    <string name="settings_auto_check_on">بررسی خودکار: روشن</string>
-    <string name="settings_auto_check_off">بررسی خودکار: خاموش</string>
     <string name="update_open_failed">هیچ برنامه‌ای در این دستگاه نمی‌تواند این پیوند را باز کند.</string>
     <string name="update_download_update">دانلود به‌روزرسانی</string>
     <string name="update_installed">نسخهٔ نصب‌شده: %1$s</string>
@@ -739,13 +734,11 @@
     <string name="community_ask_button">اتصال</string>
     <string name="community_too_new">برای مشاهده کتابخانه انجمن، Frey Motion را به‌روزرسانی کنید</string>
     <string name="community_filter_projects">پروژه‌ها</string>
-    <string name="community_filter_presets">پریست‌ها</string>
     <string name="community_empty">به نظر می‌رسد هنوز هیچ ارسالی وجود ندارد</string>
     <string name="community_read_more">بیشتر بخوانید</string>
     <string name="community_show_less">نمایش کمتر</string>
     <string name="community_adding">در حال افزودن…</string>
     <string name="community_add">افزودن</string>
-    <string name="community_add_preset">افزودن به پریست‌های من</string>
     <string name="community_added_preset">به پریست‌های من اضافه شد</string>
     <string name="preset_share">اشتراک‌گذاری در انجمن</string>
     <string name="preset_placeholder">جایگزین</string>
@@ -896,6 +889,7 @@
     <string name="backup_webdav_password">گذرواژه</string>
     <string name="backup_webdav_upload">بارگذاری</string>
     <string name="backup_webdav_done">بارگذاری شد در %1$s</string>
+    <string name="backup_webdav_http_warning">این نشانی از http بدون رمزنگاری استفاده می‌کند. پشتیبان و گذرواژه شما بدون رمزنگاری فرستاده می‌شوند.</string>
     <string name="backup_backing_up_title">در حال پشتیبان‌گیری از همه پروژه‌ها</string>
     <string name="backup_result_title">پشتیبان‌گیری</string>
     <string name="backup_restore_result_title">بازیابی</string>
@@ -924,7 +918,7 @@
     </plurals>
     <string name="about_version">نسخه %1$s</string>
     <string name="about_licence_line">رایگان و متن‌باز، با مجوز Apache نسخه 2.0.</string>
-    <string name="about_independent_note">‏AbsentMotion یک پروژه مستقل است. وابسته به هیچ سازنده اپ دیگری نیست و توسط آن‌ها تأیید یا حمایت نمی‌شود؛ نام محصولات دیگر متعلق به صاحبانشان است.</string>
+    <string name="about_independent_note">‏Frey Motion یک پروژه مستقل است. وابسته به هیچ سازنده اپ دیگری نیست و توسط آن‌ها تأیید یا حمایت نمی‌شود؛ نام محصولات دیگر متعلق به صاحبانشان است.</string>
     <string name="about_compatibility_note">‏Frey Motion می‌تواند فایل‌های XML صحنه و بسته‌های .amproj خروجی‌گرفته‌شده از Alight Motion را باز کند و XML صحنه را در همان قالب خروجی می‌دهد. بسته‌های خودش را با پسوند .absproj ذخیره می‌کند.</string>
     <string name="about_loading">در حال بارگذاری…</string>
     <string name="about_licence_unreadable">متن مجوز خوانده نشد.</string>
@@ -1367,12 +1361,8 @@
     <string name="brushes_import">وارد کردن قلم‌موها</string>
     <string name="brushes_builtin">داخلی</string>
     <string name="brushes_installed">نصب‌شده</string>
-    <string name="brushes_none_installed">هنوز قلم‌مویی اضافه نشده است. فایل‌های قلم‌مو را وارد کنید یا چند تا از انجمن اضافه کنید.</string>
+    <string name="brushes_none_installed">هنوز قلم‌مویی افزوده نشده است. فایل‌های قلم‌مو را وارد کنید تا چند تا افزوده شود.</string>
     <string name="brushes_formats">فایل‌های قلم‌موی قابل وارد کردن: Frey Motion (.ambrush)، Photoshop (.abr، نوک‌های تصویری)، Procreate (.brush، .brushset)، Krita (.kpp، .bundle)، GIMP (.gbr، .gih، .vbr)، MyPaint (.myb) و هر تصویر PNG، JPEG یا WebP به‌عنوان نوک قلم‌مو.</string>
-    <string name="brushes_community_note">قلم‌موهای انجمن از طریق اینترنت از GitHub بارگیری می‌شوند. تا وقتی اتصال را نزنید چیزی بارگیری نمی‌شود.</string>
-    <string name="brushes_community_empty">هنوز قلم‌مویی در انجمن نیست.</string>
-    <string name="brushes_community_failed">قلم‌موهای انجمن بارگیری نشدند. اتصال را بررسی کنید و دوباره تلاش کنید.</string>
-    <string name="brushes_retry">تلاش مجدد</string>
     <string name="brushes_remove_title">این قلم‌مو حذف شود؟</string>
     <string name="brushes_import_failed_title">قلم‌موها اضافه نشدند</string>
     <string name="brushes_import_some_failed_title">برخی قلم‌موها اضافه نشدند</string>
@@ -2643,7 +2633,7 @@
     <string name="preset_numbered">پریست %1$s</string>
     <string name="recovery_your_project">پروژه شما</string>
     <string name="caption_layer_name">زیرنویس %1$s</string>
-    <string name="tier_needs_latest">به اندروید 13 (Latest) نیاز دارد</string>
+    <string name="tier_needs_latest">به اندروید 13 نیاز دارد</string>
     <string name="tier_needs_vulkan">به گوشی با گرافیک Vulkan نیاز دارد</string>
     <string name="unlock_title">این گوشی برای این کار ساخته نشده است</string>
     <string name="unlock_text">این کار به توانی بیشتر از این گوشی یا این نسخهٔ برنامه نیاز دارد. ممکن است بسیار کند باشد، گوشی را داغ کند، ناموفق شود یا برنامه را ببندد. با این حال استفاده شود؟</string>
@@ -2651,8 +2641,8 @@
     <string name="feature_flow_high">جریان نوری بالا</string>
     <string name="feature_ai_enhance">بهسازی AI</string>
     <string name="feature_best_cutout">حذف پس‌زمینه با AI 2.0</string>
-    <string name="about_version_compatible">نسخه %1$s Compatible</string>
-    <string name="about_compatible_note">این نسخهٔ Compatible برای اندروید 8 تا 12 است. %1$s روی اندروید 13 و با نسخهٔ Latest بهتر کار می‌کنند، برای همین اینجا برنامه پیش از هر بار استفاده می‌پرسد.</string>
+    <string name="about_version_compatible">نسخه %1$s (Android 8-12)</string>
+    <string name="about_compatible_note">این نسخهٔ برای اندروید 8 تا 12 است. %1$s روی اندروید 13 و با نسخهٔ بهتر کار می‌کنند، برای همین اینجا برنامه پیش از هر بار استفاده می‌پرسد.</string>
     <string name="low_memory_title">کمبود حافظه</string>
     <string name="low_memory_body">این گوشی %1$s GB حافظهٔ رم دارد. Frey Motion با 3 GB یا بیشتر بهتر کار می‌کند: پروژه‌های طولانی، ویدیوهای بزرگ و افکت‌های زیاد می‌توانند کند شوند یا برنامه را ببندند.</string>
     <string name="preview_cache_cancel_render">توقف رندر پیش‌نمایش</string>
@@ -3019,7 +3009,6 @@
     <string name="desk_tutorial_page_note">تورهای کوتاه در یک پروژهٔ تمرینی. پروژه‌های خودتان دست‌نخورده می‌مانند.</string>
     <string name="desk_welcome_title">به Frey Motion خوش آمدید</string>
     <string name="desk_welcome_body">یک ویرایشگر رایگان برای موشن گرافیک. برای شروع زبانتان را انتخاب کنید.</string>
-    <string name="desk_welcome_updates_title">همیشه به‌روز بمانید</string>
     <string name="desk_welcome_start">شروع</string>
     <string name="desk_camera_starting">در حال راه‌اندازی دوربین…</string>
     <string name="desk_camera_none">دوربینی پیدا نشد. یکی را وصل کنید و دوباره این پنجره را باز کنید.</string>
@@ -3395,11 +3384,6 @@
     <string name="community_effect_version">‏%1$s (نسخهٔ %2$d)</string>
     <string name="community_effects_included">افکت‌های موجود</string>
     <string name="community_downloaded">دانلود شد</string>
-    <string name="pack_update_title">‏%1$s به‌روزرسانی دارد</string>
-    <plurals name="pack_update_body">
-        <item quantity="one">‏%1$d افکت جدید یا به‌روزرسانی‌شده.</item>
-        <item quantity="other">‏%1$d افکت جدید یا به‌روزرسانی‌شده.</item>
-    </plurals>
     <string name="project_link_qr_failed">وارد نشد</string>
     <string name="project_link_qr_files">فایل‌ها</string>
     <string name="project_link_qr_found">کدهای QR پیدا‌شده: %1$d</string>

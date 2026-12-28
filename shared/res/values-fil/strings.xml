@@ -342,22 +342,17 @@
     <string name="settings_summary_tools">Pumili at ayusin ang mga tool</string>
     <string name="settings_summary_help">Mga gabay at tutorial</string>
     <string name="settings_summary_advanced">Graphics, media engine at iba pa</string>
-    <string name="update_check_on_open">Maghanap ng bagong version sa tuwing bubukas ang app</string>
-    <string name="update_check_note">Hinihingi lang nito sa GitHub ang pinakabagong version number.</string>
     <string name="update_check_now">Maghanap ng Update</string>
     <string name="update_available">Available na ang Frey Motion %1$s</string>
     <string name="update_download">I-download</string>
     <string name="update_later">Mamaya na</string>
     <string name="update_latest">Nasa pinakabagong version ka na</string>
     <string name="update_failed">Hindi makapag-check, subukan ulit kapag online ka na</string>
-    <string name="update_turn_on">I-on</string>
     <string name="update_not_now">Hindi muna</string>
     <string name="update_outdated">Maaaring naayos na ito sa mas bagong bersyon (naka-install %1$s, pinakabago %2$s).</string>
     <string name="update_changelog">Talaan ng mga pagbabago</string>
     <string name="whats_new_see">Tingnan ang bago sa %1$s</string>
     <string name="settings_whats_new">Ano ang bago</string>
-    <string name="settings_auto_check_on">Auto-check: Naka-on</string>
-    <string name="settings_auto_check_off">Auto-check: Naka-off</string>
     <string name="update_open_failed">Walang app sa device na ito na makakabukas ng link.</string>
     <string name="update_download_update">I-download ang update</string>
     <string name="update_installed">Naka-install na bersyon: %1$s</string>
@@ -739,13 +734,11 @@
     <string name="community_ask_button">Kumonekta</string>
     <string name="community_too_new">I-update ang Frey Motion para makita ang library ng komunidad</string>
     <string name="community_filter_projects">Mga proyekto</string>
-    <string name="community_filter_presets">Mga preset</string>
     <string name="community_empty">Mukhang wala pang mga isinumite</string>
     <string name="community_read_more">Magbasa pa</string>
     <string name="community_show_less">Magpakita ng mas kaunti</string>
     <string name="community_adding">Idinaragdag…</string>
     <string name="community_add">Idagdag</string>
-    <string name="community_add_preset">Idagdag sa Mga preset ko</string>
     <string name="community_added_preset">Naidagdag sa Mga preset ko</string>
     <string name="preset_share">Ibahagi sa Komunidad</string>
     <string name="preset_placeholder">Placeholder</string>
@@ -896,6 +889,7 @@
     <string name="backup_webdav_password">Password</string>
     <string name="backup_webdav_upload">I-upload</string>
     <string name="backup_webdav_done">Na-upload sa %1$s</string>
+    <string name="backup_webdav_http_warning">Gumagamit ang address na ito ng http, nang walang encryption. Ipapadala ang backup at password mo nang hindi naka-encrypt.</string>
     <string name="backup_backing_up_title">Nagba-backup ng lahat ng proyekto</string>
     <string name="backup_result_title">Backup</string>
     <string name="backup_restore_result_title">I-restore</string>
@@ -924,7 +918,7 @@
     </plurals>
     <string name="about_version">Bersyon %1$s</string>
     <string name="about_licence_line">Libre at open source, lisensyado sa ilalim ng Apache License 2.0.</string>
-    <string name="about_independent_note">Ang AbsentMotion ay isang independiyenteng proyekto. Wala itong kaugnayan, pag-endorso o pag-sponsor mula sa ibang gumagawa ng app; pag-aari ng mga may-ari nito ang mga pangalan ng ibang produkto.</string>
+    <string name="about_independent_note">Ang Frey Motion ay isang independiyenteng proyekto. Wala itong kaugnayan, pag-endorso o pag-sponsor mula sa ibang gumagawa ng app; pag-aari ng mga may-ari nito ang mga pangalan ng ibang produkto.</string>
     <string name="about_compatibility_note">Mabubuksan ng Frey Motion ang mga scene XML file at .amproj package na na-export mula sa Alight Motion, at nag-e-export ito ng scene XML sa parehong format. Ini-save nito ang sariling mga package bilang .absproj.</string>
     <string name="about_loading">Naglo-load…</string>
     <string name="about_licence_unreadable">Hindi mabasa ang teksto ng lisensya.</string>
@@ -1367,12 +1361,8 @@
     <string name="brushes_import">I-import ang mga brush</string>
     <string name="brushes_builtin">Built-in</string>
     <string name="brushes_installed">Naka-install</string>
-    <string name="brushes_none_installed">Wala pang naidagdag na brush. Mag-import ng mga brush file o magdagdag mula sa Komunidad.</string>
+    <string name="brushes_none_installed">Wala pang brush na naidagdag. Mag-import ng mga brush file para magdagdag.</string>
     <string name="brushes_formats">Mga brush file na puwede mong i-import: Frey Motion (.ambrush), Photoshop (.abr, mga picture tip), Procreate (.brush, .brushset), Krita (.kpp, .bundle), GIMP (.gbr, .gih, .vbr), MyPaint (.myb), at anumang larawang PNG, JPEG o WebP bilang brush tip.</string>
-    <string name="brushes_community_note">Nilo-load ang mga brush ng Komunidad mula sa GitHub sa internet. Walang ilo-load hangga\'t hindi mo pinipindot ang Kumonekta.</string>
-    <string name="brushes_community_empty">Wala pang brush ng Komunidad.</string>
-    <string name="brushes_community_failed">Hindi ma-load ang mga brush ng Komunidad. Suriin ang koneksyon at subukan ulit.</string>
-    <string name="brushes_retry">Subukan ulit</string>
     <string name="brushes_remove_title">Alisin ang brush na ito?</string>
     <string name="brushes_import_failed_title">Hindi naidagdag ang mga brush</string>
     <string name="brushes_import_some_failed_title">Hindi naidagdag ang ilang brush</string>
@@ -2643,7 +2633,7 @@
     <string name="preset_numbered">Preset %1$s</string>
     <string name="recovery_your_project">iyong proyekto</string>
     <string name="caption_layer_name">Kapsyon %1$s</string>
-    <string name="tier_needs_latest">Kailangan ang Android 13 (Latest na bersyon)</string>
+    <string name="tier_needs_latest">Kailangan ang Android 13</string>
     <string name="tier_needs_vulkan">Kailangan ng phone na may Vulkan graphics</string>
     <string name="unlock_title">Hindi ginawa ang teleponong ito para rito</string>
     <string name="unlock_text">Kailangan nito ng mas malakas na kakayahan kaysa sa mayroon ang teleponong ito o ang bersyong ito ng app. Maaaring napakabagal nito, uminit ang telepono, pumalya, o magsara ang app. Gamitin pa rin?</string>
@@ -2651,8 +2641,8 @@
     <string name="feature_flow_high">Optical flow (Mataas)</string>
     <string name="feature_ai_enhance">Pagandahin gamit ang AI</string>
     <string name="feature_best_cutout">AI pagtanggal ng background 2.0</string>
-    <string name="about_version_compatible">Bersyon %1$s Compatible</string>
-    <string name="about_compatible_note">Ito ang Compatible na bersyon para sa Android 8 hanggang 12. Pinakamahusay na gumagana ang %1$s sa Android 13 gamit ang Latest na bersyon, kaya dito ay nagtatanong muna ang app bago ang bawat paggamit.</string>
+    <string name="about_version_compatible">Bersyon %1$s (Android 8-12)</string>
+    <string name="about_compatible_note">Ito ang na bersyon para sa Android 8 hanggang 12. Pinakamahusay na gumagana ang %1$s sa Android 13 gamit ang na bersyon, kaya dito ay nagtatanong muna ang app bago ang bawat paggamit.</string>
     <string name="low_memory_title">Mababang memory</string>
     <string name="low_memory_body">May %1$s GB na memory ang teleponong ito. Gumagana nang pinakamahusay ang Frey Motion sa 3 GB o higit pa: sa mahahabang proyekto, malalaking bidyo, at maraming epekto, maaaring bumagal o magsara ang app.</string>
     <string name="preview_cache_cancel_render">Itigil ang pag-render ng preview</string>
@@ -3019,7 +3009,6 @@
     <string name="desk_tutorial_page_note">Maiikling tour sa isang practice na proyekto. Hindi magagalaw ang sarili mong mga proyekto.</string>
     <string name="desk_welcome_title">Maligayang pagdating sa Frey Motion</string>
     <string name="desk_welcome_body">Libreng editor para sa motion graphics. Piliin ang wika mo para makapagsimula.</string>
-    <string name="desk_welcome_updates_title">Manatiling updated</string>
     <string name="desk_welcome_start">Magsimula</string>
     <string name="desk_camera_starting">Sinisimulan ang kamera…</string>
     <string name="desk_camera_none">Walang nakitang kamera. Magkonekta ng isa, tapos buksan muli ang window na ito.</string>
@@ -3395,11 +3384,6 @@
     <string name="community_effect_version">%1$s (v%2$d)</string>
     <string name="community_effects_included">Mga effect na kasama</string>
     <string name="community_downloaded">Na-download</string>
-    <string name="pack_update_title">May update ang %1$s</string>
-    <plurals name="pack_update_body">
-        <item quantity="one">%1$d bago o na-update na epekto.</item>
-        <item quantity="other">%1$d bago o na-update na epekto.</item>
-    </plurals>
     <string name="project_link_qr_failed">Hindi na-import</string>
     <string name="project_link_qr_files">Files</string>
     <string name="project_link_qr_found">Nakitang QR code: %1$d</string>
