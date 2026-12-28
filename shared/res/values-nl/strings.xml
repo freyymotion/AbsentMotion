@@ -342,22 +342,17 @@
     <string name="settings_summary_tools">Kies en orden de tools</string>
     <string name="settings_summary_help">Handleidingen en tutorial</string>
     <string name="settings_summary_advanced">Grafisch, media-engine en meer</string>
-    <string name="update_check_on_open">Bij elke start van de app op een nieuwe versie controleren</string>
-    <string name="update_check_note">Er wordt alleen het nieuwste versienummer bij GitHub opgevraagd.</string>
     <string name="update_check_now">Controleren op update</string>
     <string name="update_available">Frey Motion %1$s is beschikbaar</string>
     <string name="update_download">Downloaden</string>
     <string name="update_later">Later</string>
     <string name="update_latest">Je hebt de nieuwste versie</string>
     <string name="update_failed">Controleren mislukt, probeer het opnieuw als je online bent</string>
-    <string name="update_turn_on">Aanzetten</string>
     <string name="update_not_now">Niet nu</string>
     <string name="update_outdated">Dit is misschien opgelost in de nieuwere versie (geïnstalleerd: %1$s, nieuwste: %2$s).</string>
     <string name="update_changelog">Wijzigingen</string>
     <string name="whats_new_see">Bekijk wat er nieuw is in %1$s</string>
     <string name="settings_whats_new">Wat is er nieuw</string>
-    <string name="settings_auto_check_on">Automatisch controleren: aan</string>
-    <string name="settings_auto_check_off">Automatisch controleren: uit</string>
     <string name="update_open_failed">Geen app op dit apparaat kan de link openen.</string>
     <string name="update_download_update">Update downloaden</string>
     <string name="update_installed">Geïnstalleerde versie: %1$s</string>
@@ -739,13 +734,11 @@
     <string name="community_ask_button">Verbinden</string>
     <string name="community_too_new">Werk Frey Motion bij om de communitybibliotheek te zien</string>
     <string name="community_filter_projects">Projecten</string>
-    <string name="community_filter_presets">Voorinstellingen</string>
     <string name="community_empty">Er lijken nog geen inzendingen te zijn</string>
     <string name="community_read_more">Meer lezen</string>
     <string name="community_show_less">Minder tonen</string>
     <string name="community_adding">Toevoegen…</string>
     <string name="community_add">Toevoegen</string>
-    <string name="community_add_preset">Toevoegen aan Mijn voorinstellingen</string>
     <string name="community_added_preset">Toegevoegd aan Mijn voorinstellingen</string>
     <string name="preset_share">Delen met de community</string>
     <string name="preset_placeholder">Plaatsvervanger</string>
@@ -896,6 +889,7 @@
     <string name="backup_webdav_password">Wachtwoord</string>
     <string name="backup_webdav_upload">Uploaden</string>
     <string name="backup_webdav_done">Geüpload naar %1$s</string>
+    <string name="backup_webdav_http_warning">Dit adres gebruikt http, zonder versleuteling. Je back-up en wachtwoord worden onversleuteld verzonden.</string>
     <string name="backup_backing_up_title">Back-up van alle projecten wordt gemaakt</string>
     <string name="backup_result_title">Back-up</string>
     <string name="backup_restore_result_title">Herstellen</string>
@@ -924,7 +918,7 @@
     </plurals>
     <string name="about_version">Versie %1$s</string>
     <string name="about_licence_line">Gratis en open source, uitgebracht onder de Apache License 2.0.</string>
-    <string name="about_independent_note">AbsentMotion is een onafhankelijk project. Het is niet verbonden aan, goedgekeurd door of gesponsord door een andere app-maker; namen van andere producten zijn eigendom van hun eigenaars.</string>
+    <string name="about_independent_note">Frey Motion is een onafhankelijk project. Het is niet verbonden aan, goedgekeurd door of gesponsord door een andere app-maker; namen van andere producten zijn eigendom van hun eigenaars.</string>
     <string name="about_compatibility_note">Frey Motion kan scène-XML-bestanden en .amproj-pakketten openen die uit Alight Motion zijn geëxporteerd, en exporteert scène-XML in hetzelfde formaat. Eigen pakketten worden opgeslagen als .absproj.</string>
     <string name="about_loading">Laden…</string>
     <string name="about_licence_unreadable">De licentietekst kon niet worden gelezen.</string>
@@ -1367,12 +1361,8 @@
     <string name="brushes_import">Penselen importeren</string>
     <string name="brushes_builtin">Ingebouwd</string>
     <string name="brushes_installed">Geïnstalleerd</string>
-    <string name="brushes_none_installed">Nog geen penselen toegevoegd. Importeer penseelbestanden of voeg er een paar toe uit de Community.</string>
+    <string name="brushes_none_installed">Nog geen penselen toegevoegd. Importeer penseelbestanden om er toe te voegen.</string>
     <string name="brushes_formats">Penseelbestanden die je kunt importeren: Frey Motion (.ambrush), Photoshop (.abr, afbeeldingspunten), Procreate (.brush, .brushset), Krita (.kpp, .bundle), GIMP (.gbr, .gih, .vbr), MyPaint (.myb) en elke PNG-, JPEG- of WebP-afbeelding als penseelpunt.</string>
-    <string name="brushes_community_note">Community-penselen worden via internet van GitHub geladen. Er wordt niets geladen totdat je op Verbinden drukt.</string>
-    <string name="brushes_community_empty">Nog geen Community-penselen.</string>
-    <string name="brushes_community_failed">Community-penselen konden niet worden geladen. Controleer de verbinding en probeer het opnieuw.</string>
-    <string name="brushes_retry">Opnieuw proberen</string>
     <string name="brushes_remove_title">Dit penseel verwijderen?</string>
     <string name="brushes_import_failed_title">Penselen konden niet worden toegevoegd</string>
     <string name="brushes_import_some_failed_title">Sommige penselen konden niet worden toegevoegd</string>
@@ -2643,7 +2633,7 @@
     <string name="preset_numbered">Voorinstelling %1$s</string>
     <string name="recovery_your_project">je project</string>
     <string name="caption_layer_name">Ondertitel %1$s</string>
-    <string name="tier_needs_latest">Vereist Android 13 (Latest-versie)</string>
+    <string name="tier_needs_latest">Vereist Android 13</string>
     <string name="tier_needs_vulkan">Vereist een telefoon met Vulkan-graphics</string>
     <string name="unlock_title">Deze telefoon is hier niet voor gemaakt</string>
     <string name="unlock_text">Dit vraagt meer kracht dan deze telefoon of deze versie van de app heeft. Het kan erg traag zijn, de telefoon warm maken, mislukken of de app sluiten. Toch gebruiken?</string>
@@ -2651,8 +2641,8 @@
     <string name="feature_flow_high">Optische stroom Hoog</string>
     <string name="feature_ai_enhance">AI Verbeteren</string>
     <string name="feature_best_cutout">AI-achtergrondverwijdering 2.0</string>
-    <string name="about_version_compatible">Versie %1$s Compatible</string>
-    <string name="about_compatible_note">Dit is de Compatible-versie voor Android 8 tot 12. %1$s werken het best op Android 13 met de Latest-versie, dus hier vraagt de app telkens eerst om bevestiging.</string>
+    <string name="about_version_compatible">Versie %1$s (Android 8-12)</string>
+    <string name="about_compatible_note">Dit is de -versie voor Android 8 tot 12. %1$s werken het best op Android 13 met de -versie, dus hier vraagt de app telkens eerst om bevestiging.</string>
     <string name="low_memory_title">Weinig geheugen</string>
     <string name="low_memory_body">Deze telefoon heeft %1$s GB werkgeheugen. Frey Motion werkt het best met 3 GB of meer: lange projecten, grote video\'s en veel effecten kunnen traag zijn of de app laten sluiten.</string>
     <string name="preview_cache_cancel_render">Renderen van voorbeeld stoppen</string>
@@ -3019,7 +3009,6 @@
     <string name="desk_tutorial_page_note">Korte rondleidingen in een oefenproject. Je eigen projecten blijven ongewijzigd.</string>
     <string name="desk_welcome_title">Welkom bij Frey Motion</string>
     <string name="desk_welcome_body">Een gratis editor voor motion graphics. Kies je taal om te beginnen.</string>
-    <string name="desk_welcome_updates_title">Blijf op de hoogte</string>
     <string name="desk_welcome_start">Aan de slag</string>
     <string name="desk_camera_starting">Camera starten…</string>
     <string name="desk_camera_none">Geen camera gevonden. Sluit er een aan en open dit venster opnieuw.</string>
@@ -3395,11 +3384,6 @@
     <string name="community_effect_version">%1$s (v%2$d)</string>
     <string name="community_effects_included">Bevat effecten</string>
     <string name="community_downloaded">Gedownload</string>
-    <string name="pack_update_title">%1$s heeft een update</string>
-    <plurals name="pack_update_body">
-        <item quantity="one">%1$d nieuw of bijgewerkt effect.</item>
-        <item quantity="other">%1$d nieuwe of bijgewerkte effecten.</item>
-    </plurals>
     <string name="project_link_qr_failed">Kan niet importeren</string>
     <string name="project_link_qr_files">Bestanden</string>
     <string name="project_link_qr_found">%1$d QR-codes gevonden</string>
