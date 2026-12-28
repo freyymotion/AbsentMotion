@@ -341,22 +341,17 @@
     <string name="settings_summary_tools">Pilih dan atur alat</string>
     <string name="settings_summary_help">Panduan dan tutorial</string>
     <string name="settings_summary_advanced">Grafis, mesin media, dan lainnya</string>
-    <string name="update_check_on_open">Periksa versi baru setiap kali aplikasi dibuka</string>
-    <string name="update_check_note">Hanya menanyakan nomor versi terbaru ke GitHub.</string>
     <string name="update_check_now">Periksa Pembaruan</string>
     <string name="update_available">Frey Motion %1$s tersedia</string>
     <string name="update_download">Unduh</string>
     <string name="update_later">Nanti</string>
     <string name="update_latest">Anda sudah memakai versi terbaru</string>
     <string name="update_failed">Tidak dapat memeriksa, coba lagi saat online</string>
-    <string name="update_turn_on">Aktifkan</string>
     <string name="update_not_now">Nanti saja</string>
     <string name="update_outdated">Ini mungkin sudah diperbaiki di versi yang lebih baru (terpasang %1$s, terbaru %2$s).</string>
     <string name="update_changelog">Log perubahan</string>
     <string name="whats_new_see">Lihat yang baru di %1$s</string>
     <string name="settings_whats_new">Yang baru</string>
-    <string name="settings_auto_check_on">Cek otomatis: Aktif</string>
-    <string name="settings_auto_check_off">Cek otomatis: Nonaktif</string>
     <string name="update_open_failed">Tidak ada aplikasi di perangkat ini yang dapat membuka tautan.</string>
     <string name="update_download_update">Unduh pembaruan</string>
     <string name="update_installed">Versi terpasang: %1$s</string>
@@ -733,13 +728,11 @@
     <string name="community_ask_button">Hubungkan</string>
     <string name="community_too_new">Perbarui Frey Motion untuk melihat pustaka komunitas</string>
     <string name="community_filter_projects">Proyek</string>
-    <string name="community_filter_presets">Preset</string>
     <string name="community_empty">Sepertinya belum ada kiriman</string>
     <string name="community_read_more">Baca selengkapnya</string>
     <string name="community_show_less">Tampilkan lebih sedikit</string>
     <string name="community_adding">Menambahkan…</string>
     <string name="community_add">Tambah</string>
-    <string name="community_add_preset">Tambahkan ke Preset Saya</string>
     <string name="community_added_preset">Ditambahkan ke Preset Saya</string>
     <string name="preset_share">Bagikan ke Komunitas</string>
     <string name="preset_placeholder">Placeholder</string>
@@ -890,6 +883,7 @@
     <string name="backup_webdav_password">Kata sandi</string>
     <string name="backup_webdav_upload">Unggah</string>
     <string name="backup_webdav_done">Diunggah ke %1$s</string>
+    <string name="backup_webdav_http_warning">Alamat ini menggunakan http, tanpa enkripsi. Cadangan dan kata sandi Anda akan dikirim tanpa enkripsi.</string>
     <string name="backup_backing_up_title">Mencadangkan semua proyek</string>
     <string name="backup_result_title">Cadangan</string>
     <string name="backup_restore_result_title">Pemulihan</string>
@@ -915,7 +909,7 @@
     </plurals>
     <string name="about_version">Versi %1$s</string>
     <string name="about_licence_line">Gratis dan sumber terbuka, berlisensi Apache License 2.0.</string>
-    <string name="about_independent_note">AbsentMotion adalah proyek independen. Proyek ini tidak berafiliasi dengan, didukung oleh, atau disponsori oleh pembuat aplikasi lain; nama produk lain milik pemiliknya masing-masing.</string>
+    <string name="about_independent_note">Frey Motion adalah proyek independen. Proyek ini tidak berafiliasi dengan, didukung oleh, atau disponsori oleh pembuat aplikasi lain; nama produk lain milik pemiliknya masing-masing.</string>
     <string name="about_compatibility_note">Frey Motion dapat membuka file XML scene dan paket .amproj yang diekspor dari Alight Motion, dan mengekspor XML scene dalam format yang sama. Paketnya sendiri disimpan sebagai .absproj.</string>
     <string name="about_loading">Memuat…</string>
     <string name="about_licence_unreadable">Teks lisensi tidak dapat dibaca.</string>
@@ -1351,12 +1345,8 @@
     <string name="brushes_import">Impor kuas</string>
     <string name="brushes_builtin">Bawaan</string>
     <string name="brushes_installed">Terpasang</string>
-    <string name="brushes_none_installed">Belum ada kuas yang ditambahkan. Impor file kuas atau tambahkan dari Komunitas.</string>
+    <string name="brushes_none_installed">Belum ada kuas yang ditambahkan. Impor file kuas untuk menambahkannya.</string>
     <string name="brushes_formats">File kuas yang bisa diimpor: Frey Motion (.ambrush), Photoshop (.abr, ujung gambar), Procreate (.brush, .brushset), Krita (.kpp, .bundle), GIMP (.gbr, .gih, .vbr), MyPaint (.myb), dan gambar PNG, JPEG, atau WebP apa pun sebagai ujung kuas.</string>
-    <string name="brushes_community_note">Kuas Komunitas dimuat dari GitHub lewat internet. Tidak ada yang dimuat sampai Anda menekan Hubungkan.</string>
-    <string name="brushes_community_empty">Belum ada kuas Komunitas.</string>
-    <string name="brushes_community_failed">Kuas Komunitas tidak dapat dimuat. Periksa koneksi lalu coba lagi.</string>
-    <string name="brushes_retry">Coba lagi</string>
     <string name="brushes_remove_title">Hapus kuas ini?</string>
     <string name="brushes_import_failed_title">Kuas tidak dapat ditambahkan</string>
     <string name="brushes_import_some_failed_title">Beberapa kuas tidak dapat ditambahkan</string>
@@ -2610,7 +2600,7 @@
     <string name="preset_numbered">Preset %1$s</string>
     <string name="recovery_your_project">proyek Anda</string>
     <string name="caption_layer_name">Takarir %1$s</string>
-    <string name="tier_needs_latest">Butuh Android 13 (versi Latest)</string>
+    <string name="tier_needs_latest">Butuh Android 13</string>
     <string name="tier_needs_vulkan">Butuh ponsel dengan grafis Vulkan</string>
     <string name="unlock_title">Ponsel ini tidak dirancang untuk fitur ini</string>
     <string name="unlock_text">Fitur ini butuh daya lebih besar daripada yang dimiliki ponsel ini atau versi aplikasi ini. Bisa sangat lambat, membuat ponsel panas, gagal, atau menutup aplikasi. Tetap gunakan?</string>
@@ -2618,8 +2608,8 @@
     <string name="feature_flow_high">Optical flow Tinggi</string>
     <string name="feature_ai_enhance">Peningkatan AI</string>
     <string name="feature_best_cutout">Penghapusan latar belakang AI 2.0</string>
-    <string name="about_version_compatible">Versi %1$s Compatible</string>
-    <string name="about_compatible_note">Ini versi Compatible untuk Android 8 hingga 12. %1$s paling baik berjalan di Android 13 dengan versi Latest, jadi di sini aplikasi bertanya dulu setiap kali fitur itu dipakai.</string>
+    <string name="about_version_compatible">Versi %1$s (Android 8-12)</string>
+    <string name="about_compatible_note">Ini versi untuk Android 8 hingga 12. %1$s paling baik berjalan di Android 13 dengan versi, jadi di sini aplikasi bertanya dulu setiap kali fitur itu dipakai.</string>
     <string name="low_memory_title">Memori rendah</string>
     <string name="low_memory_body">Ponsel ini punya memori %1$s GB. Frey Motion paling lancar dengan 3 GB atau lebih: proyek panjang, video besar, dan banyak efek bisa membuat lambat atau menutup aplikasi.</string>
     <string name="preview_cache_cancel_render">Hentikan render pratinjau</string>
@@ -2980,7 +2970,6 @@
     <string name="desk_tutorial_page_note">Panduan singkat di proyek latihan. Proyek Anda sendiri tidak tersentuh.</string>
     <string name="desk_welcome_title">Selamat datang di Frey Motion</string>
     <string name="desk_welcome_body">Editor gratis untuk motion graphics. Pilih bahasa Anda untuk memulai.</string>
-    <string name="desk_welcome_updates_title">Tetap mutakhir</string>
     <string name="desk_welcome_start">Mulai</string>
     <string name="desk_camera_starting">Memulai kamera…</string>
     <string name="desk_camera_none">Kamera tidak ditemukan. Sambungkan kamera, lalu buka jendela ini lagi.</string>
@@ -3351,10 +3340,6 @@
     <string name="community_effect_version">%1$s (v%2$d)</string>
     <string name="community_effects_included">Efek yang disertakan</string>
     <string name="community_downloaded">Terunduh</string>
-    <string name="pack_update_title">%1$s punya pembaruan</string>
-    <plurals name="pack_update_body">
-        <item quantity="other">%1$d efek baru atau diperbarui.</item>
-    </plurals>
     <string name="project_link_qr_failed">Tidak dapat mengimpor</string>
     <string name="project_link_qr_files">File</string>
     <string name="project_link_qr_found">Kode QR ditemukan: %1$d</string>
