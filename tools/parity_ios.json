@@ -597,7 +597,7 @@
     },
     "ui/home/ProjectLinkDialog.kt": {
       "swift": ["Sharing/ProjectLinkDialog.swift"],
-      "hash": "d73f412a87d1"
+      "hash": "68e7a05f20ef"
     },
     "ui/home/ProjectSafetyUi.kt": {
       "swift": ["Core/Root.swift", "Home/VersionHistory.swift"],
@@ -609,7 +609,7 @@
     },
     "ui/home/ReportSheet.kt": {
       "swift": ["Home/Report.swift"],
-      "hash": "75eb4bb2d446"
+      "hash": "b529b2b34e00"
     },
     "ui/home/SettingsDrawer.kt": {
       "swift": ["Home/SettingsDrawer.swift", "Home/SettingsRows.swift"],

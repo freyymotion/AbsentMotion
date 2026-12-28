@@ -2835,7 +2835,6 @@
     <string name="tools_downloader_intro">將YouTube、Instagram、TikTok和其他社群媒體的影片與圖片直接下載至相簿。需要一次性下載 %1$d MB的附加元件。</string>
     <string name="tools_downloader_intro_plain">從YouTube、Instagram、TikTok和其他社群媒體下載影片和圖片。需要一次性下載%1$d MB的附加元件。</string>
     <string name="tools_download_progress">正在下載 %1$d%%</string>
-    <string name="tools_more">未來更新將加入更多工具…</string>
     <string name="tools_suggestions">有工具建議嗎？歡迎在 %1$s、%2$s 或 %3$s 留言！</string>
     <string name="tools_github">GitHub</string>
     <string name="tools_form">表單</string>

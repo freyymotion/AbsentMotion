@@ -926,7 +926,7 @@
     <string name="about_version">Version %1$s</string>
     <string name="about_licence_line">Free and open source, licensed under the Apache License 2.0.</string>
     <string name="about_independent_note">AbsentMotion is an independent project. It is not affiliated with, endorsed by or sponsored by any other app maker; names of other products belong to their owners.</string>
-    <string name="about_compatibility_note">AbsentMotion can open scene XML files and .amproj packages exported from Alight Motion, and it exports scene XML in the same format. It saves its own packages as .absproj.</string>
+    <string name="about_compatibility_note">Frey Motion can open scene XML files and .amproj packages exported from Alight Motion, and it exports scene XML in the same format. It saves its own packages as .absproj.</string>
     <string name="about_loading">Loading…</string>
     <string name="about_licence_unreadable">The license text could not be read.</string>
     <string name="template_use_title">Use Template</string>
@@ -2911,7 +2911,6 @@
     <string name="tools_downloader_intro">Downloads videos and pictures from YouTube, Instagram, TikTok and other social media straight to your gallery. It needs a one-time add-on of %1$d MB.</string>
     <string name="tools_downloader_intro_plain">Downloads videos and pictures from YouTube, Instagram, TikTok and other social media. It needs a one-time add-on of %1$d MB.</string>
     <string name="tools_download_progress">Downloading %1$d%%</string>
-    <string name="tools_more">More tools will appear in future updates...</string>
     <string name="tools_suggestions">Got any tool suggestions? Leave it on %1$s, %2$s, or %3$s!</string>
     <string name="tools_github">GitHub</string>
     <string name="tools_form">the Form</string>
@@ -2960,7 +2959,7 @@
     <string name="desk_custom">Custom</string>
     <string name="desk_create_project">Create project</string>
     <string name="desk_create_asset">Create asset</string>
-    <string name="desk_updates">Updates</string>
+    <string name="desk_updates">Version</string>
     <string name="desk_language_note">Choose the language of the app.</string>
     <string name="desk_language_restart">Restart Frey Motion to use the new language.</string>
     <string name="desk_menu">Menu</string>
