@@ -2874,7 +2874,6 @@
     <string name="tools_downloader_intro">YouTube, Instagram, TikTok, ఇతర సోషల్ మీడియా నుండి వీడియోలు, చిత్రాలను నేరుగా మీ గ్యాలరీలోకి డౌన్‌లోడ్ చేస్తుంది. %1$d MB యాడ్-ఆన్ ఒక్కసారి కావాలి.</string>
     <string name="tools_downloader_intro_plain">YouTube, Instagram, TikTok, ఇతర సోషల్ మీడియా నుండి వీడియోలు, చిత్రాలు డౌన్‌లోడ్ చేస్తుంది. %1$d MB యాడ్-ఆన్ ఒక్కసారి కావాలి.</string>
     <string name="tools_download_progress">డౌన్‌లోడ్ %1$d%%</string>
-    <string name="tools_more">భవిష్యత్ అప్‌డేట్‌లలో మరిన్ని టూల్స్ వస్తాయి...</string>
     <string name="tools_suggestions">టూల్ సూచనలు ఉన్నాయా? %1$s, %2$s లేదా %3$sలో రాయండి!</string>
     <string name="tools_github">GitHub</string>
     <string name="tools_form">ఫారం</string>
