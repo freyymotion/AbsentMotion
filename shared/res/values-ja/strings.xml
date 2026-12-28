@@ -2835,7 +2835,6 @@
     <string name="tools_downloader_intro">YouTube、Instagram、TikTok などの SNS から動画や画像をギャラリーに直接ダウンロードします。初回のみ %1$d MB のアドオンが必要です。</string>
     <string name="tools_downloader_intro_plain">YouTube、Instagram、TikTokなどのSNSから動画や画像をダウンロードします。初回のみ%1$d MBのアドオンが必要です。</string>
     <string name="tools_download_progress">ダウンロード中 %1$d%%</string>
-    <string name="tools_more">今後のアップデートでツールが追加されます...</string>
     <string name="tools_suggestions">追加してほしいツールはありますか？%1$s、%2$s、または%3$sでお知らせください！</string>
     <string name="tools_github">GitHub</string>
     <string name="tools_form">フォーム</string>
