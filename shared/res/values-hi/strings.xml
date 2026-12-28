@@ -3376,14 +3376,9 @@
     <string name="added_effect_bundle_question">इस प्रोजेक्ट में इफ़ेक्ट हैं: %1$s। इन्हें जोड़ें?</string>
     <string name="added_effect_open_without">इनके बिना खोलें</string>
     <string name="added_effect_skipped">पढ़ा नहीं जा सका: %1$s</string>
-    <string name="added_effect_community_look">कम्युनिटी में खोजें</string>
-    <string name="added_effect_community_question">यह प्रोजेक्ट ऐसे इफ़ेक्ट इस्तेमाल करता है जो आपके पास नहीं हैं</string>
-    <string name="added_effect_community_pack">%2$s का %1$s (%3$s)</string>
-    <string name="added_effect_community_downloading">%1$s डाउनलोड हो रहा है…</string>
     <string name="added_effect_community_message">%1$s: %2$s</string>
     <string name="added_effect_community_unreachable">कम्युनिटी तक नहीं पहुँच सके</string>
     <string name="added_effect_community_unavailable">अब उपलब्ध नहीं है</string>
-    <string name="added_effect_community_update">यह इफ़ेक्ट पाने के लिए AbsentMotion अपडेट करें</string>
     <string name="added_effect_project_needs_update">इस प्रोजेक्ट को अपडेट किए गए इफ़ेक्ट चाहिए: %1$s।</string>
     <string name="added_effect_replaces_other">%1$s का इफ़ेक्ट बदल देता है</string>
     <string name="added_effect_badge">जोड़ा गया इफ़ेक्ट</string>

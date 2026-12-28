@@ -3376,14 +3376,9 @@
     <string name="added_effect_bundle_question">May mga effect ang project na ito: %1$s. Idagdag ang mga ito?</string>
     <string name="added_effect_open_without">Buksan nang wala ang mga ito</string>
     <string name="added_effect_skipped">Hindi mabasa: %1$s</string>
-    <string name="added_effect_community_look">Hanapin sa Komunidad</string>
-    <string name="added_effect_community_question">Gumagamit ang project na ito ng mga effect na wala sa iyo</string>
-    <string name="added_effect_community_pack">%1$s ni %2$s (%3$s)</string>
-    <string name="added_effect_community_downloading">Dina-download ang %1$s…</string>
     <string name="added_effect_community_message">%1$s: %2$s</string>
     <string name="added_effect_community_unreachable">Hindi maabot ang Komunidad</string>
     <string name="added_effect_community_unavailable">Hindi na available</string>
-    <string name="added_effect_community_update">I-update ang AbsentMotion para makuha ang effect na ito</string>
     <string name="added_effect_project_needs_update">Kailangan ng project na ito ng mga na-update na effect: %1$s.</string>
     <string name="added_effect_replaces_other">Papalitan ang effect ni %1$s</string>
     <string name="added_effect_badge">Idinagdag na effect</string>

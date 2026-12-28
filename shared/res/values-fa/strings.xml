@@ -3376,14 +3376,9 @@
     <string name="added_effect_bundle_question">این پروژه افکت‌هایی دارد: %1$s. اضافه شوند؟</string>
     <string name="added_effect_open_without">بدون آن‌ها باز کن</string>
     <string name="added_effect_skipped">خوانده نشد: %1$s</string>
-    <string name="added_effect_community_look">در انجمن جست‌وجو کن</string>
-    <string name="added_effect_community_question">این پروژه از افکت‌هایی استفاده می‌کند که ندارید</string>
-    <string name="added_effect_community_pack">‏%1$s از %2$s ‏(%3$s)</string>
-    <string name="added_effect_community_downloading">در حال بارگیری %1$s…</string>
     <string name="added_effect_community_message">%1$s: %2$s</string>
     <string name="added_effect_community_unreachable">به انجمن دسترسی نشد</string>
     <string name="added_effect_community_unavailable">دیگر در دسترس نیست</string>
-    <string name="added_effect_community_update">برای گرفتن این افکت AbsentMotion را به‌روز کنید</string>
     <string name="added_effect_project_needs_update">این پروژه به افکت‌های به‌روزشده نیاز دارد: %1$s.</string>
     <string name="added_effect_replaces_other">افکتِ %1$s را جایگزین می‌کند</string>
     <string name="added_effect_badge">افکت افزوده</string>
