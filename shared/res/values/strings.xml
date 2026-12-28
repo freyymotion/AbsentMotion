@@ -3413,14 +3413,9 @@
     <string name="added_effect_bundle_question">This project includes effects: %1$s. Add them?</string>
     <string name="added_effect_open_without">Open without them</string>
     <string name="added_effect_skipped">Could not read: %1$s</string>
-    <string name="added_effect_community_look">Look in the Community</string>
-    <string name="added_effect_community_question">This project uses effects you don\'t have</string>
-    <string name="added_effect_community_pack">%1$s by %2$s (%3$s)</string>
-    <string name="added_effect_community_downloading">Downloading %1$s…</string>
     <string name="added_effect_community_message">%1$s: %2$s</string>
     <string name="added_effect_community_unreachable">Couldn\'t reach the Community</string>
     <string name="added_effect_community_unavailable">Not available any more</string>
-    <string name="added_effect_community_update">Update Frey Motion to get this effect</string>
     <string name="added_effect_project_needs_update">This project needs updated effects: %1$s.</string>
     <string name="added_effect_replaces_other">Replaces the effect by %1$s</string>
     <string name="added_effect_badge">Added effect</string>

@@ -306,7 +306,7 @@
     },
     "ui/editor/effects/AddedEffectDialogs.kt": {
       "swift": ["Effects/AddedEffects.swift"],
-      "hash": "8442063cd6f8"
+      "hash": "3aad683e66ed"
     },
     "ui/editor/effects/AiBrowser.kt": {
       "swift": ["Effects/AiBrowser.swift", "Effects/AiSetupDialogs.swift"],
@@ -326,7 +326,7 @@
     },
     "ui/editor/effects/EffectBrowser.kt": {
       "swift": ["Effects/EffectBrowser.swift", "Effects/EffectCards.swift", "Effects/EffectDetail.swift", "Effects/EffectResults.swift"],
-      "hash": "cefb82a1dd90"
+      "hash": "012ad3a9b0fc"
     },
     "ui/editor/effects/EffectPages.kt": {
       "swift": ["Effects/EffectCards.swift"],
@@ -523,7 +523,7 @@
     },
     "ui/home/DeskHome.kt": {
       "swift": ["Home/DeskHome.swift", "Home/HomeScreen.swift"],
-      "hash": "a11d24740cbc"
+      "hash": "249c0ea996f4"
     },
     "ui/home/DeskKit.kt": {
       "swift": [],
@@ -573,7 +573,7 @@
     },
     "ui/home/HomeScreen.kt": {
       "swift": ["Home/HomeScreen.swift", "Home/HomeBar.swift"],
-      "hash": "0f00f1053668"
+      "hash": "2bb8825934d3"
     },
     "ui/home/MergeScreen.kt": {
       "swift": ["Tools/MergeScreen.swift"],
@@ -613,11 +613,11 @@
     },
     "ui/home/SettingsDrawer.kt": {
       "swift": ["Home/SettingsDrawer.swift", "Home/SettingsRows.swift"],
-      "hash": "6ca0b4a7119f"
+      "hash": "cc0a23707c7b"
     },
     "ui/home/SettingsPage.kt": {
       "swift": ["Home/SettingsPage.swift"],
-      "hash": "ebb7522d4bfa"
+      "hash": "e020bf88ec21"
     },
     "ui/home/SmoothSlowmoScreen.kt": {
       "swift": ["Tools/SmoothSlowmo.swift"],
@@ -682,7 +682,7 @@
     },
     "ui/onboarding/Onboarding.kt": {
       "swift": ["Home/Onboarding.swift"],
-      "hash": "2fd455f63821"
+      "hash": "4590fe31f72f"
     },
     "ui/theme/Motion.kt": {
       "swift": ["Core/Motion.swift"],

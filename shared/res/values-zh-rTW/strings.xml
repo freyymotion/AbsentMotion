@@ -3333,14 +3333,9 @@
     <string name="added_effect_bundle_question">這個專案包含效果：%1$s。要新增嗎？</string>
     <string name="added_effect_open_without">不新增直接開啟</string>
     <string name="added_effect_skipped">無法讀取：%1$s</string>
-    <string name="added_effect_community_look">在社群中尋找</string>
-    <string name="added_effect_community_question">這個專案使用了你沒有的效果</string>
-    <string name="added_effect_community_pack">%1$s（作者：%2$s，%3$s）</string>
-    <string name="added_effect_community_downloading">正在下載 %1$s…</string>
     <string name="added_effect_community_message">%1$s：%2$s</string>
     <string name="added_effect_community_unreachable">無法連線到社群</string>
     <string name="added_effect_community_unavailable">已不再提供</string>
-    <string name="added_effect_community_update">請更新 AbsentMotion 以取得這個效果</string>
     <string name="added_effect_project_needs_update">這個專案需要更新的效果：%1$s。</string>
     <string name="added_effect_replaces_other">取代 %1$s 的效果</string>
     <string name="added_effect_badge">新增的效果</string>
