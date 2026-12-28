@@ -3419,14 +3419,9 @@
     <string name="added_effect_bundle_question">Este projeto inclui efeitos: %1$s. Adicionar?</string>
     <string name="added_effect_open_without">Abrir sem eles</string>
     <string name="added_effect_skipped">Não foi possível ler: %1$s</string>
-    <string name="added_effect_community_look">Procurar na Comunidade</string>
-    <string name="added_effect_community_question">Este projeto usa efeitos que você não tem</string>
-    <string name="added_effect_community_pack">%1$s de %2$s (%3$s)</string>
-    <string name="added_effect_community_downloading">Baixando %1$s…</string>
     <string name="added_effect_community_message">%1$s: %2$s</string>
     <string name="added_effect_community_unreachable">Não foi possível acessar a Comunidade</string>
     <string name="added_effect_community_unavailable">Não está mais disponível</string>
-    <string name="added_effect_community_update">Atualize o Frey Motion para obter este efeito</string>
     <string name="added_effect_project_needs_update">Este projeto precisa de efeitos atualizados: %1$s.</string>
     <string name="added_effect_replaces_other">Substitui o efeito de %1$s</string>
     <string name="added_effect_badge">Efeito adicionado</string>

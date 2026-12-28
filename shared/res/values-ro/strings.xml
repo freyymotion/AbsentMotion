@@ -3419,14 +3419,9 @@
     <string name="added_effect_bundle_question">Proiectul include efecte: %1$s. Le adaugi?</string>
     <string name="added_effect_open_without">Deschide fără ele</string>
     <string name="added_effect_skipped">Necitit: %1$s</string>
-    <string name="added_effect_community_look">Caută în Comunitate</string>
-    <string name="added_effect_community_question">Proiectul folosește efecte pe care nu le ai</string>
-    <string name="added_effect_community_pack">%1$s de %2$s (%3$s)</string>
-    <string name="added_effect_community_downloading">Se descarcă %1$s…</string>
     <string name="added_effect_community_message">%1$s: %2$s</string>
     <string name="added_effect_community_unreachable">Nu am putut ajunge la Comunitate</string>
     <string name="added_effect_community_unavailable">Nu mai e disponibil</string>
-    <string name="added_effect_community_update">Actualizează AbsentMotion ca să primești efectul</string>
     <string name="added_effect_project_needs_update">Proiectul cere efecte actualizate: %1$s.</string>
     <string name="added_effect_replaces_other">Înlocuiește efectul de %1$s</string>
     <string name="added_effect_badge">Efect adăugat</string>

@@ -3376,14 +3376,9 @@
     <string name="added_effect_bundle_question">Dit project bevat effecten: %1$s. Toevoegen?</string>
     <string name="added_effect_open_without">Openen zonder deze effecten</string>
     <string name="added_effect_skipped">Kan niet lezen: %1$s</string>
-    <string name="added_effect_community_look">Zoeken in de community</string>
-    <string name="added_effect_community_question">Dit project gebruikt effecten die je niet hebt</string>
-    <string name="added_effect_community_pack">%1$s door %2$s (%3$s)</string>
-    <string name="added_effect_community_downloading">%1$s downloaden…</string>
     <string name="added_effect_community_message">%1$s: %2$s</string>
     <string name="added_effect_community_unreachable">Kan de community niet bereiken</string>
     <string name="added_effect_community_unavailable">Niet meer beschikbaar</string>
-    <string name="added_effect_community_update">Werk AbsentMotion bij om dit effect te krijgen</string>
     <string name="added_effect_project_needs_update">Dit project heeft bijgewerkte effecten nodig: %1$s.</string>
     <string name="added_effect_replaces_other">Vervangt het effect van %1$s</string>
     <string name="added_effect_badge">Toegevoegd effect</string>
