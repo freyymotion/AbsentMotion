@@ -599,6 +599,7 @@ internal fun ProjectLinkDialog(
                                 disabledContainerColor = Am.HomeBg, errorContainerColor = Am.HomeBg,
                             ),
                         )
+                        Text("Link do Alight baixa do armazenamento deles. QR de envio usa a rede local.", color = Am.HomeMid, fontSize = 12.sp, textAlign = TextAlign.Center)
                         flow.preview?.let { LinkPreviewCard(it, flow.picture) }
                         flow.failure?.let { Text(it, color = Am.HomeInk) }
                         if (flow.scanning || flow.lookingUp) {

@@ -65,7 +65,7 @@ internal data class ReportLinks(val issues: String, val discord: String, val for
     }
 
     companion object {
-        val BuiltIn = ReportLinks("$HOME_PAGE/issues", "https://discord.gg/xXEHj8Sx8X", "https://forms.gle/6bY8KBPMKc2iUypV6", BuiltInFeature)
+        val BuiltIn = ReportLinks("", "", "", "")
         private const val PREFS = "report_links"
         @Volatile private var fetched: ReportLinks? = null
 
@@ -112,9 +112,8 @@ private const val BuiltInFeature = "https://forms.gle/5ZohVpB2eBPvzhu4A"
 @Composable
 internal fun rememberReportLinks(): ReportLinks {
     val context = LocalContext.current
-    var found by remember { mutableStateOf(ReportLinks.stored(context)) }
-    LaunchedEffect(Unit) { found = withContext(Dispatchers.IO) { ReportLinks.refresh(context) } }
-    return found
+    LaunchedEffect(Unit) { context.getSharedPreferences("report_links", Context.MODE_PRIVATE).edit().clear().apply() }
+    return ReportLinks.BuiltIn
 }
 
 internal object ReadmeSource : UpdateSource {
@@ -153,7 +152,7 @@ internal fun scrubReport(text: String, home: String? = System.getProperty("user.
     MailAddress.replace(redactPaths(redactHome(text, home)), "[email]")
 
 internal fun reportDetails(context: Context, summary: String, live: Boolean = true): String =
-    fitReport(scrubReport(if (live) "AbsentMotion ${versionName(context)}\n${systemName()}\n\n$summary\n\n${runCatching { CrashLogs.snapshot() }.getOrDefault("")}".trimEnd() else summary))
+    fitReport(scrubReport(if (live) "Frey Motion ${versionName(context)}\n${systemName()}\n\n$summary\n\n${runCatching { CrashLogs.snapshot() }.getOrDefault("")}".trimEnd() else summary))
 
 @Suppress("DEPRECATION")
 @Composable
@@ -174,9 +173,6 @@ internal fun ReportDialog(summary: String, live: Boolean = true, onDismiss: () -
                             Text(stringResource(R.string.report_copied), color = Am.Navy, fontSize = 14.sp, lineHeight = 19.sp)
                         }
                         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            ReportLinkButton(stringResource(R.string.report_github)) { runCatching { opener.openUri(found.issues) } }
-                            ReportLinkButton(stringResource(R.string.report_discord)) { runCatching { opener.openUri(found.discord) } }
-                            ReportLinkButton(stringResource(R.string.report_form)) { runCatching { opener.openUri(found.form) } }
                         }
                     }
                     DialogPill(stringResource(R.string.action_close), Modifier.align(Alignment.End), onClick = onDismiss)
@@ -191,9 +187,6 @@ internal fun ReportDialog(summary: String, live: Boolean = true, onDismiss: () -
         text = {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.report_copied), color = Am.Navy, fontSize = 14.sp, lineHeight = 19.sp)
-                ReportLinkButton(stringResource(R.string.report_github)) { runCatching { opener.openUri(found.issues) } }
-                ReportLinkButton(stringResource(R.string.report_discord)) { runCatching { opener.openUri(found.discord) } }
-                ReportLinkButton(stringResource(R.string.report_form)) { runCatching { opener.openUri(found.form) } }
             }
         },
         confirmButton = { DialogPill(stringResource(R.string.action_close), onClick = onDismiss) },
