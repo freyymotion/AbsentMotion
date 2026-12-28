@@ -342,22 +342,17 @@
     <string name="settings_summary_tools">டூல்களைத் தேர்ந்து வரிசைப்படுத்து</string>
     <string name="settings_summary_help">கைடு, டுடோரியல்</string>
     <string name="settings_summary_advanced">கிராஃபிக்ஸ், மீடியா இன்ஜின் மேலும்</string>
-    <string name="update_check_on_open">ஆப் திறக்கும் ஒவ்வொரு முறையும் புதிய பதிப்பைச் சரிபார்</string>
-    <string name="update_check_note">இது சமீபத்திய பதிப்பு எண்ணை மட்டுமே GitHub-இடம் கேட்கும்.</string>
     <string name="update_check_now">அப்டேட் சரிபார்</string>
     <string name="update_available">Frey Motion %1$s கிடைக்கிறது</string>
     <string name="update_download">பதிவிறக்கு</string>
     <string name="update_later">பிறகு</string>
     <string name="update_latest">சமீபத்திய பதிப்பே உள்ளது</string>
     <string name="update_failed">சரிபார்க்க முடியவில்லை, இணையம் இருக்கும்போது மீண்டும் முயலவும்</string>
-    <string name="update_turn_on">ஆன் செய்</string>
     <string name="update_not_now">இப்போதில்லை</string>
     <string name="update_outdated">இது புதிய பதிப்பில் சரியாகியிருக்கலாம் (இருப்பது %1$s, புதியது %2$s).</string>
     <string name="update_changelog">மாற்றப் பட்டியல்</string>
     <string name="whats_new_see">%1$s-ல் என்ன புதிது</string>
     <string name="settings_whats_new">புதியவை</string>
-    <string name="settings_auto_check_on">தானாகச் சரிபார்: ஆன்</string>
-    <string name="settings_auto_check_off">தானாகச் சரிபார்: ஆஃப்</string>
     <string name="update_open_failed">இந்தச் சாதனத்தில் லிங்கைத் திறக்கும் ஆப் எதுவும் இல்லை.</string>
     <string name="update_download_update">அப்டேட் பதிவிறக்கு</string>
     <string name="update_installed">இருக்கும் பதிப்பு: %1$s</string>
@@ -739,13 +734,11 @@
     <string name="community_ask_button">இணை</string>
     <string name="community_too_new">கம்யூனிட்டி லைப்ரரியைக் காண Frey Motion-ஐ அப்டேட் செய்யவும்</string>
     <string name="community_filter_projects">ப்ராஜெக்ட்</string>
-    <string name="community_filter_presets">ப்ரீசெட்கள்</string>
     <string name="community_empty">இன்னும் பதிவுகள் எதுவும் இல்லை போலும்</string>
     <string name="community_read_more">மேலும் படிக்க</string>
     <string name="community_show_less">குறைவாகக் காட்டு</string>
     <string name="community_adding">சேர்க்கிறது…</string>
     <string name="community_add">சேர்</string>
-    <string name="community_add_preset">என் ப்ரீசெட்களில் சேர்</string>
     <string name="community_added_preset">என் ப்ரீசெட்களில் சேர்ந்தது</string>
     <string name="preset_share">கம்யூனிட்டியில் பகிர்</string>
     <string name="preset_placeholder">பிளேஸ்ஹோல்டர்</string>
@@ -896,6 +889,7 @@
     <string name="backup_webdav_password">கடவுச்சொல்</string>
     <string name="backup_webdav_upload">அப்லோட்</string>
     <string name="backup_webdav_done">%1$s-ல் ஏறியது</string>
+    <string name="backup_webdav_http_warning">இந்த முகவரி குறியாக்கம் இல்லாமல் http ஐப் பயன்படுத்துகிறது. உங்கள் காப்புப்பிரதியும் கடவுச்சொல்லும் குறியாக்கம் இல்லாமல் அனுப்பப்படும்.</string>
     <string name="backup_backing_up_title">எல்லா ப்ராஜெக்டும் பேக்கப் ஆகிறது</string>
     <string name="backup_result_title">பேக்கப்</string>
     <string name="backup_restore_result_title">மீட்டெடு</string>
@@ -924,7 +918,7 @@
     </plurals>
     <string name="about_version">பதிப்பு %1$s</string>
     <string name="about_licence_line">இலவச ஓப்பன் சோர்ஸ், Apache License 2.0 உரிமத்தில்.</string>
-    <string name="about_independent_note">AbsentMotion ஒரு தனித்த ப்ராஜெக்ட். வேறு எந்த ஆப் நிறுவனத்துடனும் தொடர்போ, அங்கீகாரமோ, ஸ்பான்சர்ஷிப்போ இல்லை; பிற பொருள் பெயர்கள் அவற்றின் உரிமையாளர்களுடையவை.</string>
+    <string name="about_independent_note">Frey Motion ஒரு தனித்த ப்ராஜெக்ட். வேறு எந்த ஆப் நிறுவனத்துடனும் தொடர்போ, அங்கீகாரமோ, ஸ்பான்சர்ஷிப்போ இல்லை; பிற பொருள் பெயர்கள் அவற்றின் உரிமையாளர்களுடையவை.</string>
     <string name="about_compatibility_note">Frey Motion, Alight Motion-லிருந்து எக்ஸ்போர்ட் செய்த சீன் XML ஃபைல்களையும் .amproj பேக்கேஜ்களையும் திறக்கும், அதே ஃபார்மேட்டில் சீன் XML எக்ஸ்போர்ட் செய்யும். தன் பேக்கேஜ்களை .absproj ஆகச் சேமிக்கும்.</string>
     <string name="about_loading">ஏற்றுகிறது…</string>
     <string name="about_licence_unreadable">உரிம உரையைப் படிக்க முடியவில்லை.</string>
@@ -1367,12 +1361,8 @@
     <string name="brushes_import">பிரஷ் இம்போர்ட்</string>
     <string name="brushes_builtin">உள்ளமை</string>
     <string name="brushes_installed">நிறுவியவை</string>
-    <string name="brushes_none_installed">இன்னும் பிரஷ் சேர்க்கவில்லை. பிரஷ் ஃபைல்களை இம்போர்ட் செய்யவும் அல்லது கம்யூனிட்டியிலிருந்து சேர்க்கவும்.</string>
+    <string name="brushes_none_installed">இன்னும் தூரிகைகள் சேர்க்கப்படவில்லை. சேர்க்க தூரிகை கோப்புகளை இறக்குமதி செய்யவும்.</string>
     <string name="brushes_formats">இம்போர்ட் செய்யக்கூடிய பிரஷ் ஃபைல்கள்: Frey Motion (.ambrush), Photoshop (.abr, பட முனைகள்), Procreate (.brush, .brushset), Krita (.kpp, .bundle), GIMP (.gbr, .gih, .vbr), MyPaint (.myb), பிரஷ் முனையாக எந்த PNG, JPEG அல்லது WebP படமும்.</string>
-    <string name="brushes_community_note">கம்யூனிட்டி பிரஷ்கள் இணையத்தில் GitHub-லிருந்து ஏற்றப்படும். இணை அழுத்தும் வரை எதுவும் ஏற்றப்படாது.</string>
-    <string name="brushes_community_empty">இன்னும் கம்யூனிட்டி பிரஷ் இல்லை.</string>
-    <string name="brushes_community_failed">கம்யூனிட்டி பிரஷ்களை ஏற்ற முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
-    <string name="brushes_retry">மீண்டும் முயல்</string>
     <string name="brushes_remove_title">பிரஷ்ஷை நீக்கவா?</string>
     <string name="brushes_import_failed_title">பிரஷ்களைச் சேர்க்க முடியவில்லை</string>
     <string name="brushes_import_some_failed_title">சில பிரஷ்களைச் சேர்க்க முடியவில்லை</string>
@@ -2643,7 +2633,7 @@
     <string name="preset_numbered">ப்ரீசெட் %1$s</string>
     <string name="recovery_your_project">உங்கள் ப்ராஜெக்ட்</string>
     <string name="caption_layer_name">கேப்ஷன் %1$s</string>
-    <string name="tier_needs_latest">Android 13 தேவை (Latest)</string>
+    <string name="tier_needs_latest">Android 13 தேவை</string>
     <string name="tier_needs_vulkan">Vulkan கிராஃபிக்ஸ் உள்ள ஃபோன் தேவை</string>
     <string name="unlock_title">இந்த ஃபோனுக்கு ஏற்றதல்ல</string>
     <string name="unlock_text">இதற்கு இந்த ஃபோனோ ஆப் பதிப்போ தருவதைவிட அதிகத் திறன் தேவை. மிக மெதுவாகலாம், ஃபோன் சூடாகலாம், தோல்வியடையலாம் அல்லது ஆப் மூடலாம். இருந்தும் பயன்படுத்தவா?</string>
@@ -2651,8 +2641,8 @@
     <string name="feature_flow_high">ஆப்டிகல் ஃப்ளோ அதிகம்</string>
     <string name="feature_ai_enhance">AI Enhance</string>
     <string name="feature_best_cutout">AI பேக்ரவுண்ட் நீக்கம் 2.0</string>
-    <string name="about_version_compatible">பதிப்பு %1$s Compatible</string>
-    <string name="about_compatible_note">இது Android 8 முதல் 12 வரைக்கான Compatible பதிப்பு. %1$s Android 13-ல் Latest பதிப்புடன் சிறப்பாக வேலை செய்யும், எனவே இங்கே ஒவ்வொருமுறையும் ஆப் கேட்கும்.</string>
+    <string name="about_version_compatible">பதிப்பு %1$s (Android 8-12)</string>
+    <string name="about_compatible_note">இது Android 8 முதல் 12 வரைக்கான பதிப்பு. %1$s Android 13-ல் பதிப்புடன் சிறப்பாக வேலை செய்யும், எனவே இங்கே ஒவ்வொருமுறையும் ஆப் கேட்கும்.</string>
     <string name="low_memory_title">குறைந்த மெமரி</string>
     <string name="low_memory_body">இந்த ஃபோனில் %1$s GB மெமரி உள்ளது. Frey Motion 3 GB அல்லது மேல் இருந்தால் சிறப்பு: நீள ப்ராஜெக்ட், பெரிய வீடியோ, பல எஃபெக்ட்கள் மெதுவாகலாம் அல்லது ஆப் மூடலாம்.</string>
     <string name="preview_cache_cancel_render">ப்ரீவியூ ரெண்டரை நிறுத்து</string>
@@ -3019,7 +3009,6 @@
     <string name="desk_tutorial_page_note">பயிற்சி ப்ராஜெக்டில் சிறு டூர்கள். உங்கள் ப்ராஜெக்ட்கள் தொடப்படாது.</string>
     <string name="desk_welcome_title">Frey Motion-க்கு வரவேற்கிறோம்</string>
     <string name="desk_welcome_body">மோஷன் கிராஃபிக்ஸுக்கான இலவச எடிட்டர். தொடங்க உங்கள் மொழியைத் தேர்வு செய்யவும்.</string>
-    <string name="desk_welcome_updates_title">புதுப்பித்த நிலையில் இருங்கள்</string>
     <string name="desk_welcome_start">தொடங்கு</string>
     <string name="desk_camera_starting">கேமரா தொடங்குகிறது…</string>
     <string name="desk_camera_none">கேமரா இல்லை. ஒன்றை இணைத்து, இந்தச் சாளரத்தை மீண்டும் திறக்கவும்.</string>
@@ -3395,11 +3384,6 @@
     <string name="community_effect_version">%1$s (v%2$d)</string>
     <string name="community_effects_included">உள்ள எஃபெக்ட்கள்</string>
     <string name="community_downloaded">பதிவிறக்கியவை</string>
-    <string name="pack_update_title">%1$s-க்கு அப்டேட் உள்ளது</string>
-    <plurals name="pack_update_body">
-        <item quantity="one">%1$d புதிய அல்லது அப்டேட் ஆன எஃபெக்ட்.</item>
-        <item quantity="other">%1$d புதிய அல்லது அப்டேட் ஆன எஃபெக்ட்கள்.</item>
-    </plurals>
     <string name="project_link_qr_failed">இம்போர்ட் ஆகவில்லை</string>
     <string name="project_link_qr_files">ஃபைல்கள்</string>
     <string name="project_link_qr_found">%1$d QR குறி உள்ளன</string>

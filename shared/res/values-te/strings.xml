@@ -342,22 +342,17 @@
     <string name="settings_summary_tools">టూల్స్ ఎంపిక, క్రమం</string>
     <string name="settings_summary_help">గైడ్‌లు, పాఠాలు</string>
     <string name="settings_summary_advanced">గ్రాఫిక్స్, మీడియా ఇంజిన్, మరిన్ని</string>
-    <string name="update_check_on_open">యాప్ తెరిచిన ప్రతిసారీ కొత్త వెర్షన్ చెక్ చేయి</string>
-    <string name="update_check_note">ఇది GitHubని తాజా వెర్షన్ నంబర్ మాత్రమే అడుగుతుంది.</string>
     <string name="update_check_now">అప్‌డేట్ చెక్ చేయి</string>
     <string name="update_available">Frey Motion %1$s అందుబాటులో ఉంది</string>
     <string name="update_download">డౌన్‌లోడ్</string>
     <string name="update_later">తర్వాత</string>
     <string name="update_latest">మీ దగ్గర తాజా వెర్షన్ ఉంది</string>
     <string name="update_failed">చెక్ చేయలేకపోయాం, ఆన్‌లైన్‌లో ఉన్నప్పుడు మళ్లీ ప్రయత్నించండి</string>
-    <string name="update_turn_on">ఆన్ చేయి</string>
     <string name="update_not_now">ఇప్పుడు వద్దు</string>
     <string name="update_outdated">ఇది కొత్త వెర్షన్‌లో సరిచేసి ఉండవచ్చు (ఇన్‌స్టాల్ అయినది %1$s, తాజాది %2$s).</string>
     <string name="update_changelog">మార్పుల జాబితా</string>
     <string name="whats_new_see">%1$sలో కొత్తవి చూడు</string>
     <string name="settings_whats_new">కొత్తవి</string>
-    <string name="settings_auto_check_on">ఆటో-చెక్: ఆన్</string>
-    <string name="settings_auto_check_off">ఆటో-చెక్: ఆఫ్</string>
     <string name="update_open_failed">ఈ పరికరంలో ఏ యాప్ కూడా ఈ లింక్‌ను తెరవలేదు.</string>
     <string name="update_download_update">అప్‌డేట్ డౌన్‌లోడ్</string>
     <string name="update_installed">ఉన్న వెర్షన్: %1$s</string>
@@ -739,13 +734,11 @@
     <string name="community_ask_button">కనెక్ట్</string>
     <string name="community_too_new">కమ్యూనిటీ లైబ్రరీ చూడటానికి Frey Motionను అప్‌డేట్ చేయండి</string>
     <string name="community_filter_projects">ప్రాజెక్ట్‌లు</string>
-    <string name="community_filter_presets">ప్రీసెట్‌లు</string>
     <string name="community_empty">ఇంకా ఎవరూ ఏమీ పంపలేదు</string>
     <string name="community_read_more">మరింత చదవండి</string>
     <string name="community_show_less">తక్కువ చూపు</string>
     <string name="community_adding">జోడిస్తోంది…</string>
     <string name="community_add">జోడించు</string>
-    <string name="community_add_preset">నా ప్రీసెట్‌లలో జోడించు</string>
     <string name="community_added_preset">నా ప్రీసెట్‌లలో జోడించాం</string>
     <string name="preset_share">కమ్యూనిటీకి షేర్</string>
     <string name="preset_placeholder">ప్లేస్‌హోల్డర్</string>
@@ -896,6 +889,7 @@
     <string name="backup_webdav_password">పాస్‌వర్డ్</string>
     <string name="backup_webdav_upload">అప్‌లోడ్</string>
     <string name="backup_webdav_done">%1$sకి అప్‌లోడ్</string>
+    <string name="backup_webdav_http_warning">ఈ చిరునామా ఎన్‌క్రిప్షన్ లేకుండా http ను ఉపయోగిస్తుంది. మీ బ్యాకప్ మరియు పాస్‌వర్డ్ ఎన్‌క్రిప్షన్ లేకుండా పంపబడతాయి.</string>
     <string name="backup_backing_up_title">అన్ని ప్రాజెక్ట్‌ల బ్యాకప్ అవుతోంది</string>
     <string name="backup_result_title">బ్యాకప్</string>
     <string name="backup_restore_result_title">పునరుద్ధరణ</string>
@@ -924,7 +918,7 @@
     </plurals>
     <string name="about_version">వెర్షన్ %1$s</string>
     <string name="about_licence_line">ఉచితం, ఓపెన్ సోర్స్; Apache License 2.0 కింద లైసెన్స్ పొందింది.</string>
-    <string name="about_independent_note">AbsentMotion స్వతంత్ర ప్రాజెక్ట్. ఏ ఇతర యాప్ తయారీదారుతోనూ దీనికి సంబంధం, ఆమోదం లేదా స్పాన్సర్‌షిప్ లేదు; ఇతర ఉత్పత్తుల పేర్లు వాటి యజమానులవి.</string>
+    <string name="about_independent_note">Frey Motion స్వతంత్ర ప్రాజెక్ట్. ఏ ఇతర యాప్ తయారీదారుతోనూ దీనికి సంబంధం, ఆమోదం లేదా స్పాన్సర్‌షిప్ లేదు; ఇతర ఉత్పత్తుల పేర్లు వాటి యజమానులవి.</string>
     <string name="about_compatibility_note">Frey Motion, Alight Motion నుండి ఎక్స్‌పోర్ట్ చేసిన సీన్ XML ఫైల్‌లు, .amproj ప్యాకేజీలను తెరవగలదు, అదే ఫార్మాట్‌లో సీన్ XML ఎక్స్‌పోర్ట్ చేస్తుంది. తన ప్యాకేజీలను .absprojగా సేవ్ చేస్తుంది.</string>
     <string name="about_loading">లోడ్ అవుతోంది…</string>
     <string name="about_licence_unreadable">లైసెన్స్ టెక్స్ట్ చదవలేకపోయాం.</string>
@@ -1367,12 +1361,8 @@
     <string name="brushes_import">బ్రష్‌లు ఇంపోర్ట్</string>
     <string name="brushes_builtin">బిల్ట్-ఇన్</string>
     <string name="brushes_installed">చేర్చినవి</string>
-    <string name="brushes_none_installed">ఇంకా బ్రష్‌లు జోడించలేదు. బ్రష్ ఫైల్‌లు ఇంపోర్ట్ చేయండి లేదా కమ్యూనిటీ నుండి కొన్ని జోడించండి.</string>
+    <string name="brushes_none_installed">ఇంకా బ్రష్‌లు జోడించబడలేదు. జోడించడానికి బ్రష్ ఫైల్‌లను దిగుమతి చేయండి.</string>
     <string name="brushes_formats">మీరు ఇంపోర్ట్ చేయగల బ్రష్ ఫైల్‌లు: Frey Motion (.ambrush), Photoshop (.abr, చిత్ర టిప్‌లు), Procreate (.brush, .brushset), Krita (.kpp, .bundle), GIMP (.gbr, .gih, .vbr), MyPaint (.myb), ఇంకా బ్రష్ టిప్‌గా ఏదైనా PNG, JPEG లేదా WebP చిత్రం.</string>
-    <string name="brushes_community_note">కమ్యూనిటీ బ్రష్‌లు ఇంటర్నెట్ ద్వారా GitHub నుండి లోడ్ అవుతాయి. మీరు కనెక్ట్ నొక్కే వరకు ఏమీ లోడ్ కాదు.</string>
-    <string name="brushes_community_empty">ఇంకా కమ్యూనిటీ బ్రష్‌లు లేవు.</string>
-    <string name="brushes_community_failed">కమ్యూనిటీ బ్రష్‌లు లోడ్ కాలేదు. కనెక్షన్ చూసి మళ్లీ ప్రయత్నించండి.</string>
-    <string name="brushes_retry">మళ్లీ ప్రయత్నించు</string>
     <string name="brushes_remove_title">బ్రష్ తీసేయాలా?</string>
     <string name="brushes_import_failed_title">బ్రష్‌లు జోడించలేకపోయాం</string>
     <string name="brushes_import_some_failed_title">కొన్ని బ్రష్‌లు జోడించలేకపోయాం</string>
@@ -2643,7 +2633,7 @@
     <string name="preset_numbered">ప్రీసెట్ %1$s</string>
     <string name="recovery_your_project">మీ ప్రాజెక్ట్</string>
     <string name="caption_layer_name">క్యాప్షన్ %1$s</string>
-    <string name="tier_needs_latest">Android 13 కావాలి (Latest వెర్షన్)</string>
+    <string name="tier_needs_latest">Android 13 కావాలి</string>
     <string name="tier_needs_vulkan">Vulkan గ్రాఫిక్స్ ఉన్న ఫోన్ కావాలి</string>
     <string name="unlock_title">ఈ ఫోన్ దీని కోసం తయారు కాలేదు</string>
     <string name="unlock_text">దీనికి ఈ ఫోన్ లేదా ఈ యాప్ వెర్షన్ కంటే ఎక్కువ శక్తి కావాలి. చాలా నెమ్మదిగా ఉండవచ్చు, ఫోన్ వేడెక్కవచ్చు, విఫలం కావచ్చు లేదా యాప్ మూసుకుపోవచ్చు. అయినా వాడాలా?</string>
@@ -2651,8 +2641,8 @@
     <string name="feature_flow_high">ఆప్టికల్ ఫ్లో హై</string>
     <string name="feature_ai_enhance">AI Enhance</string>
     <string name="feature_best_cutout">AI బ్యాక్‌గ్రౌండ్ రిమూవల్ 2.0</string>
-    <string name="about_version_compatible">వెర్షన్ %1$s Compatible</string>
-    <string name="about_compatible_note">ఇది Android 8 నుండి 12 వరకు Compatible వెర్షన్. %1$s Android 13లో Latest వెర్షన్‌తో ఉత్తమంగా పనిచేస్తాయి, కాబట్టి ఇక్కడ యాప్ ప్రతిసారీ వాడే ముందు అడుగుతుంది.</string>
+    <string name="about_version_compatible">వెర్షన్ %1$s (Android 8-12)</string>
+    <string name="about_compatible_note">ఇది Android 8 నుండి 12 వరకు వెర్షన్. %1$s Android 13లో వెర్షన్‌తో ఉత్తమంగా పనిచేస్తాయి, కాబట్టి ఇక్కడ యాప్ ప్రతిసారీ వాడే ముందు అడుగుతుంది.</string>
     <string name="low_memory_title">మెమరీ తక్కువ</string>
     <string name="low_memory_body">ఈ ఫోన్‌లో %1$s GB మెమరీ ఉంది. Frey Motion 3 GB లేదా ఎక్కువతో ఉత్తమంగా పనిచేస్తుంది: పొడవైన ప్రాజెక్ట్‌లు, పెద్ద వీడియోలు, ఎక్కువ ఎఫెక్ట్‌లు నెమ్మదిగా ఉండవచ్చు లేదా యాప్ మూసుకుపోవచ్చు.</string>
     <string name="preview_cache_cancel_render">ప్రివ్యూ రెండరింగ్ ఆపు</string>
@@ -3019,7 +3009,6 @@
     <string name="desk_tutorial_page_note">ప్రాక్టీస్ ప్రాజెక్ట్‌లో చిన్న టూర్‌లు. మీ ప్రాజెక్ట్‌లు అలాగే ఉంటాయి.</string>
     <string name="desk_welcome_title">Frey Motionకు స్వాగతం</string>
     <string name="desk_welcome_body">మోషన్ గ్రాఫిక్స్‌కు ఉచిత ఎడిటర్. మొదలుపెట్టడానికి మీ భాష ఎంచుకోండి.</string>
-    <string name="desk_welcome_updates_title">తాజాగా ఉండండి</string>
     <string name="desk_welcome_start">మొదలు</string>
     <string name="desk_camera_starting">కెమెరా మొదలవుతోంది…</string>
     <string name="desk_camera_none">కెమెరా లేదు. ఒకటి కనెక్ట్ చేసి, ఈ విండో మళ్లీ తెరవండి.</string>
@@ -3395,11 +3384,6 @@
     <string name="community_effect_version">%1$s (v%2$d)</string>
     <string name="community_effects_included">ఎఫెక్ట్‌లు ఉన్నాయి</string>
     <string name="community_downloaded">డౌన్‌లోడైంది</string>
-    <string name="pack_update_title">%1$sకు అప్‌డేట్ వచ్చింది</string>
-    <plurals name="pack_update_body">
-        <item quantity="one">%1$d కొత్త లేదా అప్‌డేట్ ఎఫెక్ట్.</item>
-        <item quantity="other">%1$d కొత్త లేదా అప్‌డేట్ ఎఫెక్ట్‌లు.</item>
-    </plurals>
     <string name="project_link_qr_failed">ఇంపోర్ట్ కాలేదు</string>
     <string name="project_link_qr_files">ఫైల్స్</string>
     <string name="project_link_qr_found">%1$d QR కోడ్‌లు దొరికాయి</string>
