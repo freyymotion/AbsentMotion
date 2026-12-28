@@ -63,6 +63,30 @@ jobs:
         run: ./gradlew -PfreyBuild=true :app:assembleFossRelease --no-daemon
       - name: Check unsigned APK packaging
         run: python3 tools/apk_check.py --unsigned --package app.absentmotion.frey android/build/outputs/apk/foss/release/*.apk
+      - name: Sign the foss APK with the Frey Motion release key
+        env:
+          FREY_KEYSTORE_BASE64: ${{ secrets.FREY_KEYSTORE_BASE64 }}
+          FREY_KEYSTORE_PASSWORD: ${{ secrets.FREY_KEYSTORE_PASSWORD }}
+          FREY_KEY_ALIAS: ${{ secrets.FREY_KEY_ALIAS }}
+          FREY_KEY_PASSWORD: ${{ secrets.FREY_KEY_PASSWORD }}
+        run: |
+          set -eu
+          keystore="$(mktemp)"
+          trap 'rm -f "$keystore"' EXIT
+          printf '%s' "$FREY_KEYSTORE_BASE64" | base64 -d > "$keystore"
+          for apk in android/build/outputs/apk/foss/release/*.apk; do
+            "$ANDROID_HOME/build-tools/37.0.0/apksigner" sign \
+              --ks "$keystore" \
+              --ks-pass env:FREY_KEYSTORE_PASSWORD \
+              --ks-key-alias "$FREY_KEY_ALIAS" \
+              --key-pass env:FREY_KEY_PASSWORD \
+              --out "$apk.signed" "$apk"
+            mv "$apk.signed" "$apk"
+          done
+          rm -f "$keystore"
+          trap - EXIT
+      - name: Check signed APK packaging
+        run: python3 tools/apk_check.py --any-signer --package app.absentmotion.frey android/build/outputs/apk/foss/release/*.apk
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: foss-apk
