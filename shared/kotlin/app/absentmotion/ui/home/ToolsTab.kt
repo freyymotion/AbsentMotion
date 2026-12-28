@@ -295,7 +295,6 @@ internal fun ToolsTab(modifier: Modifier, store: ProjectStore, settings: AppSett
         Spacer(Modifier.height(16.dp))
         AddedToolsSection { userOpen = it }
         Spacer(Modifier.height(28.dp))
-        ToolsFooter()
         if (asking) AppDialog(
             onDismissRequest = { asking = false },
             title = { Text(stringResource(R.string.tools_downloader), color = Am.Navy) },
@@ -415,11 +414,6 @@ private fun ToolCard(
         }
         Icon(HomeIcons.ChevronRight, null, Modifier.size(24.dp).alpha(if (missing) 0.45f else 1f), tint = Am.HomeMid)
     }
-}
-
-@Composable
-private fun ToolsFooter() {
-    Text(stringResource(R.string.tools_more), color = Am.HomeDim, fontSize = 13.sp, lineHeight = 18.sp)
 }
 
 @Composable

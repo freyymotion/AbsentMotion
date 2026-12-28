@@ -3030,7 +3030,6 @@
     <string name="tools_downloader_intro">ينزّل الفيديوهات والصور من YouTube وInstagram وTikTok ومواقع التواصل الأخرى مباشرة إلى معرض الصور. يحتاج إلى إضافة لمرة واحدة بحجم %1$d MB.</string>
     <string name="tools_downloader_intro_plain">ينزّل الفيديوهات والصور من YouTube وInstagram وTikTok وغيرها من وسائل التواصل. يحتاج إلى إضافة تُنزَّل مرة واحدة بحجم %1$d MB.</string>
     <string name="tools_download_progress">جارٍ التنزيل %1$d%%</string>
-    <string name="tools_more">ستظهر المزيد من الأدوات في التحديثات القادمة...</string>
     <string name="tools_suggestions">هل لديك اقتراحات للأدوات؟ شاركها على %1$s أو عبر %2$s أو على %3$s!</string>
     <string name="tools_github">GitHub</string>
     <string name="tools_form">النموذج</string>

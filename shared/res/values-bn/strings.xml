@@ -2874,7 +2874,6 @@
     <string name="tools_downloader_intro">YouTube, Instagram, TikTok ও অন্যান্য সোশ্যাল মিডিয়া থেকে ভিডিও ও ছবি সরাসরি আপনার গ্যালারিতে ডাউনলোড করে। এর জন্য একবার %1$d MB-এর একটি অ্যাড-অন লাগবে।</string>
     <string name="tools_downloader_intro_plain">YouTube, Instagram, TikTok ও অন্য সোশ্যাল মিডিয়া থেকে ভিডিও ও ছবি ডাউনলোড করে। একবার %1$d MB-এর অ্যাড-অন লাগবে।</string>
     <string name="tools_download_progress">ডাউনলোড হচ্ছে %1$d%%</string>
-    <string name="tools_more">ভবিষ্যতের আপডেটে আরও টুল আসবে...</string>
     <string name="tools_suggestions">টুলের জন্য কোনো পরামর্শ আছে? %1$s, %2$s বা %3$s-এ জানান!</string>
     <string name="tools_github">GitHub</string>
     <string name="tools_form">ফর্ম</string>

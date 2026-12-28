@@ -2874,7 +2874,6 @@
     <string name="tools_downloader_intro">Lädt Videos und Bilder von YouTube, Instagram, TikTok und anderen sozialen Medien direkt in deine Galerie herunter. Dafür wird einmalig eine Erweiterung mit %1$d MB benötigt.</string>
     <string name="tools_downloader_intro_plain">Lädt Videos und Bilder von YouTube, Instagram, TikTok und anderen sozialen Netzwerken herunter. Dafür ist einmalig eine Erweiterung mit %1$d MB nötig.</string>
     <string name="tools_download_progress">Wird heruntergeladen: %1$d%%</string>
-    <string name="tools_more">Weitere Werkzeuge erscheinen in zukünftigen Updates...</string>
     <string name="tools_suggestions">Hast du Vorschläge für Werkzeuge? Teile sie auf %1$s, über %2$s oder auf %3$s!</string>
     <string name="tools_github">GitHub</string>
     <string name="tools_form">das Formular</string>

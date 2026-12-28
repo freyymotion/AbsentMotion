@@ -227,6 +227,8 @@ Full licence texts for the C and C++ libraries are in the appendix at the end of
 
 This list was written by hand on 2026-10-18 from the build files and the vendored sources. It is not generated. When a dependency is added, removed or upgraded, update this file in the same change.
 
+The tutorial sound shared/assets/tutorial/sound.m4a in the Frey Motion fork is an original synthesized tone generated for the fork (sine arpeggio, no third-party recording) and is covered by the fork's Apache License 2.0.
+
 Contents
 
 1. Engine libraries (C and C++): Skia and the libraries it links, whisper.cpp and ggml, RNNoise, ncnn, glslang, the RIFE warp layer, LAME, FFamp with its codec libraries (macOS app: Opus, LAME, mpg123, libvorbis, libogg, OpenAPV, libvpx, dav1d, SVT-AV1; Windows and Linux apps: the same plus libde265, vo-aacenc and OpenCORE AMR, and on Linux libjpeg-turbo and the libva headers; 64-bit Android apps: none), the AppImage runtime (Linux AppImage only), and the video downloader add-on (CPython and yt-dlp, downloaded at run time)
