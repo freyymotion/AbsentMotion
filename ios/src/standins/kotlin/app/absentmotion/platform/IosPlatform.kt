@@ -159,6 +159,7 @@ object PlatformFeatures {
     const val opticalFlow = false
     const val exportFolders = true
     const val graphicsChoice = false
+    const val assistant = false
 }
 
 fun textFieldFocused(): Boolean = false
@@ -436,3 +437,9 @@ fun appVersion(): String = app.absentmotion.ios.IosInfo.version
 @OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
 fun captionTextHeight(fonts: app.absentmotion.fonts.FontLibrary, text: String, font: String, size: Float, wrap: Int): Float =
     app.absentmotion.ios.IosHost.native?.textHeight(fonts.renderFile(font)?.path.orEmpty(), fonts.fontIndex(font), fonts.typeface(font).weight, text, size * 3f, wrap.coerceAtLeast(1)) ?: 0f
+
+fun assistantVaultEncrypt(plain: String): String? = null
+
+fun assistantVaultDecrypt(sealed: String): String? = null
+
+fun assistantVaultClear() = Unit

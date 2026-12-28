@@ -391,6 +391,7 @@ object PlatformFeatures {
     const val opticalFlow = false
     const val exportFolders = true
     const val graphicsChoice = true
+    const val assistant = true
 }
 
 fun textFieldFocused(): Boolean = app.absentmotion.desk.DeskTyping.active > 0
@@ -994,4 +995,48 @@ internal fun encodeFrames(context: android.content.Context, out: java.io.File, w
         encoder.finish(0L)
     }
     return true
+}
+
+private const val ASSISTANT_KEY_ALIAS = "frey-motion-assistant"
+
+private fun assistantKey(create: Boolean): javax.crypto.SecretKey? {
+    val store = java.security.KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+    (store.getEntry(ASSISTANT_KEY_ALIAS, null) as? java.security.KeyStore.SecretKeyEntry)?.let { return it.secretKey }
+    if (!create) return null
+    val generator = javax.crypto.KeyGenerator.getInstance(android.security.keystore.KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
+    generator.init(
+        android.security.keystore.KeyGenParameterSpec.Builder(
+            ASSISTANT_KEY_ALIAS,
+            android.security.keystore.KeyProperties.PURPOSE_ENCRYPT or android.security.keystore.KeyProperties.PURPOSE_DECRYPT,
+        )
+            .setBlockModes(android.security.keystore.KeyProperties.BLOCK_MODE_GCM)
+            .setEncryptionPaddings(android.security.keystore.KeyProperties.ENCRYPTION_PADDING_NONE)
+            .setKeySize(256)
+            .build(),
+    )
+    return generator.generateKey()
+}
+
+fun assistantVaultEncrypt(plain: String): String? = runCatching {
+    val cipher = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding")
+    cipher.init(javax.crypto.Cipher.ENCRYPT_MODE, assistantKey(true))
+    val sealed = cipher.iv + cipher.doFinal(plain.toByteArray(Charsets.UTF_8))
+    android.util.Base64.encodeToString(sealed, android.util.Base64.NO_WRAP)
+}.getOrNull()
+
+fun assistantVaultDecrypt(sealed: String): String? = runCatching {
+    val bytes = android.util.Base64.decode(sealed, android.util.Base64.NO_WRAP)
+    val cipher = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding")
+    cipher.init(
+        javax.crypto.Cipher.DECRYPT_MODE,
+        assistantKey(false),
+        javax.crypto.spec.GCMParameterSpec(128, bytes.copyOfRange(0, 12)),
+    )
+    String(cipher.doFinal(bytes.copyOfRange(12, bytes.size)), Charsets.UTF_8)
+}.getOrNull()
+
+fun assistantVaultClear() {
+    runCatching {
+        java.security.KeyStore.getInstance("AndroidKeyStore").apply { load(null) }.deleteEntry(ASSISTANT_KEY_ALIAS)
+    }
 }

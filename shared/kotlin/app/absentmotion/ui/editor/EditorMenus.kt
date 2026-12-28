@@ -242,7 +242,13 @@ internal fun LayerMenu(state: EditorState, position: PopupPositionProvider = Rig
         return
     }
     val saveElement = rememberSaveToMyElements(state)
+    val assistantEnabled = remember(context) { app.absentmotion.assistant.AssistantSettings(context).enabled }
     MenuPopup(position, onDismiss) {
+        if (app.absentmotion.platform.PlatformFeatures.assistant && assistantEnabled && !MultiSelect.active && state.selectedLayer?.kind == "text") MenuRow(stringResource(R.string.assistant_title)) {
+            state.playing = false
+            state.assistantOpen = true
+            onDismiss()
+        }
         if (state.selectedLayer?.link == null && !MultiSelect.active) MenuRow(stringResource(R.string.menu_save_to_my_assets)) { saveElement(onDismiss) }
         if (state.selectedLayer?.kind != "audio") {
             MenuRow(stringResource(R.string.menu_flip_horizontally)) {

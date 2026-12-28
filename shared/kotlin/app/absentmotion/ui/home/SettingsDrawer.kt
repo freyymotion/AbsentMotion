@@ -96,6 +96,10 @@ import app.absentmotion.R
 import app.absentmotion.i18n.currentLanguage
 import app.absentmotion.ui.onboarding.LanguageDialog
 import androidx.compose.ui.res.stringResource
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 
 internal val LocalSettingsBubble = androidx.compose.runtime.compositionLocalOf { false }
 internal val PanelColor get() = Am.HomePanel
@@ -532,10 +536,67 @@ internal fun DemoModeRow(settings: AppSettings, onDemoMode: (Boolean) -> Unit) {
 
 @Composable
 internal fun AiRows() {
+    if (app.absentmotion.platform.PlatformFeatures.assistant) AssistantRows()
     CaptionModelRow()
     CutoutRows()
     AiModelRows()
     DownloaderRow()
+}
+
+@Composable
+private fun AssistantRows() {
+    val context = LocalContext.current
+    val settings = remember(context) { app.absentmotion.assistant.AssistantSettings(context) }
+    var enabled by remember(context) { mutableStateOf(settings.enabled) }
+    var hasKey by remember(context) { mutableStateOf(settings.hasKey) }
+    var key by remember(context) { mutableStateOf("") }
+    var keyError by remember(context) { mutableStateOf(false) }
+    SwitchRow(stringResource(R.string.assistant_title), enabled, enabled = true) {
+        enabled = it
+        settings.enabled = it
+    }
+    Text(
+        stringResource(R.string.assistant_settings_note),
+        Modifier.padding(horizontal = 15.dp, vertical = 6.dp),
+        color = Am.HomeMid,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
+    )
+    if (enabled) {
+        OutlinedTextField(
+            key,
+            { key = it },
+            Modifier.fillMaxWidth().padding(horizontal = 15.dp, vertical = 6.dp),
+            singleLine = true,
+            label = { Text(stringResource(R.string.assistant_api_key)) },
+            visualTransformation = PasswordVisualTransformation(),
+            keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Password),
+        )
+        ActionRow(
+            stringResource(R.string.assistant_save_key),
+            stringResource(if (hasKey) R.string.assistant_key_saved else R.string.assistant_key_missing),
+            chevron = false,
+        ) {
+            if (key.isNotBlank()) {
+                keyError = !settings.saveKey(key)
+                hasKey = settings.hasKey
+                if (!keyError) key = ""
+            }
+        }
+        if (keyError) Text(
+            stringResource(R.string.assistant_key_error),
+            Modifier.padding(horizontal = 15.dp, vertical = 6.dp),
+            color = Am.HomeAccent,
+            fontSize = 12.sp,
+            lineHeight = 16.sp,
+        )
+        if (hasKey) ActionRow(stringResource(R.string.assistant_delete_key), null, chevron = false) {
+            settings.clearKey()
+            hasKey = false
+            key = ""
+        }
+    }
+    Divider(16.dp)
 }
 
 @Composable
