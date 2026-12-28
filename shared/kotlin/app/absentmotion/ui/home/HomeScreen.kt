@@ -1233,10 +1233,9 @@ internal object BarSlide {
         val at = (if (rtl) width - x else x).coerceIn(0f, width)
         return when {
             at < side / 2f -> 0
-            at < side -> 3
+            at < side -> 1
             at <= side + gap -> null
-            at < side + gap + side / 2f -> 1
-            tools -> 2
+            at < side + gap + side / 2f -> if (tools) 2 else null
             else -> null
         }
     }
@@ -1293,13 +1292,14 @@ private fun BottomBar(onNew: () -> Unit, page: Int, onPage: (Int) -> Unit, modif
             Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
                 BarItem(stringResource(R.string.home_tab_projects), if (page == 0) HomeIcons.ProjectsTab else HomeIcons.ProjectsTabOff, held && page == 0) { onPage(0) }
             }
-            Spacer(Modifier.width(56.dp))
             Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
                 BarItem(stringResource(R.string.home_tab_templates), if (page == 1) HomeIcons.TemplatesTabOn else HomeIcons.TemplatesTab, held && page == 1) { onPage(1) }
             }
+            Spacer(Modifier.width(56.dp))
             Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
                 if (tools) BarItem(stringResource(R.string.home_tab_tools), if (page == 2) HomeIcons.ToolsTabOn else HomeIcons.ToolsTab, held && page == 2) { onPage(2) }
             }
+            Spacer(Modifier.weight(1f))
         }
         val press = remember { MutableInteractionSource() }
         Box(

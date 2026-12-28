@@ -1233,14 +1233,10 @@ private fun AddEffectTile(width: Float, onClick: () -> Unit) {
 
 @Composable
 private fun AddedEffectsEmpty() {
-    val links = androidx.compose.ui.platform.LocalUriHandler.current
     Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.added_effect_empty_title), color = Am.OnDark, fontSize = 16.sp, fontWeight = FontWeight.Bold)
         Text(stringResource(R.string.added_effect_empty_body), color = Am.OnDarkDim, fontSize = 14.sp)
         Text(stringResource(R.string.added_effect_safety), color = Am.OnDarkDim, fontSize = 14.sp)
-        Text(stringResource(R.string.added_effect_guide), Modifier.handCursor().clickable {
-            runCatching { links.openUri("https://github.com/Comett1225/AbsentMotion-Community/blob/main/effects/README.md") }
-        }.padding(vertical = 8.dp), color = Am.Accent, fontSize = 14.sp)
     }
 }
 

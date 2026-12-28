@@ -23,7 +23,7 @@
     "ui/adaptive/Adaptive.kt": {
       "swift": [],
       "reason": "window-size layout helpers for Android and computers; SwiftUI sizes its own layout; the app logo is redrawn in Home/About.swift",
-      "hash": "2734ec14fbfd"
+      "hash": "8e19ada07cc2"
     },
     "ui/editor/AddPopup.kt": {
       "swift": ["Editor/AddPopup.swift"],
@@ -326,7 +326,7 @@
     },
     "ui/editor/effects/EffectBrowser.kt": {
       "swift": ["Effects/EffectBrowser.swift", "Effects/EffectCards.swift", "Effects/EffectDetail.swift", "Effects/EffectResults.swift"],
-      "hash": "c633a8455700"
+      "hash": "cefb82a1dd90"
     },
     "ui/editor/effects/EffectPages.kt": {
       "swift": ["Effects/EffectCards.swift"],
@@ -490,7 +490,7 @@
     },
     "ui/home/AboutScreen.kt": {
       "swift": ["Home/About.swift"],
-      "hash": "04ca63f42b5f"
+      "hash": "3cef23ab3670"
     },
     "ui/home/BackupUi.kt": {
       "swift": ["Home/Backup.swift"],
@@ -519,7 +519,7 @@
     },
     "ui/home/CrashLogsUi.kt": {
       "swift": ["Home/CrashLogs.swift"],
-      "hash": "ed12f9baf4be"
+      "hash": "d65aedf29118"
     },
     "ui/home/DeskHome.kt": {
       "swift": ["Home/DeskHome.swift", "Home/HomeScreen.swift"],
@@ -569,11 +569,11 @@
     },
     "ui/home/HomeTitle.kt": {
       "swift": ["Home/HomeTitle.swift"],
-      "hash": "74d0dbd73feb"
+      "hash": "02dee4d2c3a3"
     },
     "ui/home/HomeScreen.kt": {
       "swift": ["Home/HomeScreen.swift", "Home/HomeBar.swift"],
-      "hash": "3eece0a84099"
+      "hash": "0f00f1053668"
     },
     "ui/home/MergeScreen.kt": {
       "swift": ["Tools/MergeScreen.swift"],
@@ -613,11 +613,11 @@
     },
     "ui/home/SettingsDrawer.kt": {
       "swift": ["Home/SettingsDrawer.swift", "Home/SettingsRows.swift"],
-      "hash": "a8389c158896"
+      "hash": "6ca0b4a7119f"
     },
     "ui/home/SettingsPage.kt": {
       "swift": ["Home/SettingsPage.swift"],
-      "hash": "24a5bb4f4673"
+      "hash": "ebb7522d4bfa"
     },
     "ui/home/SmoothSlowmoScreen.kt": {
       "swift": ["Tools/SmoothSlowmo.swift"],
@@ -657,7 +657,7 @@
     },
     "ui/home/ToolsTab.kt": {
       "swift": ["Tools/ToolsTab.swift"],
-      "hash": "441451cb8556"
+      "hash": "f757724b4e3d"
     },
     "ui/home/TrimScreen.kt": {
       "swift": ["Tools/TrimScreen.swift"],
@@ -682,7 +682,7 @@
     },
     "ui/onboarding/Onboarding.kt": {
       "swift": ["Home/Onboarding.swift"],
-      "hash": "df5d3bab3fe9"
+      "hash": "2fd455f63821"
     },
     "ui/theme/Motion.kt": {
       "swift": ["Core/Motion.swift"],
@@ -713,7 +713,7 @@
     "the iPhone always offers the version history here, so it uses the text that mentions it": ["the_project_file_is_missing_or"],
     "the graphics-chip interpolation switch, behind PlatformFeatures.opticalFlow, is for computers only": ["export_hardware_interpolation", "export_hardware_interpolation_hint"],
     "an iPhone app cannot read the name of the Wi-Fi without asking for the location, and cannot open the Wi-Fi settings": ["send_wifi", "send_wifi_settings"],
-    "texts of the computer app that Android never shows either: they sit behind PlatformFeatures.desktop, userFiles or a computer-only dialog": ["desk_export_hide", "desk_export_hide_note", "desk_folder_back", "desk_pin_folder", "desk_remove_media", "desk_remove_media_note", "desk_remove_media_used", "desk_reveal_file", "desk_unlink_folder_plain", "desk_unpin_folder", "live_active", "live_or_type", "live_pair_time", "live_paired_with", "live_scan_with", "live_turn_off", "project_link_import_from_phone", "project_link_scan_image", "send_help", "send_receive_from_phone", "send_to_phone", "settings_discord_status", "settings_lighter_preview"],
+    "texts of the computer app that Android never shows either: they sit behind PlatformFeatures.desktop, userFiles or a computer-only dialog": ["desk_export_hide", "desk_export_hide_note", "desk_folder_back", "desk_pin_folder", "desk_remove_media", "desk_remove_media_note", "desk_remove_media_used", "desk_reveal_file", "desk_unlink_folder_plain", "desk_unpin_folder", "live_active", "live_or_type", "live_pair_time", "live_paired_with", "live_scan_with", "live_turn_off", "project_link_import_from_phone", "project_link_scan_image", "send_help", "send_receive_from_phone", "send_to_phone", "settings_lighter_preview"],
     "iPad has the editable list in Menu > Help > Keyboard shortcuts instead of a right click on one tool": ["desk_shortcut_change", "desk_shortcut_reset"],
     "the iPad computer layout uses the same new-project sheet as the phone, with the same choices": ["desk_aspect_ratio", "desk_create_asset", "desk_create_project", "desk_custom", "desk_new_asset"],
     "the unsupported-phone screen checks the Android graphics driver; every iPhone that runs iOS 17 has Metal": ["unsupported_copied", "unsupported_copy", "unsupported_driver_features", "unsupported_fact_android", "unsupported_fact_gpu", "unsupported_fact_none", "unsupported_fact_unknown", "unsupported_fact_vulkan", "unsupported_no_opengl", "unsupported_no_vulkan", "unsupported_old_vulkan", "unsupported_requirements", "unsupported_skia", "unsupported_still_usable", "unsupported_title", "unsupported_unknown"],
