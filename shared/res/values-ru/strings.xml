@@ -4027,4 +4027,12 @@
     <string name="caption_karaoke_hint">Each word appears on its own, in time with the voice. Imported SRT captions stay as phrases.</string>
     <string name="caption_review_title">Review captions</string>
     <string name="caption_review_hint">Edit the text before applying. Leave a caption empty to skip it.</string>
+    <string name="animation_preset_search_hint">Search presets</string>
+    <string name="animation_preset_search_empty">No preset matches this search.</string>
+    <string name="animation_preset_folder_all">All</string>
+    <string name="animation_preset_folder_none">No folder</string>
+    <string name="animation_preset_move_folder">Move to folder</string>
+    <string name="animation_preset_pack_export">Export pack (%1$d)</string>
+    <string name="animation_preset_pack_exported">Pack exported with %1$d preset(s)</string>
+    <string name="animation_preset_pack_failed">Could not export the pack.</string>
 </resources>
