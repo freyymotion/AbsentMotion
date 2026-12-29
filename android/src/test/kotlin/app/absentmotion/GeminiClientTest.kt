@@ -71,6 +71,20 @@ class GeminiClientTest {
             kind(429, """{"error":{"code":429,"message":"quota","status":"RESOURCE_EXHAUSTED"}}"""),
         )
         assertEquals("404 NOT_FOUND", GeminiClient.httpError(404, """{"error":{"status":"NOT_FOUND"}}""").detail)
+        assertEquals(
+            "400 INVALID_ARGUMENT too many states for serving",
+            GeminiClient.httpError(
+                400,
+                """{"error":{"code":400,"message":"too many states for serving","status":"INVALID_ARGUMENT"}}""",
+            ).detail,
+        )
+        assertEquals(
+            "400 INVALID_ARGUMENT API key not valid: [redacted]",
+            GeminiClient.httpError(
+                400,
+                """{"error":{"code":400,"message":"API key not valid: AIzaSyFakeKeyForTestOnly123","status":"INVALID_ARGUMENT"}}""",
+            ).detail,
+        )
     }
 
     @Test fun blockedAndTruncatedAreNotParsedAsActions() {

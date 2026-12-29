@@ -68,7 +68,13 @@ object GeminiClient {
         val error = try { JSONObject(body).optJSONObject("error") } catch (e: Exception) { null }
         val status = error?.optString("status").orEmpty()
         val message = error?.optString("message").orEmpty()
-        val detail = listOf(code.toString(), status).filter { it.isNotBlank() }.joinToString(" ")
+        val safeMessage = message
+            .replace(Regex("AIza[0-9A-Za-z_-]+"), "[redacted]")
+            .replace(Regex("(?i)(api[_-]?key|key)\\s*[:=]\\s*\\S+"), "$1=[redacted]")
+            .replace(Regex("\\s+"), " ")
+            .trim()
+            .take(300)
+        val detail = listOf(code.toString(), status, safeMessage).filter { it.isNotBlank() }.joinToString(" ")
         val kind = when {
             code == 429 || status == "RESOURCE_EXHAUSTED" -> AssistantError.Quota
             code == 404 || status == "NOT_FOUND" -> AssistantError.ModelUnavailable
@@ -176,7 +182,7 @@ object GeminiClient {
             .put("type", "OBJECT")
             .put("properties", JSONObject().put(
                 "actions",
-                JSONObject().put("type", "ARRAY").put("items", item).put("maxItems", AssistantActions.MAX_ACTIONS),
+                JSONObject().put("type", "ARRAY").put("items", item),
             ))
             .put("required", JSONArray(listOf("actions")))
     }
