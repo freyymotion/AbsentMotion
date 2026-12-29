@@ -80,6 +80,7 @@ suspend fun slotPicture(context: Context, uri: String, video: Boolean): ImageBit
 @kotlin.native.ObjCName("JavaActivityResultContracts") object ActivityResultContracts {
     fun OpenDocument() = androidx.activity.result.contract.ActivityResultContracts.OpenDocument()
     fun OpenMultipleDocuments() = androidx.activity.result.contract.ActivityResultContracts.OpenMultipleDocuments()
+    fun OpenDocumentTree() = androidx.activity.result.contract.ActivityResultContracts.OpenDocumentTree()
 }
 
 fun android.media.MediaFormat.intOr(key: String, default: Int): Int = if (containsKey(key)) getInteger(key) else default

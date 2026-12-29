@@ -15,6 +15,9 @@ object ActivityResultContracts {
     class OpenMultipleDocuments : ActivityResultContract<Array<String>, List<Uri>>() {
         override fun desktop(input: Array<String>): List<Uri> = DeskFiles.chooseFiles(media = false, multiple = true).map(Uri::fromFile)
     }
+    class OpenDocumentTree : ActivityResultContract<Uri?, Uri?>() {
+        override fun desktop(input: Uri?): Uri? = null
+    }
     class GetContent : ActivityResultContract<String, Uri?>() {
         override fun desktop(input: String): Uri? = DeskFiles.chooseFiles(media = input.startsWith("image/") || input.startsWith("video/") || input.startsWith("audio/"), multiple = false).firstOrNull()?.let(Uri::fromFile)
     }

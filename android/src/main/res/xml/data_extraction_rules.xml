@@ -25,6 +25,7 @@
         <exclude domain="sharedpref" path="export_sizes.xml" />
         <exclude domain="sharedpref" path="assistant.xml" />
         <exclude domain="file" path="animation-presets" />
+        <exclude domain="file" path="sfx-library" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="root" path="cache" />
@@ -46,5 +47,6 @@
         <exclude domain="sharedpref" path="export_sizes.xml" />
         <exclude domain="sharedpref" path="assistant.xml" />
         <exclude domain="file" path="animation-presets" />
+        <exclude domain="file" path="sfx-library" />
     </device-transfer>
 </data-extraction-rules>

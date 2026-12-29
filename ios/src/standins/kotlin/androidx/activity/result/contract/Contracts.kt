@@ -26,6 +26,9 @@ private fun kindOf(request: PickVisualMediaRequest): Int = when (val type = requ
     class OpenMultipleDocuments : ActivityResultContract<Array<String>, List<Uri>>() {
         override fun launch(input: Array<String>, done: (List<Uri>) -> Unit) = IosPick.files(input.toList(), true, done)
     }
+    class OpenDocumentTree : ActivityResultContract<Uri?, Uri?>() {
+        override fun launch(input: Uri?, done: (Uri?) -> Unit) = done(null)
+    }
     class GetContent : ActivityResultContract<String, Uri?>() {
         override fun launch(input: String, done: (Uri?) -> Unit) = IosPick.files(listOf(input), false) { done(it.firstOrNull()) }
     }

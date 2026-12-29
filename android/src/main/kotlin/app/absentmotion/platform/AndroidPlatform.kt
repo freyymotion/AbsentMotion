@@ -56,6 +56,7 @@ fun BackHandler(enabled: Boolean = true, onBack: () -> Unit) = androidx.activity
 object ActivityResultContracts {
     fun OpenDocument() = androidx.activity.result.contract.ActivityResultContracts.OpenDocument()
     fun OpenMultipleDocuments() = androidx.activity.result.contract.ActivityResultContracts.OpenMultipleDocuments()
+    fun OpenDocumentTree() = androidx.activity.result.contract.ActivityResultContracts.OpenDocumentTree()
 }
 @androidx.compose.runtime.Composable
 fun <I, O> rememberLauncherForActivityResult(contract: androidx.activity.result.contract.ActivityResultContract<I, O>, onResult: (O) -> Unit) =
