@@ -8664,5 +8664,13 @@
  "assistant_variant_n": "Variant %1$d",
  "assistant_variants_partial": "Only %1$d of %2$d variants came back.",
  "assistant_refused_unknown_layer": "The proposal named a layer that is not in this scene: %1$s",
- "assistant_refused_wrong_kind": "The proposal tried to change a layer this assistant cannot edit: %1$s"
+ "assistant_refused_wrong_kind": "The proposal tried to change a layer this assistant cannot edit: %1$s",
+ "animation_preset_search_hint": "Search presets",
+ "animation_preset_search_empty": "No preset matches this search.",
+ "animation_preset_folder_all": "All",
+ "animation_preset_folder_none": "No folder",
+ "animation_preset_move_folder": "Move to folder",
+ "animation_preset_pack_export": "Export pack (%1$d)",
+ "animation_preset_pack_exported": "Pack exported with %1$d preset(s)",
+ "animation_preset_pack_failed": "Could not export the pack."
 }
