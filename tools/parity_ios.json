@@ -79,7 +79,7 @@
     },
     "ui/editor/EditorMenus.kt": {
       "swift": ["Editor/EditorMenus.swift", "Editor/ProjectSettings.swift", "Editor/TimelineMenu.swift"],
-      "hash": "b8e1292236bd"
+      "hash": "de1d429f7729"
     },
     "ui/editor/EditorScreen.kt": {
       "swift": ["Editor/EditorScreen.swift"],
@@ -719,7 +719,7 @@
     "ui/editor/FreySoundLiteScreen.kt": {
       "swift": [],
       "reason": "FREY SOUND Lite sonorization timeline is Android-first in the Frey Motion fork; not yet in the iPhone app",
-      "hash": "ac0b94e54159"
+      "hash": "30e263743a4c"
     }
   },
   "strings": {

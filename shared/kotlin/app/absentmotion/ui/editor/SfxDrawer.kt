@@ -237,7 +237,7 @@ private fun SfxChip(label: String, selected: Boolean, onClick: () -> Unit) {
     )
 }
 
-private suspend fun importSfx(context: android.content.Context, store: SfxLibraryStore, uri: Uri): Boolean {
+internal suspend fun importSfx(context: android.content.Context, store: SfxLibraryStore, uri: Uri): Boolean {
     val name = withContext(Dispatchers.IO) { importFileName(context, uri) }
     val mime = runCatching { context.contentResolver.getType(uri) }.getOrNull().orEmpty()
     if (!isSfxFile(name, mime)) return false
@@ -260,7 +260,7 @@ private suspend fun importSfx(context: android.content.Context, store: SfxLibrar
     }
 }
 
-private fun sfxInTree(context: android.content.Context, tree: Uri, cap: Int = 500): List<Uri> {
+internal fun sfxInTree(context: android.content.Context, tree: Uri, cap: Int = 500): List<Uri> {
     val found = mutableListOf<Uri>()
     val queue = ArrayDeque<String>()
     queue.add(DocumentsContract.getTreeDocumentId(tree))

@@ -370,8 +370,10 @@ internal fun LayerMenu(state: EditorState, position: PopupPositionProvider = Rig
                     val uris = withContext(Dispatchers.IO) {
                         runCatching {
                             val bridge = state.scene.freySoundBridge(layer) ?: error("no bridge")
-                            val dir = File(context.cacheDir, "frey-sound-bridge").apply { mkdirs() }
+                            val dir = File(context.getExternalFilesDir(null) ?: error("no staged dir"), "frey-sound-bridge").apply { mkdirs() }
+                            val ext = bridge.audioMime.substringAfter('/', "").substringBefore(';').takeIf { it.isNotBlank() && it != "*" } ?: "mp3"
                             val safeName = bridge.audioName.replace(Regex("[^A-Za-z0-9._-]"), "_").ifBlank { "audio" }
+                                .let { if (it.contains('.')) it else "$it.$ext" }
                             val audioFile = File(dir, safeName)
                             val input = context.contentResolver.openInputStream(android.net.Uri.parse(openableUri(layer.soundUri!!)))
                                 ?: error("no audio")

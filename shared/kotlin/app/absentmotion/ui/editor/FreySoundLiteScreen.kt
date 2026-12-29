@@ -8,6 +8,7 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -15,7 +16,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -28,9 +28,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -45,7 +50,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
@@ -57,6 +62,7 @@ import androidx.compose.ui.unit.sp
 import app.absentmotion.R
 import app.absentmotion.audio.LiteTrack
 import app.absentmotion.audio.Waveforms
+import app.absentmotion.audio.audioDeclaration
 import app.absentmotion.audio.gain
 import app.absentmotion.audio.gainAtMs
 import app.absentmotion.audio.liteClips
@@ -69,45 +75,56 @@ import app.absentmotion.audio.withLiteNormalized
 import app.absentmotion.audio.withLiteSilence
 import app.absentmotion.audio.withLiteVolume
 import app.absentmotion.editor.EditorState
+import app.absentmotion.editor.audioLayer
 import app.absentmotion.editor.split
 import app.absentmotion.library.FREY_SOUND_MARKERS_EXTENSION
 import app.absentmotion.library.freySoundBridge
+import app.absentmotion.library.SfxEntry
+import app.absentmotion.library.SfxFilter
+import app.absentmotion.library.SfxLibraryStore
 import app.absentmotion.library.openableUri
+import app.absentmotion.library.visibleSfx
 import app.absentmotion.library.toJson
 import app.absentmotion.model.Layer
+import app.absentmotion.model.trimmedTo
+import app.absentmotion.platform.ActivityResultContracts
 import app.absentmotion.platform.BackHandler
 import app.absentmotion.platform.LocalContext
 import app.absentmotion.platform.Toast
+import app.absentmotion.platform.rememberLauncherForActivityResult
 import app.absentmotion.platform.shareFiles
 import app.absentmotion.platform.stagedExportUri
 import java.io.File
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private val LiteScreen = Color(0xFF08080A)
-private val LiteChrome = Color(0xFF0E1116)
-private val LiteTimelineBg = Color(0xFF0A0C0F)
-private val LiteHeaderFill = Color(0xFF0B0F14)
-private val LiteHeaderSelected = Color(0xFF141922)
-private val LiteClipFill = Color(0xFF10151D)
-private val LitePanel = Color(0xFF12151C)
-private val LiteStage = Color(0xFF08080B)
-private val LiteBorder = Color(0xFF2A3342).copy(alpha = 0.6f)
-private val LiteGrid = Color(0xFF1E2530)
-private val LiteGridMinor = Color(0xFF141A24)
-private val LiteLilac = Color(0xFFCDB4FF)
-private val LiteOnLilac = Color(0xFF14141A)
-private val LiteSecondary = Color(0xFFA8B2C4)
-private val LiteMarker = Color(0xFF4D7CFF)
+private val LiteScreen = Color(0xFF050505)
+private val LiteChrome = Color(0xFF0A0A0A)
+private val LiteTimelineBg = Color(0xFF070707)
+private val LiteHeaderFill = Color(0xFF0D0D0D)
+private val LiteHeaderSelected = Color(0xFF1C1C1C)
+private val LiteClipFill = Color(0xFF151515)
+private val LitePanel = Color(0xFF0D0D0D)
+private val LiteStage = Color(0xFF000000)
+private val LiteBorder = Color.White.copy(alpha = 0.22f)
+private val LiteGrid = Color(0xFF2A2A2A)
+private val LiteGridMinor = Color(0xFF171717)
+private val LiteLilac = Color.White
+private val LiteOnLilac = Color.Black
+private val LiteSecondary = Color(0xFFB8B8B8)
+private val LiteMarker = Color.White
+private val LiteCut = RoundedCornerShape(topStart = 2.dp, topEnd = 10.dp, bottomEnd = 2.dp, bottomStart = 10.dp)
+private val LiteCutSmall = RoundedCornerShape(topStart = 1.dp, topEnd = 6.dp, bottomEnd = 1.dp, bottomStart = 6.dp)
 
 private fun liteMutedIcon(track: LiteTrack): Color = when (track) {
-    LiteTrack.Music -> Color(0xFFD98BAE)
-    LiteTrack.Sfx -> Color(0xFFD9A36B)
-    LiteTrack.Voice -> Color(0xFF7FA6D9)
-    LiteTrack.Video -> Color(0xFF9C93C4)
+    LiteTrack.Music -> Color.White
+    LiteTrack.Sfx -> Color(0xFFD8D8D8)
+    LiteTrack.Voice -> Color(0xFFBFBFBF)
+    LiteTrack.Video -> Color(0xFF9A9A9A)
 }
 
 private fun liteTrackIcon(track: LiteTrack): ImageVector = when (track) {
@@ -153,9 +170,10 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
     var rangeStart by remember { mutableIntStateOf(-1) }
     var rangeEnd by remember { mutableIntStateOf(-1) }
     var fullOpen by remember { mutableStateOf(false) }
+    var sfxOpen by remember { mutableStateOf(false) }
     var referenceVisible by remember { mutableStateOf(true) }
     val bridgeFailedText = stringResource(R.string.frey_sound_bridge_failed)
-    BackHandler { if (fullOpen) fullOpen = false else onClose() }
+    BackHandler { if (sfxOpen) sfxOpen = false else if (fullOpen) fullOpen = false else onClose() }
     LoadWaveforms(scene)
 
     fun seek(ms: Int) {
@@ -176,7 +194,7 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                 Modifier.fillMaxWidth().height(48.dp).background(LiteChrome).padding(start = 2.dp, end = 2.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(Modifier.size(44.dp).clip(CircleShape).clickable(onClick = onClose), Alignment.Center) {
+                Box(Modifier.size(44.dp).clip(LiteCutSmall).clickable(onClick = onClose), Alignment.Center) {
                     Icon(ChromeIcons.Back, stringResource(R.string.action_close), Modifier.size(21.dp), tint = Color.White)
                 }
                 Text(
@@ -189,7 +207,7 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                     modifier = Modifier.weight(1f),
                 )
                 Box(
-                    Modifier.height(36.dp).clip(RoundedCornerShape(50)).background(LiteLilac)
+                    Modifier.height(36.dp).clip(LiteCutSmall).background(LiteLilac)
                         .clickable { fullOpen = true }.padding(horizontal = 12.dp),
                     Alignment.Center,
                 ) {
@@ -201,7 +219,7 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                         maxLines = 1,
                     )
                 }
-                Box(Modifier.size(44.dp).clip(CircleShape).clickable(onClick = onClose), Alignment.Center) {
+                Box(Modifier.size(44.dp).clip(LiteCutSmall).clickable(onClick = onClose), Alignment.Center) {
                     Icon(ChromeIcons.Close, stringResource(R.string.action_close), Modifier.size(20.dp), tint = Color.White)
                 }
             }
@@ -240,7 +258,7 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                     Spacer(Modifier.width(6.dp))
                 }
                 Box(
-                    Modifier.size(44.dp).clip(CircleShape)
+                    Modifier.size(44.dp).clip(LiteCutSmall)
                         .clickable { referenceVisible = !referenceVisible },
                     Alignment.Center,
                 ) {
@@ -280,11 +298,25 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                     )
                 }
                 for (clip in clips) {
-                    LiteClipRow(state, clip, totalMs, clip.id == selectedId, rangeStart, rangeEnd) { ms ->
-                        selectedId = clip.id
-                        state.selectedId = clip.id
-                        seek(ms)
-                    }
+                    LiteClipRow(
+                        state, clip, totalMs, clip.id == selectedId, rangeStart, rangeEnd,
+                        onTap = { ms ->
+                            selectedId = clip.id
+                            state.selectedId = clip.id
+                            seek(ms)
+                        },
+                        onMove = { newStart ->
+                            selectedId = clip.id
+                            state.selectedId = clip.id
+                            val snapped = state.scene.nearestBeatMs(newStart, 150) ?: newStart
+                            state.edit { scene -> scene.update(clip.id) { scene.movedClip(it, snapped.coerceAtLeast(0)) } }
+                        },
+                        onTrim = { newStart, newEnd ->
+                            selectedId = clip.id
+                            state.selectedId = clip.id
+                            state.edit { scene -> scene.update(clip.id) { it.trimmedTo(newStart, newEnd) } }
+                        },
+                    )
                 }
             }
 
@@ -350,6 +382,10 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                                 .map { it.startTime..it.endTime }
                             if (voices.isNotEmpty()) state.edit { it.withLiteDucking(selected.id, voices) }
                         }
+                        LiteToolChip(stringResource(R.string.delete)) {
+                            state.edit { it.remove(selected.id) }
+                            selectedId = clips.firstOrNull { it.id != selected.id }?.id
+                        }
                         if (rangeStart >= 0 || rangeEnd >= 0) {
                             Text(
                                 "${liteTimeMs(max(rangeStart, 0))} → ${liteTimeMs(max(rangeEnd, 0))}",
@@ -391,11 +427,11 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                 }
                 Spacer(Modifier.width(8.dp))
                 Box(
-                    Modifier.height(30.dp).clip(RoundedCornerShape(50)).background(Color.Black)
+                    Modifier.height(30.dp).clip(LiteCutSmall).background(Color.Black)
                         .border(
                             1.dp,
                             if (referenceVisible) LiteLilac.copy(alpha = 0.6f) else LiteGrid,
-                            RoundedCornerShape(50),
+                            LiteCutSmall,
                         )
                         .clickable { referenceVisible = !referenceVisible }
                         .padding(horizontal = 11.dp),
@@ -413,11 +449,11 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                 LiteRoundButton(ChromeIcons.SkipBack) { seek(0) }
                 Spacer(Modifier.width(2.dp))
                 Box(
-                    Modifier.size(50.dp).clip(CircleShape).background(LiteLilac.copy(alpha = 0.16f)),
+                    Modifier.size(50.dp).clip(LiteCut).border(1.dp, Color.White.copy(alpha = 0.45f), LiteCut),
                     Alignment.Center,
                 ) {
                     Box(
-                        Modifier.size(44.dp).clip(CircleShape).background(LiteLilac)
+                        Modifier.size(42.dp).clip(LiteCutSmall).background(LiteLilac)
                             .clickable { state.playing = !state.playing },
                         Alignment.Center,
                     ) {
@@ -433,8 +469,8 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                 LiteRoundButton(ChromeIcons.SkipForward) { seek(totalMs) }
                 Spacer(Modifier.width(4.dp))
                 Box(
-                    Modifier.size(40.dp).clip(RoundedCornerShape(13.dp)).background(Color.Black)
-                        .border(1.dp, LiteGrid, RoundedCornerShape(13.dp))
+                    Modifier.size(40.dp).clip(LiteCutSmall).background(Color.Black)
+                        .border(1.dp, LiteGrid, LiteCutSmall)
                         .clickable { rangeStart = state.timeMs },
                     Alignment.Center,
                 ) {
@@ -452,10 +488,7 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                     ChromeIcons.Plus,
                     primary = true,
                     modifier = Modifier.weight(1f),
-                ) {
-                    onClose()
-                    state.animationPresetsOpen = true
-                }
+                ) { sfxOpen = true }
                 LiteToolAction(
                     stringResource(R.string.lite_send_full),
                     ChromeIcons.Share,
@@ -472,13 +505,25 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
         }
     }
 
+    if (sfxOpen) {
+        LiteSfxLibrary(
+            state = state,
+            onClose = { sfxOpen = false },
+            onInserted = { id ->
+                selectedId = id
+                state.selectedId = id
+                sfxOpen = false
+            },
+        )
+    }
+
     if (fullOpen) {
         Box(
             Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.55f)).clickable { fullOpen = false },
             Alignment.BottomCenter,
         ) {
             Column(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp))
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(topStart = 4.dp, topEnd = 18.dp))
                     .background(LitePanel).clickable(enabled = false) {}.padding(20.dp),
             ) {
                 Text(stringResource(R.string.lite_full_title), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
@@ -486,7 +531,7 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                 Text(stringResource(R.string.lite_full_text), color = LiteSecondary, fontSize = 14.sp, lineHeight = 20.sp)
                 Spacer(Modifier.height(16.dp))
                 Box(
-                    Modifier.fillMaxWidth().height(52.dp).clip(RoundedCornerShape(50))
+                    Modifier.fillMaxWidth().height(52.dp).clip(LiteCut)
                         .background(if (selected != null) LiteLilac else LiteGrid)
                         .clickable(enabled = selected != null) {
                             val layer = selected ?: return@clickable
@@ -495,8 +540,10 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                                 val uris = withContext(Dispatchers.IO) {
                                     runCatching {
                                         val bridge = state.scene.freySoundBridge(layer) ?: error("no bridge")
-                                        val dir = File(context.cacheDir, "frey-sound-bridge").apply { mkdirs() }
+                                        val dir = File(context.getExternalFilesDir(null) ?: error("no staged dir"), "frey-sound-bridge").apply { mkdirs() }
+                                        val ext = bridge.audioMime.substringAfter('/', "").substringBefore(';').takeIf { it.isNotBlank() && it != "*" } ?: "mp3"
                                         val safeName = bridge.audioName.replace(Regex("[^A-Za-z0-9._-]"), "_").ifBlank { "audio" }
+                                            .let { if (it.contains('.')) it else "$it.$ext" }
                                         val audioFile = File(dir, safeName)
                                         val input = context.contentResolver.openInputStream(
                                             android.net.Uri.parse(openableUri(layer.soundUri!!)),
@@ -536,8 +583,8 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
 @Composable
 private fun LiteRoundButton(icon: ImageVector, onClick: () -> Unit) {
     Box(
-        Modifier.size(40.dp).clip(CircleShape).background(Color.Black)
-            .border(1.dp, LiteGrid, CircleShape)
+        Modifier.size(40.dp).clip(LiteCutSmall).background(Color.Black)
+            .border(1.dp, Color.White.copy(alpha = 0.35f), LiteCutSmall)
             .clickable(onClick = onClick),
         Alignment.Center,
     ) {
@@ -553,15 +600,18 @@ private fun LiteToolAction(
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
-    val content = if (primary) LiteOnLilac else LiteSecondary
+    val content = if (primary) LiteOnLilac else Color.White
     Column(
-        modifier.fillMaxHeight().clip(RoundedCornerShape(50))
+        modifier.fillMaxHeight().clip(LiteCut)
             .background(if (primary) LiteLilac else Color.Black)
+            .border(1.dp, Color.White.copy(alpha = if (primary) 1f else 0.4f), LiteCut)
             .clickable(onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Icon(icon, label, Modifier.size(19.dp), tint = content)
+        Box(Modifier.width(18.dp).height(2.dp).background(content))
+        Spacer(Modifier.height(3.dp))
+        Icon(icon, label, Modifier.size(17.dp), tint = content)
         Spacer(Modifier.height(2.dp))
         Text(
             label,
@@ -576,13 +626,15 @@ private fun LiteToolAction(
 
 @Composable
 private fun LiteToolChip(label: String, onClick: () -> Unit) {
-    Box(
-        Modifier.height(44.dp).clip(RoundedCornerShape(50)).background(Color.Black)
-            .border(1.dp, LiteGrid, RoundedCornerShape(50))
-            .clickable(onClick = onClick).padding(horizontal = 14.dp),
-        Alignment.Center,
+    Row(
+        Modifier.height(40.dp).clip(LiteCutSmall).background(Color.Black)
+            .border(1.dp, Color.White.copy(alpha = 0.4f), LiteCutSmall)
+            .clickable(onClick = onClick).padding(horizontal = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(label, color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+        Box(Modifier.size(5.dp).background(Color.White))
+        Spacer(Modifier.width(7.dp))
+        Text(label, color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1)
     }
 }
 
@@ -710,9 +762,22 @@ private fun LiteClipRow(
     rangeStart: Int,
     rangeEnd: Int,
     onTap: (Int) -> Unit,
+    onMove: (Int) -> Unit,
+    onTrim: (Int, Int) -> Unit,
 ) {
     val track = clip.liteTrack
     val trackLabel = liteTrackLabel(track)
+    var dragDeltaMs by remember(clip.id) { mutableIntStateOf(0) }
+    var dragMode by remember(clip.id) { mutableIntStateOf(0) }
+    val shownStart = when (dragMode) {
+        1, 2 -> (clip.startTime + dragDeltaMs).coerceIn(0, clip.endTime - 50)
+        else -> clip.startTime
+    }
+    val shownEnd = when (dragMode) {
+        1 -> shownStart + (clip.endTime - clip.startTime)
+        3 -> (clip.endTime + dragDeltaMs).coerceAtLeast(clip.startTime + 50)
+        else -> clip.endTime
+    }
     Row(
         Modifier.fillMaxWidth().height(if (selected) 64.dp else 40.dp).padding(vertical = 1.dp),
     ) {
@@ -724,37 +789,85 @@ private fun LiteClipRow(
         )
         Canvas(
             Modifier.weight(1f).fillMaxHeight().background(LiteTimelineBg)
-                .pointerInput(clip.id, totalMs) {
-                    detectTapGestures { offset -> onTap((offset.x / size.width * totalMs).roundToInt()) }
+                .pointerInput(clip.id, totalMs, clip.startTime, clip.endTime) {
+                    awaitEachGesture {
+                        val down = awaitFirstDown()
+                        val msPerPx = totalMs / size.width.coerceAtLeast(1)
+                        val downMs = (down.position.x * msPerPx).roundToInt()
+                        val edgeMs = (14.dp.toPx() * msPerPx).roundToInt().coerceAtLeast(60)
+                        val mode = when {
+                            abs(downMs - clip.startTime) <= edgeMs -> 2
+                            abs(downMs - clip.endTime) <= edgeMs -> 3
+                            downMs in clip.startTime..clip.endTime -> 1
+                            else -> 0
+                        }
+                        var totalDx = 0f
+                        var dragging = false
+                        down.consume()
+                        do {
+                            val event = awaitPointerEvent()
+                            val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                            if (change.pressed) {
+                                totalDx = change.position.x - down.position.x
+                                if (mode != 0 && abs(totalDx) > viewConfiguration.touchSlop) {
+                                    dragging = true
+                                    dragMode = mode
+                                    dragDeltaMs = (totalDx * msPerPx).roundToInt()
+                                    change.consume()
+                                }
+                            }
+                        } while (event.changes.any { it.pressed })
+                        if (dragging) {
+                            val delta = (totalDx * msPerPx).roundToInt()
+                            when (mode) {
+                                1 -> onMove((clip.startTime + delta).coerceAtLeast(0))
+                                2 -> onTrim(
+                                    (clip.startTime + delta).coerceIn(0, clip.endTime - 50),
+                                    clip.endTime,
+                                )
+                                3 -> onTrim(
+                                    clip.startTime,
+                                    (clip.endTime + delta).coerceAtLeast(clip.startTime + 50),
+                                )
+                            }
+                        } else {
+                            onTap(downMs.coerceIn(0, totalMs))
+                        }
+                        dragMode = 0
+                        dragDeltaMs = 0
+                    }
                 },
         ) {
             drawLiteGrid(totalMs)
-            val left = size.width * clip.startTime / totalMs
-            val right = size.width * clip.endTime.coerceAtMost(totalMs) / totalMs
+            val left = size.width * shownStart / totalMs
+            val right = size.width * shownEnd.coerceAtMost(totalMs) / totalMs
             if (right > left) {
                 val top = 1.dp.toPx()
                 val height = size.height - 2.dp.toPx()
                 drawRect(
-                    lerp(LiteClipFill, liteMutedIcon(track), 0.10f),
+                    if (selected) Color(0xFF242424) else LiteClipFill,
                     Offset(left, top),
                     Size(right - left, height),
                 )
                 drawRect(
-                    LiteBorder,
+                    if (selected) Color.White else LiteBorder,
                     Offset(left, top),
                     Size(right - left, height),
-                    style = Stroke(1f),
+                    style = Stroke(if (selected) 1.5.dp.toPx() else 1f),
                 )
                 drawRect(
-                    liteMutedIcon(track),
+                    Color.White,
                     Offset(left, top),
                     Size(4.dp.toPx().coerceAtMost(right - left), height),
                 )
+                val handleW = 3.dp.toPx()
+                drawRect(Color.White, Offset(left, top), Size(handleW, height))
+                drawRect(Color.White, Offset(right - handleW, top), Size(handleW, height))
                 val centre = size.height / 2
                 val room = size.height / 2 - 3.dp.toPx()
                 val peaks = clip.soundUri?.let { Waveforms.peaks(it) }
-                val inMs = clip.node["inTime"]?.toDoubleOrNull() ?: 0.0
-                val spanMs = (clip.endTime - clip.startTime).coerceAtLeast(1).toDouble()
+                val inMs = (clip.node["inTime"]?.toDoubleOrNull() ?: 0.0) + (shownStart - clip.startTime)
+                val spanMs = (shownEnd - shownStart).coerceAtLeast(1).toDouble()
                 val column = 2.dp.toPx()
                 var x = left + 5.dp.toPx()
                 while (x < right) {
@@ -765,7 +878,7 @@ private fun LiteClipRow(
                     ) ?: 0.18f
                     val half = max(1f, peak * room)
                     drawLine(
-                        Color.White.copy(alpha = if (selected) 1f else 0.5f),
+                        Color.White.copy(alpha = if (selected) 1f else 0.55f),
                         Offset(x, centre - half),
                         Offset(x, centre + half),
                         1.5f,
@@ -775,31 +888,23 @@ private fun LiteClipRow(
                 var gx = left
                 var previous: Offset? = null
                 while (gx <= right) {
-                    val ms = clip.startTime + ((gx - left) / (right - left) * spanMs).roundToInt()
+                    val ms = shownStart + ((gx - left) / (right - left) * spanMs).roundToInt()
                     val gain = clip.gainAtMs(ms).coerceIn(0f, 2f) / 2f
                     val point = Offset(gx, size.height - 4.dp.toPx() - gain * (size.height - 8.dp.toPx()))
                     previous?.let {
                         drawLine(Color.White.copy(alpha = 0.65f), it, point, 1f)
                     }
                     if ((gx - left) % (36.dp.toPx()) < 6.dp.toPx()) {
-                        drawCircle(LiteLilac, 3.dp.toPx(), point)
+                        drawRect(Color.White, Offset(point.x - 2.dp.toPx(), point.y - 2.dp.toPx()), Size(4.dp.toPx(), 4.dp.toPx()))
                     }
                     previous = point
                     gx += 6.dp.toPx()
-                }
-                if (selected) {
-                    drawRect(
-                        LiteLilac.copy(alpha = 0.8f),
-                        Offset(left, top),
-                        Size(right - left, height),
-                        style = Stroke(1.dp.toPx()),
-                    )
                 }
             }
             if (rangeStart >= 0 && rangeEnd > rangeStart) {
                 val x1 = size.width * rangeStart / totalMs
                 val x2 = size.width * rangeEnd / totalMs
-                drawRect(LiteLilac.copy(alpha = 0.14f), Offset(x1, 0f), Size(x2 - x1, size.height))
+                drawRect(Color.White.copy(alpha = 0.14f), Offset(x1, 0f), Size(x2 - x1, size.height))
             }
             val playX = size.width * state.timeMs.coerceIn(0, totalMs) / totalMs
             drawLine(Color.White.copy(alpha = 0.9f), Offset(playX, 0f), Offset(playX, size.height), 1.dp.toPx())
@@ -831,6 +936,250 @@ private fun LiteSlider(fraction: Float, modifier: Modifier, set: (Float) -> Unit
         val x = size.width * fraction.coerceIn(0f, 1f)
         drawLine(LiteGrid, Offset(0f, y), Offset(size.width, y), 4.dp.toPx(), StrokeCap.Round)
         drawLine(LiteLilac, Offset(0f, y), Offset(x, y), 4.dp.toPx(), StrokeCap.Round)
-        drawCircle(LiteLilac, 8.dp.toPx(), Offset(x, y))
+        drawRect(LiteLilac, Offset(x - 7.dp.toPx(), y - 7.dp.toPx()), Size(14.dp.toPx(), 14.dp.toPx()))
+    }
+}
+
+@Composable
+private fun LiteSfxLibrary(state: EditorState, onClose: () -> Unit, onInserted: (Long) -> Unit) {
+    val context = LocalContext.current
+    val store = remember { SfxLibraryStore(context) }
+    val scope = rememberCoroutineScope()
+    var rev by remember { mutableIntStateOf(0) }
+    val entries by produceState<List<SfxEntry>>(emptyList(), rev) {
+        value = withContext(Dispatchers.IO) { store.list() }
+    }
+    var query by remember { mutableStateOf("") }
+    var filter by remember { mutableStateOf(SfxFilter.All) }
+    var importing by remember { mutableStateOf(false) }
+    val preview = remember { SoundPreview(context) }
+    DisposableEffect(preview) { onDispose { preview.stop() } }
+    val visible = entries.visibleSfx(query, filter)
+    val importedText = stringResource(R.string.sfx_imported)
+    val importFailedText = stringResource(R.string.sfx_import_failed)
+    val insertedText = stringResource(R.string.sfx_inserted)
+
+    fun importUris(uris: List<android.net.Uri>) {
+        if (uris.isEmpty() || importing) return
+        importing = true
+        scope.launch {
+            var ok = 0
+            for (uri in uris) if (importSfx(context, store, uri)) ok++
+            importing = false
+            rev++
+            Toast.makeText(context, if (ok > 0) importedText.format(ok) else importFailedText, Toast.LENGTH_LONG).show()
+        }
+    }
+
+    val fileImporter = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { importUris(it) }
+    val folderImporter = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree ->
+        if (tree != null) scope.launch {
+            val uris = withContext(Dispatchers.IO) { sfxInTree(context, tree) }
+            importUris(uris)
+        }
+    }
+
+    fun insert(entry: SfxEntry) {
+        scope.launch {
+            val file = store.fileFor(entry)
+            val media = audioDeclaration(context, android.net.Uri.fromFile(file)) ?: return@launch
+            val atMs = state.scene.nearestBeatMs(state.timeMs) ?: state.timeMs
+            val layer = state.scene.audioLayer(media, state.scene.frameAt(atMs)) ?: return@launch
+            state.edit { it.add(layer, listOf(media)) }
+            withContext(Dispatchers.IO) { store.markUsed(entry.id) }
+            preview.stop()
+            Toast.makeText(context, insertedText, Toast.LENGTH_SHORT).show()
+            onInserted(layer.id)
+        }
+    }
+
+    Column(
+        Modifier.fillMaxSize().background(LiteScreen).windowInsetsPadding(WindowInsets.safeDrawing),
+    ) {
+        Row(
+            Modifier.fillMaxWidth().height(52.dp).background(LiteChrome).padding(horizontal = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.size(44.dp).clip(LiteCutSmall).clickable(onClick = onClose), Alignment.Center) {
+                Icon(ChromeIcons.Back, stringResource(R.string.action_close), Modifier.size(21.dp), tint = Color.White)
+            }
+            Column(Modifier.weight(1f)) {
+                Text(
+                    stringResource(R.string.lite_add_sfx).uppercase(),
+                    color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold,
+                    letterSpacing = 0.8.sp, maxLines = 1,
+                )
+                Text(
+                    stringResource(R.string.lite_title),
+                    color = LiteSecondary, fontSize = 10.sp, maxLines = 1,
+                )
+            }
+            Box(Modifier.width(26.dp).height(3.dp).background(Color.White))
+            Spacer(Modifier.width(10.dp))
+        }
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            LiteToolChip(stringResource(R.string.sfx_import_files)) {
+                if (!importing) fileImporter.launch(arrayOf("audio/*"))
+            }
+            LiteToolChip(stringResource(R.string.sfx_import_folder)) {
+                if (!importing) folderImporter.launch(null)
+            }
+        }
+        Box(
+            Modifier.fillMaxWidth().padding(horizontal = 10.dp).clip(LiteCutSmall)
+                .background(Color.Black).border(1.dp, Color.White.copy(alpha = 0.4f), LiteCutSmall)
+                .padding(horizontal = 12.dp, vertical = 11.dp),
+        ) {
+            if (query.isEmpty()) {
+                Text(stringResource(R.string.sfx_search_hint), color = LiteSecondary, fontSize = 13.sp)
+            }
+            BasicTextField(
+                query, { query = it }, Modifier.fillMaxWidth(), singleLine = true,
+                textStyle = androidx.compose.ui.text.TextStyle(color = Color.White, fontSize = 13.sp),
+                cursorBrush = SolidColor(Color.White),
+            )
+        }
+        Row(
+            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
+                .padding(horizontal = 10.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            LiteFilterChip(stringResource(R.string.sfx_filter_all), filter == SfxFilter.All) { filter = SfxFilter.All }
+            LiteFilterChip(stringResource(R.string.sfx_filter_favorites), filter == SfxFilter.Favorites) { filter = SfxFilter.Favorites }
+            LiteFilterChip(stringResource(R.string.sfx_filter_recents), filter == SfxFilter.Recents) { filter = SfxFilter.Recents }
+        }
+        LazyColumn(
+            Modifier.weight(1f).fillMaxWidth().padding(horizontal = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            if (visible.isEmpty()) item {
+                Text(
+                    stringResource(if (entries.isEmpty()) R.string.sfx_empty else R.string.sfx_search_empty),
+                    color = LiteSecondary, fontSize = 13.sp, lineHeight = 18.sp,
+                    modifier = Modifier.padding(vertical = 18.dp),
+                )
+            }
+            items(visible, key = { it.id }) { entry ->
+                val uri = android.net.Uri.fromFile(store.fileFor(entry)).toString()
+                val playing = preview.uri == uri
+                Column(
+                    Modifier.fillMaxWidth().clip(LiteCut)
+                        .background(if (playing) Color.White else Color(0xFF101010))
+                        .border(1.dp, Color.White.copy(alpha = 0.45f), LiteCut)
+                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            Modifier.size(38.dp).clip(LiteCutSmall)
+                                .background(if (playing) Color.Black else Color.White)
+                                .clickable { preview.toggle(uri) },
+                            Alignment.Center,
+                        ) {
+                            Icon(
+                                if (playing) ChromeIcons.Pause else ChromeIcons.Play,
+                                stringResource(R.string.sfx_preview), Modifier.size(18.dp),
+                                tint = if (playing) Color.White else Color.Black,
+                            )
+                        }
+                        Spacer(Modifier.width(10.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                entry.title,
+                                color = if (playing) Color.Black else Color.White,
+                                fontSize = 14.sp, fontWeight = FontWeight.Bold,
+                                maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            )
+                            Text(
+                                "%.1fs".format(entry.durationMs / 1000f),
+                                color = if (playing) Color.DarkGray else LiteSecondary,
+                                fontSize = 11.sp, fontFamily = FontFamily.Monospace,
+                            )
+                        }
+                        Box(
+                            Modifier.size(38.dp).clip(LiteCutSmall)
+                                .border(1.dp, if (playing) Color.Black.copy(alpha = 0.4f) else Color.White.copy(alpha = 0.4f), LiteCutSmall)
+                                .clickable {
+                                    scope.launch {
+                                        withContext(Dispatchers.IO) { store.setFavorite(entry.id, !entry.favorite) }
+                                        rev++
+                                    }
+                                },
+                            Alignment.Center,
+                        ) {
+                            Icon(
+                                if (entry.favorite) PanelIcons.StarFilled else PanelIcons.Star,
+                                stringResource(R.string.sfx_favorite), Modifier.size(18.dp),
+                                tint = if (playing) Color.Black else Color.White,
+                            )
+                        }
+                        Spacer(Modifier.width(6.dp))
+                        Box(
+                            Modifier.height(38.dp).clip(LiteCutSmall)
+                                .background(if (playing) Color.Black else Color.White)
+                                .clickable { insert(entry) }
+                                .padding(horizontal = 14.dp),
+                            Alignment.Center,
+                        ) {
+                            Text(
+                                stringResource(R.string.sfx_insert),
+                                color = if (playing) Color.White else Color.Black,
+                                fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1,
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    LiteSfxWaveform(uri, entry.durationMs, playing) { preview.toggle(uri) }
+                }
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+    }
+}
+
+@Composable
+private fun LiteFilterChip(label: String, selected: Boolean, onClick: () -> Unit) {
+    Box(
+        Modifier.height(34.dp).clip(LiteCutSmall)
+            .background(if (selected) Color.White else Color.Black)
+            .border(1.dp, Color.White.copy(alpha = 0.5f), LiteCutSmall)
+            .clickable(onClick = onClick).padding(horizontal = 12.dp),
+        Alignment.Center,
+    ) {
+        Text(
+            label.uppercase(),
+            color = if (selected) Color.Black else Color.White,
+            fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.6.sp, maxLines = 1,
+        )
+    }
+}
+
+@Composable
+private fun LiteSfxWaveform(uri: String, durationMs: Long, playing: Boolean, onClick: () -> Unit) {
+    val context = LocalContext.current
+    val peaks = Waveforms.peaks(uri)
+    if (peaks == null) Waveforms.request(context, uri)
+    Canvas(
+        Modifier.fillMaxWidth().height(40.dp).clip(LiteCutSmall)
+            .background(if (playing) Color(0xFFE8E8E8) else Color.Black)
+            .border(1.dp, if (playing) Color.Black.copy(alpha = 0.3f) else Color.White.copy(alpha = 0.25f), LiteCutSmall)
+            .clickable(onClick = onClick),
+    ) {
+        val bars = 56
+        val step = size.width / bars
+        for (i in 0 until bars) {
+            val from = durationMs * i / bars.toDouble()
+            val to = durationMs * (i + 1) / bars.toDouble()
+            val peak = peaks?.peak(from, to) ?: 0.08f
+            val h = (size.height * (0.08f + 0.84f * peak)).coerceAtLeast(3.dp.toPx())
+            val x = step * i + step / 2
+            drawLine(
+                if (playing) Color.Black else Color.White.copy(alpha = 0.75f),
+                Offset(x, (size.height - h) / 2), Offset(x, (size.height + h) / 2),
+                strokeWidth = 2.dp.toPx(),
+            )
+        }
     }
 }
