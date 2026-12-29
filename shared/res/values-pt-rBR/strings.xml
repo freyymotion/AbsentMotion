@@ -3929,6 +3929,9 @@
     <string name="assistant_error_invalid_key">O Gemini recusou a chave. Confira nas Definições.</string>
     <string name="assistant_error_quota">Cota do Gemini atingida. Tente de novo depois.</string>
     <string name="assistant_error_bad_response">O Gemini enviou uma resposta ilegível. Nada foi alterado.</string>
+    <string name="assistant_error_model_unavailable">Modelo do Gemini indisponível para esta chave (%1$s). Nada foi alterado.</string>
+    <string name="assistant_error_server">Servidor do Gemini ocupado ou fora do ar (%1$s). Tente de novo depois. Nada foi alterado.</string>
+    <string name="assistant_error_invalid_request">O Gemini recusou o formato do pedido (%1$s). Nada foi alterado.</string>
     <string name="assistant_error_refused">O Gemini não propôs nenhuma mudança.</string>
     <string name="assistant_refused_empty">A proposta não tinha mudanças.</string>
     <string name="assistant_refused_unknown">A proposta pediu algo que este assistente não faz: %1$s</string>
