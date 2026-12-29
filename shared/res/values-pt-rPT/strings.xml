@@ -3995,4 +3995,21 @@
     <string name="animation_preset_pack_export">Exportar pack (%1$d)</string>
     <string name="animation_preset_pack_exported">Pack exportado com %1$d preset(s)</string>
     <string name="animation_preset_pack_failed">Não consegui exportar o pack.</string>
+    <string name="drawer_tab_presets">Presets</string>
+    <string name="drawer_tab_sfx">SFX</string>
+    <string name="sfx_hint">Teus sons, do teu celular. Toca na waveform pra ouvir, inserir cai no playhead ou na batida mais perto.</string>
+    <string name="sfx_import_files">Importar arquivos</string>
+    <string name="sfx_import_folder">Importar pasta</string>
+    <string name="sfx_search_hint">Buscar sons</string>
+    <string name="sfx_filter_all">Todos</string>
+    <string name="sfx_filter_favorites">Favoritos</string>
+    <string name="sfx_filter_recents">Recentes</string>
+    <string name="sfx_empty">Nenhum som ainda. Importa arquivos ou uma pasta inteira do celular.</string>
+    <string name="sfx_search_empty">Nenhum som bate com essa busca.</string>
+    <string name="sfx_favorite">Favorito</string>
+    <string name="sfx_preview">Ouvir</string>
+    <string name="sfx_insert">Inserir</string>
+    <string name="sfx_imported">Importei %1$d som(ns) pra gaveta</string>
+    <string name="sfx_import_failed">Não consegui importar. Usa arquivos de áudio do celular.</string>
+    <string name="sfx_inserted">Som inserido</string>
 </resources>
