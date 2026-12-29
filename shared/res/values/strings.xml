@@ -3940,4 +3940,10 @@
     <string name="assistant_refused_unknown_layer">The proposal named a layer that is not in this scene: %1$s</string>
     <string name="assistant_refused_wrong_kind">The proposal tried to change a layer this assistant cannot edit: %1$s</string>
     <string name="assistant_refused_too_many">The proposal had too many changes. Ask for a smaller scene.</string>
+    <string name="assistant_refine_hint">Refine this proposal, e.g. faster, change the color</string>
+    <string name="assistant_refine">Refine</string>
+    <string name="assistant_variants">3 variants</string>
+    <string name="assistant_variants_cost">Uses 3 requests on your Gemini key instead of 1.</string>
+    <string name="assistant_variant_n">Variant %1$d</string>
+    <string name="assistant_variants_partial">Only %1$d of %2$d variants came back.</string>
 </resources>

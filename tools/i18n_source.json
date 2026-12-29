@@ -8634,6 +8634,12 @@
  "assistant_field_size": "Size",
  "assistant_field_timing": "Timing",
  "assistant_refused_too_many": "The proposal had too many changes. Ask for a smaller scene.",
+ "assistant_refine_hint": "Refine this proposal, e.g. faster, change the color",
+ "assistant_refine": "Refine",
+ "assistant_variants": "3 variants",
+ "assistant_variants_cost": "Uses 3 requests on your Gemini key instead of 1.",
+ "assistant_variant_n": "Variant %1$d",
+ "assistant_variants_partial": "Only %1$d of %2$d variants came back.",
  "assistant_refused_unknown_layer": "The proposal named a layer that is not in this scene: %1$s",
  "assistant_refused_wrong_kind": "The proposal tried to change a layer this assistant cannot edit: %1$s"
 }
