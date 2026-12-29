@@ -8727,5 +8727,9 @@
  "lite_send_full": "Send to FREY SOUND",
  "lite_selected_none": "Tap a clip",
  "lite_beats": "%1$d beat marker(s)",
+ "lite_markers": "Markers",
+ "lite_markers_copy": "Copy markers",
+ "lite_markers_paste": "Paste markers",
+ "lite_markers_copied": "Markers copied. Paste them in the other app.",
  "lite_reference": "Reference"
 }

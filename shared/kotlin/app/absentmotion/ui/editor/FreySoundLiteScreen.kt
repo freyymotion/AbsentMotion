@@ -6,7 +6,9 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.calculateCentroid
+import androidx.compose.foundation.gestures.calculatePan
+import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Arrangement
@@ -27,7 +29,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.BasicTextField
@@ -35,6 +36,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -53,7 +58,9 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -83,6 +90,8 @@ import app.absentmotion.library.SfxEntry
 import app.absentmotion.library.SfxFilter
 import app.absentmotion.library.SfxLibraryStore
 import app.absentmotion.library.openableUri
+import app.absentmotion.library.parseFreySoundBridge
+import app.absentmotion.library.withBridgeMarkers
 import app.absentmotion.library.visibleSfx
 import app.absentmotion.library.toJson
 import app.absentmotion.model.Layer
@@ -172,7 +181,88 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
     var fullOpen by remember { mutableStateOf(false) }
     var sfxOpen by remember { mutableStateOf(false) }
     var referenceVisible by remember { mutableStateOf(true) }
+    var zoom by remember { mutableFloatStateOf(1f) }
+    var viewStartMs by remember { mutableIntStateOf(0) }
+    val viewMs = (totalMs / zoom).roundToInt().coerceIn(200, totalMs)
+    val viewStart = viewStartMs.coerceIn(0, (totalMs - viewMs).coerceAtLeast(0))
+    fun applyZoom(factor: Float, anchorMs: Int, anchorFraction: Float) {
+        val newZoom = (zoom * factor).coerceIn(1f, (totalMs / 200f).coerceAtLeast(1f))
+        val newViewMs = (totalMs / newZoom).roundToInt().coerceIn(200, totalMs)
+        zoom = newZoom
+        viewStartMs = (anchorMs - anchorFraction * newViewMs).roundToInt()
+            .coerceIn(0, (totalMs - newViewMs).coerceAtLeast(0))
+    }
+    fun zoomStep(factor: Float) = applyZoom(factor, viewStart + viewMs / 2, 0.5f)
+    fun fitTimeline() { zoom = 1f; viewStartMs = 0 }
+    fun pinch(factor: Float, panPx: Float, centroidX: Float, widthPx: Float) {
+        if (widthPx <= 0f) return
+        val fraction = (centroidX / widthPx).coerceIn(0f, 1f)
+        val anchorMs = viewStart + (fraction * viewMs).roundToInt()
+        applyZoom(factor, anchorMs, fraction)
+        val newViewMs = (totalMs / zoom).roundToInt().coerceIn(200, totalMs)
+        viewStartMs = (viewStartMs - panPx / widthPx * newViewMs).roundToInt()
+            .coerceIn(0, (totalMs - newViewMs).coerceAtLeast(0))
+    }
+    LaunchedEffect(totalMs, viewMs) {
+        snapshotFlow { state.playing to state.timeMs }.collect { (playing, ms) ->
+            if (playing && viewMs < totalMs && (ms < viewStartMs || ms > viewStartMs + viewMs)) {
+                viewStartMs = (ms - viewMs / 10).coerceIn(0, (totalMs - viewMs).coerceAtLeast(0))
+            }
+        }
+    }
     val bridgeFailedText = stringResource(R.string.frey_sound_bridge_failed)
+    val markersImportedText = stringResource(R.string.frey_sound_markers_imported)
+    val markersExportedText = stringResource(R.string.frey_sound_markers_exported)
+    val markersCopiedText = stringResource(R.string.lite_markers_copied)
+    val clipboard = LocalClipboardManager.current
+    fun applyMarkersText(text: String?) {
+        val bridge = text?.let { parseFreySoundBridge(it) }
+        if (bridge == null) {
+            Toast.makeText(context, bridgeFailedText, Toast.LENGTH_LONG).show()
+            return
+        }
+        var count = 0
+        state.edit { scene ->
+            val (next, added) = scene.withBridgeMarkers(bridge, selectedId?.let { scene.layer(it) })
+            count = added
+            next
+        }
+        Toast.makeText(context, markersImportedText.format(count), Toast.LENGTH_LONG).show()
+        fullOpen = false
+    }
+    val markersImporter = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) scope.launch {
+            val text = withContext(Dispatchers.IO) {
+                runCatching {
+                    val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                        ?: error("no input")
+                    require(bytes.size <= 2_000_000)
+                    bytes.toString(Charsets.UTF_8)
+                }.getOrNull()
+            }
+            applyMarkersText(text)
+        }
+    }
+    val markersExporter = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("application/json"),
+    ) { uri ->
+        val layer = selected
+        if (uri != null && layer != null) scope.launch {
+            val ok = withContext(Dispatchers.IO) {
+                runCatching {
+                    val bridge = state.scene.freySoundBridge(layer) ?: error("no bridge")
+                    val out = context.contentResolver.openOutputStream(uri) ?: error("no output")
+                    out.use { it.write(bridge.toJson().toByteArray()) }
+                }.isSuccess
+            }
+            Toast.makeText(
+                context,
+                if (ok) markersExportedText else bridgeFailedText,
+                Toast.LENGTH_LONG,
+            ).show()
+            fullOpen = false
+        }
+    }
     BackHandler { if (sfxOpen) sfxOpen = false else if (fullOpen) fullOpen = false else onClose() }
     LoadWaveforms(scene)
 
@@ -188,7 +278,7 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
     BoxWithConstraints(
         Modifier.fillMaxSize().background(LiteScreen).windowInsetsPadding(WindowInsets.safeDrawing),
     ) {
-        val previewHeight = (maxHeight * 0.30f).coerceIn(150.dp, 250.dp)
+        val previewHeight = 196.dp
         Column(Modifier.fillMaxSize()) {
             Row(
                 Modifier.fillMaxWidth().height(48.dp).background(LiteChrome).padding(start = 2.dp, end = 2.dp),
@@ -276,46 +366,74 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                         .border(1.dp, LiteBorder),
                 ) {
                     Preview(state, Modifier.fillMaxSize())
+                    Box(
+                        Modifier.fillMaxSize().pointerInput(Unit) {
+                            awaitEachGesture {
+                                val down = awaitFirstDown()
+                                down.consume()
+                                do {
+                                    val event = awaitPointerEvent()
+                                    event.changes.forEach { it.consume() }
+                                } while (event.changes.any { it.pressed })
+                            }
+                        },
+                    )
                 }
             }
 
             Column(
-                Modifier.weight(1f).fillMaxWidth().background(LiteTimelineBg)
-                    .verticalScroll(rememberScrollState()),
+                Modifier.weight(1f).fillMaxWidth().background(LiteTimelineBg),
             ) {
-                LiteRuler(state, totalMs, rangeStart, rangeEnd) { seek(it) }
+                LiteRuler(
+                    state, totalMs, viewStart, viewMs, rangeStart, rangeEnd, zoom,
+                    seek = { seek(it) },
+                    onZoomOut = { zoomStep(0.5f) },
+                    onZoomIn = { zoomStep(2f) },
+                    onFit = { fitTimeline() },
+                    onPinch = { f, pan, cx, w -> pinch(f, pan, cx, w) },
+                )
                 Spacer(Modifier.height(4.dp))
-                if (clips.isEmpty()) {
-                    for (track in LiteTrack.entries) {
-                        LiteEmptyRow(state, track, totalMs) { seek(it) }
+                val laneTracks = LiteTrack.entries.filter { track -> clips.any { it.liteTrack == track } }
+                    .ifEmpty { LiteTrack.entries }
+                val shownTracks = if (clips.size >= 4) laneTracks
+                else (laneTracks + LiteTrack.entries.filter { it !in laneTracks }).take(4)
+                for (track in shownTracks) {
+                    val laneClips = clips.filter { it.liteTrack == track }
+                    if (laneClips.isEmpty()) {
+                        LiteEmptyRow(state, track, totalMs, viewStart, viewMs, Modifier.weight(1f), { seek(it) }) { f, pan, cx, w -> pinch(f, pan, cx, w) }
+                    } else {
+                        for (clip in laneClips) {
+                            LiteClipRow(
+                                state, clip, totalMs, viewStart, viewMs, clip.id == selectedId, rangeStart, rangeEnd,
+                                modifier = Modifier.weight(1f),
+                                onTap = { ms ->
+                                    selectedId = clip.id
+                                    state.selectedId = clip.id
+                                    seek(ms)
+                                },
+                                onMove = { newStart ->
+                                    selectedId = clip.id
+                                    state.selectedId = clip.id
+                                    val snapped = state.scene.nearestBeatMs(newStart, 100) ?: newStart
+                                    state.edit { scene -> scene.update(clip.id) { scene.movedClip(it, snapped.coerceIn(0, totalMs)) } }
+                                },
+                                onTrim = { newStart, newEnd ->
+                                    selectedId = clip.id
+                                    state.selectedId = clip.id
+                                    state.edit { scene -> scene.update(clip.id) { it.trimmedTo(newStart, newEnd) } }
+                                },
+                                onPinch = { f, pan, cx, w -> pinch(f, pan, cx, w) },
+                            )
+                        }
                     }
+                }
+                if (clips.isEmpty()) {
                     Text(
                         stringResource(R.string.lite_empty),
                         color = LiteSecondary,
                         fontSize = 11.sp,
                         lineHeight = 15.sp,
-                        modifier = Modifier.padding(start = 80.dp, end = 12.dp, top = 10.dp, bottom = 12.dp),
-                    )
-                }
-                for (clip in clips) {
-                    LiteClipRow(
-                        state, clip, totalMs, clip.id == selectedId, rangeStart, rangeEnd,
-                        onTap = { ms ->
-                            selectedId = clip.id
-                            state.selectedId = clip.id
-                            seek(ms)
-                        },
-                        onMove = { newStart ->
-                            selectedId = clip.id
-                            state.selectedId = clip.id
-                            val snapped = state.scene.nearestBeatMs(newStart, 150) ?: newStart
-                            state.edit { scene -> scene.update(clip.id) { scene.movedClip(it, snapped.coerceAtLeast(0)) } }
-                        },
-                        onTrim = { newStart, newEnd ->
-                            selectedId = clip.id
-                            state.selectedId = clip.id
-                            state.edit { scene -> scene.update(clip.id) { it.trimmedTo(newStart, newEnd) } }
-                        },
+                        modifier = Modifier.padding(start = 80.dp, end = 12.dp, top = 6.dp, bottom = 8.dp),
                     )
                 }
             }
@@ -325,11 +443,12 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                     Modifier.fillMaxWidth().background(LitePanel).border(1.dp, LiteBorder),
                 ) {
                     Row(
-                        Modifier.fillMaxWidth().height(40.dp).padding(start = 12.dp, end = 12.dp),
+                        Modifier.fillMaxWidth().height(34.dp).padding(start = 12.dp, end = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            liteClipName(selected, liteTrackLabel(selected.liteTrack)),
+                            liteClipName(selected, liteTrackLabel(selected.liteTrack)) +
+                                "  ·  " + "%.2fs".format((selected.endTime - selected.startTime) / 1000f),
                             color = Color.White,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
@@ -356,7 +475,7 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                     }
                     Row(
                         Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
-                            .padding(horizontal = 10.dp, vertical = 6.dp),
+                            .padding(horizontal = 10.dp, vertical = 4.dp),
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -400,31 +519,10 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
             }
 
             Row(
-                Modifier.fillMaxWidth().height(60.dp).padding(horizontal = 6.dp, vertical = 4.dp),
+                Modifier.fillMaxWidth().height(54.dp).padding(horizontal = 6.dp, vertical = 3.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Column(Modifier.width(68.dp)) {
-                    Text(
-                        liteTimeMs(state.timeMs),
-                        color = LiteLilac,
-                        fontSize = 12.sp,
-                        lineHeight = 14.sp,
-                        fontWeight = FontWeight.Bold,
-                        fontFamily = FontFamily.Monospace,
-                        letterSpacing = (-0.5).sp,
-                        maxLines = 1,
-                        softWrap = false,
-                    )
-                    Text(
-                        liteTimeMs(totalMs),
-                        color = LiteSecondary,
-                        fontSize = 10.sp,
-                        lineHeight = 12.sp,
-                        fontFamily = FontFamily.Monospace,
-                        maxLines = 1,
-                        softWrap = false,
-                    )
-                }
+                LiteTimeText(state, totalMs)
                 Spacer(Modifier.width(8.dp))
                 Box(
                     Modifier.height(30.dp).clip(LiteCutSmall).background(Color.Black)
@@ -479,7 +577,7 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
             }
 
             Row(
-                Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 6.dp, vertical = 2.dp),
+                Modifier.fillMaxWidth().height(46.dp).padding(horizontal = 6.dp, vertical = 2.dp),
                 horizontalArrangement = Arrangement.spacedBy(5.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -490,17 +588,17 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                     modifier = Modifier.weight(1f),
                 ) { sfxOpen = true }
                 LiteToolAction(
-                    stringResource(R.string.lite_send_full),
-                    ChromeIcons.Share,
+                    stringResource(R.string.lite_markers),
+                    PanelIcons.Keyframe,
                     primary = false,
                     modifier = Modifier.weight(1f),
                 ) { fullOpen = true }
                 LiteToolAction(
-                    stringResource(R.string.lite_full_chip),
-                    ChromeIcons.Sparkles,
+                    stringResource(R.string.media_fill_fit),
+                    ChromeIcons.PreviewMode,
                     primary = false,
                     modifier = Modifier.weight(1f),
-                ) { fullOpen = true }
+                ) { fitTimeline() }
             }
         }
     }
@@ -529,6 +627,13 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                 Text(stringResource(R.string.lite_full_title), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(8.dp))
                 Text(stringResource(R.string.lite_full_text), color = LiteSecondary, fontSize = 14.sp, lineHeight = 20.sp)
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    stringResource(R.string.lite_beats, scene.beatTimes.size),
+                    color = Color.White,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                )
                 Spacer(Modifier.height(16.dp))
                 Box(
                     Modifier.fillMaxWidth().height(52.dp).clip(LiteCut)
@@ -575,8 +680,57 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                         fontWeight = FontWeight.Bold,
                     )
                 }
+                Spacer(Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    LiteSheetButton(stringResource(R.string.lite_markers_copy), Modifier.weight(1f)) {
+                        val layer = selected
+                        val json = layer?.let { state.scene.freySoundBridge(it)?.toJson() }
+                        if (json == null) {
+                            Toast.makeText(context, bridgeFailedText, Toast.LENGTH_LONG).show()
+                        } else {
+                            clipboard.setText(AnnotatedString(json))
+                            Toast.makeText(context, markersCopiedText, Toast.LENGTH_LONG).show()
+                            fullOpen = false
+                        }
+                    }
+                    LiteSheetButton(stringResource(R.string.lite_markers_paste), Modifier.weight(1f)) {
+                        applyMarkersText(clipboard.getText()?.text)
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    LiteSheetButton(stringResource(R.string.frey_sound_import_markers), Modifier.weight(1f)) {
+                        markersImporter.launch(arrayOf("application/json", "text/plain", "*/*"))
+                    }
+                    LiteSheetButton(stringResource(R.string.frey_sound_export_markers), Modifier.weight(1f)) {
+                        val name = selected?.let { state.scene.freySoundBridge(it)?.audioName }
+                            ?.substringBeforeLast('.') ?: "audio"
+                        markersExporter.launch(
+                            name.replace(Regex("[^A-Za-z0-9._-]"), "_") + "." + FREY_SOUND_MARKERS_EXTENSION,
+                        )
+                    }
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun LiteSheetButton(label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    Box(
+        modifier.height(46.dp).clip(LiteCutSmall).background(Color.Black)
+            .border(1.dp, Color.White.copy(alpha = 0.45f), LiteCutSmall)
+            .clickable(onClick = onClick).padding(horizontal = 8.dp),
+        Alignment.Center,
+    ) {
+        Text(
+            label,
+            color = Color.White,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
@@ -627,7 +781,7 @@ private fun LiteToolAction(
 @Composable
 private fun LiteToolChip(label: String, onClick: () -> Unit) {
     Row(
-        Modifier.height(40.dp).clip(LiteCutSmall).background(Color.Black)
+        Modifier.height(34.dp).clip(LiteCutSmall).background(Color.Black)
             .border(1.dp, Color.White.copy(alpha = 0.4f), LiteCutSmall)
             .clickable(onClick = onClick).padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -639,57 +793,168 @@ private fun LiteToolChip(label: String, onClick: () -> Unit) {
 }
 
 @Composable
-private fun LiteRuler(state: EditorState, totalMs: Int, rangeStart: Int, rangeEnd: Int, seek: (Int) -> Unit) {
+private fun LiteTimeText(state: EditorState, totalMs: Int) {
+    Column(Modifier.width(68.dp)) {
+        Text(
+            liteTimeMs(state.timeMs),
+            color = LiteLilac,
+            fontSize = 12.sp,
+            lineHeight = 14.sp,
+            fontWeight = FontWeight.Bold,
+            fontFamily = FontFamily.Monospace,
+            letterSpacing = (-0.5).sp,
+            maxLines = 1,
+            softWrap = false,
+        )
+        Text(
+            liteTimeMs(totalMs),
+            color = LiteSecondary,
+            fontSize = 10.sp,
+            lineHeight = 12.sp,
+            fontFamily = FontFamily.Monospace,
+            maxLines = 1,
+            softWrap = false,
+        )
+    }
+}
+
+private fun liteGridStep(viewMs: Int): Int =
+    listOf(50, 100, 250, 500, 1000, 2500, 5000, 10000, 30000, 60000)
+        .firstOrNull { viewMs / it <= 12 } ?: 60000
+
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawLitePlayhead(
+    state: EditorState,
+    viewStart: Int,
+    viewMs: Int,
+) {
+    val ms = state.timeMs
+    val x = size.width * (ms - viewStart) / viewMs
+    if (x in 0f..size.width) {
+        drawLine(Color.Black, Offset(x, 0f), Offset(x, size.height), 3.dp.toPx())
+        drawLine(Color.White, Offset(x, 0f), Offset(x, size.height), 1.5.dp.toPx())
+    } else {
+        val edge = if (x < 0f) 3.dp.toPx() else size.width - 3.dp.toPx()
+        drawRect(Color.White, Offset(edge - 2.dp.toPx(), 0f), Size(4.dp.toPx(), size.height))
+    }
+}
+
+@Composable
+private fun LiteRuler(
+    state: EditorState,
+    totalMs: Int,
+    viewStart: Int,
+    viewMs: Int,
+    rangeStart: Int,
+    rangeEnd: Int,
+    zoom: Float,
+    seek: (Int) -> Unit,
+    onZoomOut: () -> Unit,
+    onZoomIn: () -> Unit,
+    onFit: () -> Unit,
+    onPinch: (Float, Float, Float, Float) -> Unit,
+) {
     val marks = state.scene.bookmarkMarks
+    val currentViewStart by rememberUpdatedState(viewStart)
+    val currentViewMs by rememberUpdatedState(viewMs)
+    val currentSeek by rememberUpdatedState(seek)
+    val currentPinch by rememberUpdatedState(onPinch)
     Row(Modifier.fillMaxWidth().height(36.dp).background(LiteChrome)) {
-        Box(Modifier.width(72.dp).fillMaxHeight().background(LiteChrome).border(1.dp, LiteBorder))
+        Row(
+            Modifier.width(72.dp).fillMaxHeight().background(LiteChrome).border(1.dp, LiteBorder),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                Modifier.weight(1f).fillMaxHeight().clickable(onClick = onZoomOut),
+                Alignment.Center,
+            ) {
+                Icon(ChromeIcons.Minus, stringResource(R.string.a11y_zoom_out), Modifier.size(15.dp), tint = Color.White)
+            }
+            Text(
+                "${(zoom * 100).roundToInt()}%",
+                color = LiteSecondary,
+                fontSize = 8.sp,
+                fontFamily = FontFamily.Monospace,
+                maxLines = 1,
+                modifier = Modifier.clickable(onClick = onFit).padding(vertical = 10.dp),
+            )
+            Box(
+                Modifier.weight(1f).fillMaxHeight().clickable(onClick = onZoomIn),
+                Alignment.Center,
+            ) {
+                Icon(ChromeIcons.Plus, stringResource(R.string.a11y_zoom_in), Modifier.size(15.dp), tint = Color.White)
+            }
+        }
         Canvas(
             Modifier.weight(1f).fillMaxHeight().pointerInput(totalMs) {
-                detectTapGestures { offset -> seek((offset.x / size.width * totalMs).roundToInt()) }
+                awaitEachGesture {
+                    val down = awaitFirstDown()
+                    var pinching = false
+                    var scrubbing = false
+                    fun msAt(x: Float) = (currentViewStart + x / size.width * currentViewMs).roundToInt().coerceIn(0, totalMs)
+                    down.consume()
+                    do {
+                        val event = awaitPointerEvent()
+                        val pressed = event.changes.filter { it.pressed }
+                        if (pressed.size >= 2) {
+                            pinching = true
+                            val centroid = event.calculateCentroid(useCurrent = true)
+                            if (centroid != Offset.Unspecified) {
+                                currentPinch(event.calculateZoom(), event.calculatePan().x, centroid.x, size.width.toFloat())
+                            }
+                            event.changes.forEach { it.consume() }
+                        } else if (!pinching && pressed.size == 1) {
+                            val change = pressed.first()
+                            if (abs(change.position.x - down.position.x) > viewConfiguration.touchSlop) scrubbing = true
+                            if (scrubbing) currentSeek(msAt(change.position.x))
+                            change.consume()
+                        }
+                    } while (event.changes.any { it.pressed })
+                    if (!pinching && !scrubbing) currentSeek(msAt(down.position.x))
+                }
             },
         ) {
-            val stepMs = when {
-                totalMs <= 15000 -> 1000
-                totalMs <= 60000 -> 5000
-                else -> 10000
-            }
-            var ms = 0
-            while (ms <= totalMs) {
-                val x = size.width * ms / totalMs
-                drawLine(LiteGrid, Offset(x, 0f), Offset(x, size.height), 1f)
-                drawLine(
-                    LiteSecondary.copy(alpha = 0.7f),
-                    Offset(x, size.height - 8.dp.toPx()),
-                    Offset(x, size.height),
-                    1f,
-                )
+            val stepMs = liteGridStep(viewMs)
+            var ms = (viewStart / stepMs) * stepMs
+            while (ms <= viewStart + viewMs) {
+                val x = size.width * (ms - viewStart) / viewMs
+                if (x >= 0f) {
+                    drawLine(LiteGrid, Offset(x, 0f), Offset(x, size.height), 1f)
+                    drawLine(
+                        LiteSecondary.copy(alpha = 0.7f),
+                        Offset(x, size.height - 8.dp.toPx()),
+                        Offset(x, size.height),
+                        1f,
+                    )
+                }
                 ms += stepMs
             }
             if (rangeStart >= 0 && rangeEnd > rangeStart) {
-                val x1 = size.width * rangeStart / totalMs
-                val x2 = size.width * rangeEnd / totalMs
+                val x1 = size.width * (rangeStart - viewStart) / viewMs
+                val x2 = size.width * (rangeEnd - viewStart) / viewMs
                 drawRect(LiteLilac.copy(alpha = 0.18f), Offset(x1, 0f), Size(x2 - x1, size.height))
             }
             for (mark in marks) {
-                if (mark.t !in 0..totalMs) continue
-                val x = size.width * mark.t / totalMs
+                if (mark.t !in viewStart..(viewStart + viewMs)) continue
+                val x = size.width * (mark.t - viewStart) / viewMs
                 if (mark.beat) {
                     drawLine(LiteLilac, Offset(x, 0f), Offset(x, size.height), 1.5f)
                 } else {
                     drawLine(LiteMarker, Offset(x, size.height * 0.45f), Offset(x, size.height), 1.5f)
                 }
             }
-            val playX = size.width * state.timeMs.coerceIn(0, totalMs) / totalMs
-            drawLine(Color.White.copy(alpha = 0.9f), Offset(playX, 0f), Offset(playX, size.height), 1.dp.toPx())
-            val d = 5.dp.toPx()
-            val path = androidx.compose.ui.graphics.Path().apply {
-                moveTo(playX, size.height - d * 2)
-                lineTo(playX + d, size.height - d)
-                lineTo(playX, size.height)
-                lineTo(playX - d, size.height - d)
-                close()
+            drawLitePlayhead(state, viewStart, viewMs)
+            val playX = size.width * (state.timeMs - viewStart) / viewMs
+            if (playX in 0f..size.width) {
+                val d = 5.dp.toPx()
+                val path = androidx.compose.ui.graphics.Path().apply {
+                    moveTo(playX, size.height - d * 2)
+                    lineTo(playX + d, size.height - d)
+                    lineTo(playX, size.height)
+                    lineTo(playX - d, size.height - d)
+                    close()
+                }
+                drawPath(path, Color.White)
             }
-            drawPath(path, Color.White)
         }
     }
 }
@@ -722,32 +987,58 @@ private fun LiteTrackHeader(track: LiteTrack, name: String, selected: Boolean, m
 }
 
 @Composable
-private fun LiteEmptyRow(state: EditorState, track: LiteTrack, totalMs: Int, seek: (Int) -> Unit) {
-    Row(Modifier.fillMaxWidth().height(40.dp).padding(vertical = 1.dp)) {
+private fun LiteEmptyRow(
+    state: EditorState,
+    track: LiteTrack,
+    totalMs: Int,
+    viewStart: Int,
+    viewMs: Int,
+    modifier: Modifier = Modifier,
+    seek: (Int) -> Unit,
+    onPinch: (Float, Float, Float, Float) -> Unit,
+) {
+    val currentViewStart by rememberUpdatedState(viewStart)
+    val currentViewMs by rememberUpdatedState(viewMs)
+    val currentSeek by rememberUpdatedState(seek)
+    val currentPinch by rememberUpdatedState(onPinch)
+    Row(modifier.fillMaxWidth().padding(vertical = 1.dp)) {
         LiteTrackHeader(track, liteTrackLabel(track), selected = false, Modifier.width(72.dp).fillMaxHeight())
         Canvas(
             Modifier.weight(1f).fillMaxHeight().background(LiteTimelineBg)
                 .pointerInput(totalMs) {
-                    detectTapGestures { offset -> seek((offset.x / size.width * totalMs).roundToInt()) }
+                    awaitEachGesture {
+                        val down = awaitFirstDown()
+                        var pinching = false
+                        down.consume()
+                        do {
+                            val event = awaitPointerEvent()
+                            if (event.changes.count { it.pressed } >= 2) {
+                                pinching = true
+                                val centroid = event.calculateCentroid(useCurrent = true)
+                                if (centroid != Offset.Unspecified) {
+                                    currentPinch(event.calculateZoom(), event.calculatePan().x, centroid.x, size.width.toFloat())
+                                }
+                                event.changes.forEach { it.consume() }
+                            }
+                        } while (event.changes.any { it.pressed })
+                        if (!pinching) {
+                            currentSeek((currentViewStart + down.position.x / size.width * currentViewMs).roundToInt().coerceIn(0, totalMs))
+                        }
+                    }
                 },
         ) {
-            drawLiteGrid(totalMs)
-            val playX = size.width * state.timeMs.coerceIn(0, totalMs) / totalMs
-            drawLine(Color.White.copy(alpha = 0.9f), Offset(playX, 0f), Offset(playX, size.height), 1.dp.toPx())
+            drawLiteGrid(viewStart, viewMs)
+            drawLitePlayhead(state, viewStart, viewMs)
         }
     }
 }
 
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawLiteGrid(totalMs: Int) {
-    val stepMs = when {
-        totalMs <= 15000 -> 1000
-        totalMs <= 60000 -> 5000
-        else -> 10000
-    }
-    var ms = stepMs
-    while (ms < totalMs) {
-        val x = size.width * ms / totalMs
-        drawLine(LiteGridMinor, Offset(x, 0f), Offset(x, size.height), 1f)
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawLiteGrid(viewStart: Int, viewMs: Int) {
+    val stepMs = liteGridStep(viewMs)
+    var ms = (viewStart / stepMs) * stepMs
+    while (ms <= viewStart + viewMs) {
+        val x = size.width * (ms - viewStart) / viewMs
+        if (x > 0f) drawLine(LiteGridMinor, Offset(x, 0f), Offset(x, size.height), 1f)
         ms += stepMs
     }
     drawLine(LiteGrid.copy(alpha = 0.5f), Offset(0f, size.height - 1f), Offset(size.width, size.height - 1f), 1f)
@@ -758,29 +1049,37 @@ private fun LiteClipRow(
     state: EditorState,
     clip: Layer,
     totalMs: Int,
+    viewStart: Int,
+    viewMs: Int,
     selected: Boolean,
     rangeStart: Int,
     rangeEnd: Int,
+    modifier: Modifier = Modifier,
     onTap: (Int) -> Unit,
     onMove: (Int) -> Unit,
     onTrim: (Int, Int) -> Unit,
+    onPinch: (Float, Float, Float, Float) -> Unit,
 ) {
     val track = clip.liteTrack
     val trackLabel = liteTrackLabel(track)
     var dragDeltaMs by remember(clip.id) { mutableIntStateOf(0) }
     var dragMode by remember(clip.id) { mutableIntStateOf(0) }
     val shownStart = when (dragMode) {
-        1, 2 -> (clip.startTime + dragDeltaMs).coerceIn(0, clip.endTime - 50)
+        1, 2 -> (clip.startTime + dragDeltaMs).coerceIn(0, clip.endTime - 20)
         else -> clip.startTime
     }
+    val currentViewStart by rememberUpdatedState(viewStart)
+    val currentViewMs by rememberUpdatedState(viewMs)
+    val currentTap by rememberUpdatedState(onTap)
+    val currentMove by rememberUpdatedState(onMove)
+    val currentTrim by rememberUpdatedState(onTrim)
+    val currentPinch by rememberUpdatedState(onPinch)
     val shownEnd = when (dragMode) {
         1 -> shownStart + (clip.endTime - clip.startTime)
-        3 -> (clip.endTime + dragDeltaMs).coerceAtLeast(clip.startTime + 50)
+        3 -> (clip.endTime + dragDeltaMs).coerceAtLeast(clip.startTime + 20)
         else -> clip.endTime
     }
-    Row(
-        Modifier.fillMaxWidth().height(if (selected) 64.dp else 40.dp).padding(vertical = 1.dp),
-    ) {
+    Row(modifier.fillMaxWidth().padding(vertical = 1.dp)) {
         LiteTrackHeader(
             track,
             liteClipName(clip, trackLabel),
@@ -792,56 +1091,83 @@ private fun LiteClipRow(
                 .pointerInput(clip.id, totalMs, clip.startTime, clip.endTime) {
                     awaitEachGesture {
                         val down = awaitFirstDown()
-                        val msPerPx = totalMs / size.width.coerceAtLeast(1)
-                        val downMs = (down.position.x * msPerPx).roundToInt()
-                        val edgeMs = (14.dp.toPx() * msPerPx).roundToInt().coerceAtLeast(60)
+                        val msPerPx = currentViewMs / size.width.coerceAtLeast(1).toFloat()
+                        val downMs = (currentViewStart + down.position.x * msPerPx).roundToInt()
+                        val clipLeftPx = (clip.startTime - currentViewStart) / msPerPx
+                        val clipRightPx = (clip.endTime - currentViewStart) / msPerPx
+                        val hitHalfPx = max((clipRightPx - clipLeftPx) / 2f, 28.dp.toPx())
+                        val centrePx = (clipLeftPx + clipRightPx) / 2f
+                        val edgePx = 14.dp.toPx()
                         val mode = when {
-                            abs(downMs - clip.startTime) <= edgeMs -> 2
-                            abs(downMs - clip.endTime) <= edgeMs -> 3
-                            downMs in clip.startTime..clip.endTime -> 1
-                            else -> 0
+                            down.position.x !in (centrePx - hitHalfPx)..(centrePx + hitHalfPx) -> 0
+                            down.position.x <= centrePx - hitHalfPx + edgePx -> 2
+                            down.position.x >= centrePx + hitHalfPx - edgePx -> 3
+                            else -> 1
                         }
                         var totalDx = 0f
                         var dragging = false
+                        var pinching = false
                         down.consume()
                         do {
                             val event = awaitPointerEvent()
-                            val change = event.changes.firstOrNull { it.id == down.id } ?: break
-                            if (change.pressed) {
-                                totalDx = change.position.x - down.position.x
-                                if (mode != 0 && abs(totalDx) > viewConfiguration.touchSlop) {
-                                    dragging = true
-                                    dragMode = mode
-                                    dragDeltaMs = (totalDx * msPerPx).roundToInt()
-                                    change.consume()
+                            val pressed = event.changes.filter { it.pressed }
+                            if (pressed.size >= 2) {
+                                pinching = true
+                                dragging = false
+                                dragMode = 0
+                                dragDeltaMs = 0
+                                val centroid = event.calculateCentroid(useCurrent = true)
+                                if (centroid != Offset.Unspecified) {
+                                    currentPinch(event.calculateZoom(), event.calculatePan().x, centroid.x, size.width.toFloat())
+                                }
+                                event.changes.forEach { it.consume() }
+                            } else if (!pinching) {
+                                val change = pressed.firstOrNull { it.id == down.id }
+                                if (change != null) {
+                                    totalDx = change.position.x - down.position.x
+                                    val totalDy = change.position.y - down.position.y
+                                    if (mode != 0 && abs(totalDx) > viewConfiguration.touchSlop / 2 &&
+                                        abs(totalDx) >= abs(totalDy)
+                                    ) {
+                                        dragging = true
+                                        dragMode = mode
+                                        dragDeltaMs = (totalDx * msPerPx).roundToInt()
+                                    }
+                                    if (mode != 0) change.consume()
                                 }
                             }
                         } while (event.changes.any { it.pressed })
-                        if (dragging) {
+                        if (pinching) {
+
+                        } else if (dragging) {
                             val delta = (totalDx * msPerPx).roundToInt()
                             when (mode) {
-                                1 -> onMove((clip.startTime + delta).coerceAtLeast(0))
-                                2 -> onTrim(
-                                    (clip.startTime + delta).coerceIn(0, clip.endTime - 50),
+                                1 -> currentMove((clip.startTime + delta).coerceAtLeast(0))
+                                2 -> currentTrim(
+                                    (clip.startTime + delta).coerceIn(0, clip.endTime - 20),
                                     clip.endTime,
                                 )
-                                3 -> onTrim(
+                                3 -> currentTrim(
                                     clip.startTime,
-                                    (clip.endTime + delta).coerceAtLeast(clip.startTime + 50),
+                                    (clip.endTime + delta).coerceAtLeast(clip.startTime + 20),
                                 )
                             }
                         } else {
-                            onTap(downMs.coerceIn(0, totalMs))
+                            currentTap(downMs.coerceIn(0, totalMs))
                         }
                         dragMode = 0
                         dragDeltaMs = 0
                     }
                 },
         ) {
-            drawLiteGrid(totalMs)
-            val left = size.width * shownStart / totalMs
-            val right = size.width * shownEnd.coerceAtMost(totalMs) / totalMs
-            if (right > left) {
+            drawLiteGrid(viewStart, viewMs)
+            val actualLeft = size.width * (shownStart - viewStart) / viewMs
+            val actualRight = size.width * (shownEnd - viewStart) / viewMs
+            val minWidth = 40.dp.toPx()
+            val centre = (actualLeft + actualRight) / 2f
+            val left = if (actualRight - actualLeft < minWidth) centre - minWidth / 2f else actualLeft
+            val right = if (actualRight - actualLeft < minWidth) centre + minWidth / 2f else actualRight
+            if (right > 0f && left < size.width) {
                 val top = 1.dp.toPx()
                 val height = size.height - 2.dp.toPx()
                 drawRect(
@@ -855,59 +1181,64 @@ private fun LiteClipRow(
                     Size(right - left, height),
                     style = Stroke(if (selected) 1.5.dp.toPx() else 1f),
                 )
-                drawRect(
-                    Color.White,
-                    Offset(left, top),
-                    Size(4.dp.toPx().coerceAtMost(right - left), height),
-                )
-                val handleW = 3.dp.toPx()
+                val handleW = 5.dp.toPx()
                 drawRect(Color.White, Offset(left, top), Size(handleW, height))
                 drawRect(Color.White, Offset(right - handleW, top), Size(handleW, height))
-                val centre = size.height / 2
-                val room = size.height / 2 - 3.dp.toPx()
+                drawRect(Color.Black, Offset(left + 2.dp.toPx(), top + height / 2 - 5.dp.toPx()), Size(1.dp.toPx(), 10.dp.toPx()))
+                drawRect(Color.Black, Offset(right - 3.dp.toPx(), top + height / 2 - 5.dp.toPx()), Size(1.dp.toPx(), 10.dp.toPx()))
+                val midY = size.height / 2
+                val room = size.height / 2 - 4.dp.toPx()
                 val peaks = clip.soundUri?.let { Waveforms.peaks(it) }
                 val inMs = (clip.node["inTime"]?.toDoubleOrNull() ?: 0.0) + (shownStart - clip.startTime)
                 val spanMs = (shownEnd - shownStart).coerceAtLeast(1).toDouble()
+                val waveLeft = max(left + handleW + 2.dp.toPx(), actualLeft)
+                val waveRight = minOf(right - handleW - 2.dp.toPx(), max(actualRight, waveLeft + 4.dp.toPx()))
                 val column = 2.dp.toPx()
-                var x = left + 5.dp.toPx()
-                while (x < right) {
-                    val localMs = (x - left) / (right - left) * spanMs
+                var x = waveLeft
+                while (x < waveRight) {
+                    val fraction = if (actualRight > actualLeft) {
+                        ((x - actualLeft) / (actualRight - actualLeft)).coerceIn(0f, 1f)
+                    } else {
+                        0.5f
+                    }
+                    val localMs = fraction * spanMs
                     val peak = peaks?.peak(
                         inMs + localMs,
-                        inMs + localMs + spanMs * column / (right - left),
-                    ) ?: 0.18f
-                    val half = max(1f, peak * room)
+                        inMs + localMs + spanMs * column / max(right - left, 1f),
+                    ) ?: 0.35f
+                    val half = max(2f, peak * room)
                     drawLine(
                         Color.White.copy(alpha = if (selected) 1f else 0.55f),
-                        Offset(x, centre - half),
-                        Offset(x, centre + half),
+                        Offset(x, midY - half),
+                        Offset(x, midY + half),
                         1.5f,
                     )
                     x += column
                 }
-                var gx = left
-                var previous: Offset? = null
-                while (gx <= right) {
-                    val ms = shownStart + ((gx - left) / (right - left) * spanMs).roundToInt()
-                    val gain = clip.gainAtMs(ms).coerceIn(0f, 2f) / 2f
-                    val point = Offset(gx, size.height - 4.dp.toPx() - gain * (size.height - 8.dp.toPx()))
-                    previous?.let {
-                        drawLine(Color.White.copy(alpha = 0.65f), it, point, 1f)
+                if (actualRight - actualLeft >= 56.dp.toPx()) {
+                    var gx = actualLeft
+                    var previous: Offset? = null
+                    while (gx <= actualRight) {
+                        val ms = shownStart + ((gx - actualLeft) / (actualRight - actualLeft) * spanMs).roundToInt()
+                        val gain = clip.gainAtMs(ms).coerceIn(0f, 2f) / 2f
+                        val point = Offset(gx, size.height - 4.dp.toPx() - gain * (size.height - 8.dp.toPx()))
+                        previous?.let {
+                            drawLine(Color.White.copy(alpha = 0.65f), it, point, 1f)
+                        }
+                        if ((gx - actualLeft) % (36.dp.toPx()) < 6.dp.toPx()) {
+                            drawRect(Color.White, Offset(point.x - 2.dp.toPx(), point.y - 2.dp.toPx()), Size(4.dp.toPx(), 4.dp.toPx()))
+                        }
+                        previous = point
+                        gx += 6.dp.toPx()
                     }
-                    if ((gx - left) % (36.dp.toPx()) < 6.dp.toPx()) {
-                        drawRect(Color.White, Offset(point.x - 2.dp.toPx(), point.y - 2.dp.toPx()), Size(4.dp.toPx(), 4.dp.toPx()))
-                    }
-                    previous = point
-                    gx += 6.dp.toPx()
                 }
             }
             if (rangeStart >= 0 && rangeEnd > rangeStart) {
-                val x1 = size.width * rangeStart / totalMs
-                val x2 = size.width * rangeEnd / totalMs
+                val x1 = size.width * (rangeStart - viewStart) / viewMs
+                val x2 = size.width * (rangeEnd - viewStart) / viewMs
                 drawRect(Color.White.copy(alpha = 0.14f), Offset(x1, 0f), Size(x2 - x1, size.height))
             }
-            val playX = size.width * state.timeMs.coerceIn(0, totalMs) / totalMs
-            drawLine(Color.White.copy(alpha = 0.9f), Offset(playX, 0f), Offset(playX, size.height), 1.dp.toPx())
+            drawLitePlayhead(state, viewStart, viewMs)
         }
     }
 }
@@ -984,7 +1315,7 @@ private fun LiteSfxLibrary(state: EditorState, onClose: () -> Unit, onInserted: 
             val file = store.fileFor(entry)
             val media = audioDeclaration(context, android.net.Uri.fromFile(file)) ?: return@launch
             val atMs = state.scene.nearestBeatMs(state.timeMs) ?: state.timeMs
-            val layer = state.scene.audioLayer(media, state.scene.frameAt(atMs)) ?: return@launch
+            val layer = (state.scene.audioLayer(media, state.scene.frameAt(atMs)) ?: return@launch).withLabel(entry.title)
             state.edit { it.add(layer, listOf(media)) }
             withContext(Dispatchers.IO) { store.markUsed(entry.id) }
             preview.stop()
