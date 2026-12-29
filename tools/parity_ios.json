@@ -79,7 +79,7 @@
     },
     "ui/editor/EditorMenus.kt": {
       "swift": ["Editor/EditorMenus.swift", "Editor/ProjectSettings.swift", "Editor/TimelineMenu.swift"],
-      "hash": "91d52b20e9fe"
+      "hash": "0e16c066e0f0"
     },
     "ui/editor/EditorScreen.kt": {
       "swift": ["Editor/EditorScreen.swift"],
@@ -699,7 +699,7 @@
     "ui/editor/AnimationPresetDrawer.kt": {
       "swift": [],
       "reason": "Animation preset drawer is Android-first in the Frey Motion fork; not yet in the iPhone app",
-      "hash": "064b8689797d"
+      "hash": "d730dcab46ce"
     },
     "ui/editor/ScenePreview.kt": {
       "swift": [],
@@ -741,6 +741,7 @@
     "project_link_open_with": "lets Android choose between two installed apps for the same link; the iPhone app is not registered for that website",
     "the iPhone camera is the system camera with its own texts, flash and switch; the self-timer is added to it in Core/Native.swift": ["camera_access", "camera_allow", "camera_auto", "camera_close", "camera_discard_text", "camera_discard_title", "camera_error_photo", "camera_error_save_photo", "camera_error_save_video", "camera_error_start_recording", "camera_flash", "camera_keep_recording", "camera_off", "camera_on", "camera_permission_explain", "camera_photo", "camera_switch", "camera_take_photo", "camera_video", "no_camera_was_found_on_this", "no_sound_microphone_access_is_off"],
     "karaoke word-by-word captions and reviewing captions before applying are Android-first in the Frey Motion fork; not yet in the iPhone app": ["caption_karaoke", "caption_karaoke_hint", "caption_review_hint", "caption_review_title"],
+    "beat snap for presets and layers is Android-first in the Frey Motion fork; not yet in the iPhone app": ["beat_snap_hint", "beat_snap_insert", "beat_snap_none", "menu_snap_to_beat"],
     "animation preset drawer is Android-first in the Frey Motion fork; not yet in the iPhone app": ["animation_preset_applied", "animation_preset_import", "animation_preset_import_failed", "animation_preset_import_hint", "animation_preset_imported", "animation_preset_meta", "animation_preset_preview_loading", "animation_preset_save_proposal", "animation_preset_save_selection", "animation_preset_saved", "animation_preset_untitled", "animation_presets_empty", "animation_presets_hint", "animation_presets_references", "animation_presets_title"],
     "behind PlatformFeatures.assistant, false on iPhone (feature ai.assistant)": ["assistant_title", "assistant_settings_note", "assistant_api_key", "assistant_save_key", "assistant_delete_key", "assistant_key_saved", "assistant_key_missing", "assistant_key_error", "assistant_request_hint", "assistant_send", "assistant_thinking", "assistant_proposal", "assistant_keyframe_at", "assistant_gradient_to_solid", "assistant_field_text", "assistant_field_color", "assistant_field_text_size", "assistant_field_position", "assistant_field_opacity", "assistant_field_motion_in", "assistant_field_motion_out", "assistant_error_no_key", "assistant_error_network", "assistant_error_invalid_key", "assistant_error_quota", "assistant_error_bad_response", "assistant_error_refused", "assistant_error_model_unavailable", "assistant_error_server", "assistant_error_invalid_request", "assistant_refused_empty", "assistant_refused_unknown", "assistant_refused_duplicate", "assistant_refused_bad_value", "assistant_refused_out_of_range", "assistant_refused_unknown_motion", "assistant_refused_not_text", "assistant_disabled_note", "assistant_field_created", "assistant_field_motion_loop", "assistant_field_rotation", "assistant_field_size", "assistant_field_timing", "assistant_refused_too_many", "assistant_refused_unknown_layer", "assistant_refused_wrong_kind", "assistant_field_effect", "assistant_field_blend", "assistant_refine_hint", "assistant_refine", "assistant_variants", "assistant_variants_cost", "assistant_variant_n", "assistant_variants_partial"]
   },
