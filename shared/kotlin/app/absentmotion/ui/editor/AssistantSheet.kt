@@ -34,6 +34,7 @@ import app.absentmotion.assistant.AssistantProposal
 import app.absentmotion.assistant.AssistantRefusal
 import app.absentmotion.assistant.AssistantRefused
 import app.absentmotion.assistant.AssistantSettings
+import app.absentmotion.assistant.AssistantStyle
 import app.absentmotion.assistant.GeminiClient
 import app.absentmotion.editor.EditorState
 import app.absentmotion.library.AnimationPresetStore
@@ -64,6 +65,8 @@ internal fun AssistantSheet(state: EditorState, onClose: () -> Unit) {
     var selectedVariant by remember { mutableStateOf(0) }
     var error by remember { mutableStateOf<String?>(null) }
     var namingPreset by remember { mutableStateOf(false) }
+    var style by remember { mutableStateOf(AssistantStyle.fromId(AssistantSettings(context).styleId)) }
+    var history by remember { mutableStateOf(AssistantSettings(context).history()) }
     val noKey = stringResource(R.string.assistant_error_no_key)
     val network = stringResource(R.string.assistant_error_network)
     val invalidKey = stringResource(R.string.assistant_error_invalid_key)
@@ -156,6 +159,8 @@ internal fun AssistantSheet(state: EditorState, onClose: () -> Unit) {
             return
         }
         val requestText = request.trim()
+        history = settings.addHistory(requestText, style?.id)
+        val styleExtra = style?.prompt
         val scene = state.scene
         val playheadMs = state.timeMs
         busy = true
@@ -177,7 +182,7 @@ internal fun AssistantSheet(state: EditorState, onClose: () -> Unit) {
                     )
                     for (direction in directions) {
                         try {
-                            made += withContext(Dispatchers.IO) { runOne(apiKey, requestText, direction, scene, playheadMs) }
+                            made += withContext(Dispatchers.IO) { runOne(apiKey, requestText, listOfNotNull(styleExtra, direction).joinToString("\n"), scene, playheadMs) }
                         } catch (e: CancellationException) {
                             throw e
                         } catch (e: Exception) {
@@ -190,7 +195,7 @@ internal fun AssistantSheet(state: EditorState, onClose: () -> Unit) {
                     show(made.first())
                     if (made.size < directions.size) error = variantsPartial.format(made.size, directions.size)
                 } else {
-                    val made = withContext(Dispatchers.IO) { runOne(apiKey, requestText, null, scene, playheadMs) }
+                    val made = withContext(Dispatchers.IO) { runOne(apiKey, requestText, styleExtra, scene, playheadMs) }
                     lastRequest = requestText
                     show(made)
                 }
@@ -215,12 +220,12 @@ internal fun AssistantSheet(state: EditorState, onClose: () -> Unit) {
         if (currentRaw == null || refineText.isBlank()) return
         val scene = state.scene
         val playheadMs = state.timeMs
-        val extra = """
+        val extra = listOfNotNull(style?.prompt, """
             Refine a proposta atual em vez de começar do zero. Mantenha o que o ajuste não citar.
             Proposta atual: ${currentRaw.take(4000)}
             Ajuste pedido pelo usuário: ${refineText.trim()}
             Responda com a proposta completa já ajustada, no mesmo schema.
-        """.trimIndent()
+        """.trimIndent()).joinToString("\n")
         busy = true
         error = null
         scope.launch {
@@ -259,6 +264,44 @@ internal fun AssistantSheet(state: EditorState, onClose: () -> Unit) {
                 enabled = !busy,
             )
             Spacer(Modifier.height(10.dp))
+            Text(stringResource(R.string.assistant_style), color = Am.OnDarkDim, fontSize = 13.sp)
+            Spacer(Modifier.height(6.dp))
+            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
+                for (option in AssistantStyle.entries) {
+                    Action(
+                        stringResource(when (option) {
+                            AssistantStyle.Pop -> R.string.assistant_style_pop
+                            AssistantStyle.Clean -> R.string.assistant_style_clean
+                            AssistantStyle.Editorial -> R.string.assistant_style_editorial
+                            AssistantStyle.Neon -> R.string.assistant_style_neon
+                        }), Modifier.weight(1f),
+                        primary = style == option, enabled = !busy,
+                    ) {
+                        style = if (style == option) null else option
+                        AssistantSettings(context).styleId = style?.id
+                    }
+                }
+            }
+            if (history.isNotEmpty()) {
+                Spacer(Modifier.height(10.dp))
+                Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) {
+                    Text(stringResource(R.string.assistant_history), color = Am.OnDarkDim, fontSize = 13.sp, modifier = Modifier.weight(1f))
+                    Action(stringResource(R.string.assistant_history_clear), Modifier, enabled = !busy) {
+                        AssistantSettings(context).clearHistory()
+                        history = emptyList()
+                    }
+                }
+                Spacer(Modifier.height(6.dp))
+                for (entry in history.take(6)) {
+                    Action(entry.request.take(60), Modifier.fillMaxWidth(), enabled = !busy) {
+                        request = entry.request
+                        style = AssistantStyle.fromId(entry.styleId)
+                        AssistantSettings(context).styleId = style?.id
+                    }
+                    Spacer(Modifier.height(6.dp))
+                }
+            }
+            Spacer(Modifier.height(4.dp))
             Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) {
                 Action(
                     stringResource(R.string.assistant_variants), Modifier.weight(1f),
