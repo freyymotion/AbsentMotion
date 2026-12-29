@@ -2,6 +2,7 @@ package app.absentmotion.ui.editor
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -15,7 +16,10 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -77,24 +81,39 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private val LiteBg = Color(0xFF120E1D)
-private val LitePanel = Color(0xFF1E1833)
-private val LitePanelHi = Color(0xFF2A2147)
-private val LiteLilac = Color(0xFFB7A6F5)
-private val LiteLilacDeep = Color(0xFF7C5CD6)
-private val LiteText = Color(0xFFF4F1FF)
-private val LiteDim = Color(0xFFA79BC9)
+private val LiteBg = Color(0xFF0B0E14)
+private val LitePanel = Color(0xFF161C28)
+private val LitePanelHi = Color(0xFF1E2635)
+private val LiteLilac = Color(0xFFC4B0F0)
+private val LiteOnLilac = Color(0xFF0B0E14)
+private val LiteText = Color(0xFFFFFFFF)
+private val LiteDim = Color(0x99FFFFFF)
+private val LiteBorder = Color(0xFF2A3448)
+private val LitePink = Color(0xFFF2A7A7)
+private val LiteClip = Color(0xFF232D3F)
 
 private fun liteTrackColor(track: LiteTrack): Color = when (track) {
-    LiteTrack.Voice -> Color(0xFF8FE3C0)
-    LiteTrack.Music -> Color(0xFFB7A6F5)
-    LiteTrack.Sfx -> Color(0xFFFFC46B)
-    LiteTrack.Video -> Color(0xFF7CC7F5)
+    LiteTrack.Voice -> Color(0xFFFFFFFF)
+    LiteTrack.Music -> LiteLilac
+    LiteTrack.Sfx -> Color(0xFF9D86D8)
+    LiteTrack.Video -> Color(0xFF8E8EA3)
+}
+
+private val LiteUuid = Regex("^[0-9a-fA-F]{8}-[0-9a-fA-F-]{27,}$")
+
+private fun liteClipName(clip: Layer, trackLabel: String): String {
+    val raw = clip.label.substringAfterLast('/').substringBeforeLast('.').trim()
+    return if (raw.isBlank() || LiteUuid.matches(raw)) trackLabel else raw
 }
 
 private fun liteTime(ms: Int): String {
     val total = (ms.coerceAtLeast(0) / 1000)
     return "%d:%02d".format(total / 60, total % 60)
+}
+
+private fun liteTimeMs(ms: Int): String {
+    val safe = ms.coerceAtLeast(0)
+    return "%02d:%02d.%03d".format(safe / 60000, (safe / 1000) % 60, safe % 1000)
 }
 
 @Composable
@@ -122,17 +141,17 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
         state.edit { it.update(id) { layer -> change(layer) } }
     }
 
-    Column(Modifier.fillMaxSize().background(LiteBg)) {
+    Column(Modifier.fillMaxSize().background(LiteBg).windowInsetsPadding(WindowInsets.safeDrawing)) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.lite_title), color = LiteText, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                Text(stringResource(R.string.lite_subtitle), color = LiteDim, fontSize = 12.sp)
+                Text(stringResource(R.string.lite_title), color = LiteText, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.5.sp)
+                Text(stringResource(R.string.lite_subtitle), color = LiteDim, fontSize = 13.sp)
             }
             Box(
-                Modifier.clip(RoundedCornerShape(50)).background(LiteLilacDeep).clickable { fullOpen = true }
-                    .padding(horizontal = 14.dp, vertical = 8.dp),
+                Modifier.clip(RoundedCornerShape(50)).border(1.dp, LiteLilac, RoundedCornerShape(50))
+                    .clickable { fullOpen = true }.padding(horizontal = 14.dp, vertical = 8.dp),
             ) {
-                Text(stringResource(R.string.lite_full_chip), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.lite_full_chip), color = LiteLilac, fontSize = 13.sp, fontWeight = FontWeight.Bold)
             }
             Spacer(Modifier.width(10.dp))
             Box(Modifier.size(38.dp).clip(RoundedCornerShape(50)).background(LitePanel).clickable(onClick = onClose), Alignment.Center) {
@@ -141,32 +160,27 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
         }
 
         Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.weight(1f).height(148.dp).clip(RoundedCornerShape(14.dp)).background(Color.Black)) {
-                Preview(state, Modifier.fillMaxSize())
-            }
-            Spacer(Modifier.width(12.dp))
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Box(
-                    Modifier.size(64.dp).clip(RoundedCornerShape(50)).background(LiteLilacDeep)
-                        .clickable { state.playing = !state.playing },
-                    Alignment.Center,
-                ) {
-                    Icon(if (state.playing) ChromeIcons.Pause else ChromeIcons.Play, null, Modifier.size(30.dp), tint = Color.White)
-                }
-                Spacer(Modifier.height(8.dp))
-                Text("${liteTime(state.timeMs)} / ${liteTime(totalMs)}", color = LiteText, fontSize = 13.sp)
-                if (scene.beatTimes.isNotEmpty()) {
-                    Text(stringResource(R.string.lite_beats, scene.beatTimes.size), color = LiteDim, fontSize = 11.sp)
-                }
+            Box(Modifier.size(7.dp).clip(RoundedCornerShape(50)).background(LiteText))
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.lite_reference).uppercase(), color = LiteText, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.5.sp)
+            if (scene.beatTimes.isNotEmpty()) {
+                Spacer(Modifier.width(10.dp))
+                Text(stringResource(R.string.lite_beats, scene.beatTimes.size), color = LiteLilac, fontSize = 11.sp)
             }
         }
-
-        Spacer(Modifier.height(12.dp))
-
+        Spacer(Modifier.height(8.dp))
+        Box(Modifier.fillMaxWidth().height(190.dp).background(Color.Black)) {
+            Preview(state, Modifier.fillMaxSize())
+        }
+        Canvas(Modifier.fillMaxWidth().height(3.dp)) {
+            drawRect(LitePink.copy(alpha = 0.35f), size = size)
+            val done = size.width * state.timeMs.coerceIn(0, totalMs) / totalMs
+            drawRect(LitePink, size = Size(done, size.height))
+        }
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 14.dp)) {
             LiteRuler(state, totalMs, rangeStart, rangeEnd) { seek(it) }
             if (clips.isEmpty()) {
-                Box(Modifier.fillMaxWidth().padding(vertical = 28.dp).clip(RoundedCornerShape(14.dp)).background(LitePanel).padding(18.dp)) {
+                Box(Modifier.fillMaxWidth().height(220.dp).clip(RoundedCornerShape(24.dp)).background(LitePanel).border(1.dp, LiteBorder, RoundedCornerShape(24.dp)).padding(18.dp), Alignment.Center) {
                     Text(stringResource(R.string.lite_empty), color = LiteDim, fontSize = 14.sp)
                 }
             }
@@ -180,10 +194,15 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
             }
 
             Spacer(Modifier.height(8.dp))
-            Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(LitePanel).padding(14.dp)) {
+            Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(LitePanel).border(1.dp, LiteBorder, RoundedCornerShape(24.dp)).padding(16.dp)) {
                 Column {
                     Text(
-                        selected?.label?.ifBlank { stringResource(R.string.lite_selected_none) } ?: stringResource(R.string.lite_selected_none),
+                        selected?.let { liteClipName(it, stringResource(when (it.liteTrack) {
+                            LiteTrack.Voice -> R.string.lite_track_voice
+                            LiteTrack.Music -> R.string.lite_track_music
+                            LiteTrack.Sfx -> R.string.lite_track_sfx
+                            LiteTrack.Video -> R.string.lite_track_video
+                        })) } ?: stringResource(R.string.lite_selected_none),
                         color = LiteText, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     )
                     if (selected != null) {
@@ -200,6 +219,11 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                             listOf(
                                 stringResource(R.string.lite_fade_in) to { editClip { it.withLiteFade(600, 0) } },
                                 stringResource(R.string.lite_fade_out) to { editClip { it.withLiteFade(0, 900) } },
+                            ),
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        LiteButtonRow(
+                            listOf(
                                 stringResource(R.string.lite_split) to {
                                     state.selectedId = selected.id
                                     state.split()
@@ -215,6 +239,11 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                             listOf(
                                 stringResource(R.string.lite_range_start) to { rangeStart = state.timeMs },
                                 stringResource(R.string.lite_range_end) to { rangeEnd = state.timeMs },
+                            ),
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        LiteButtonRow(
+                            listOf(
                                 stringResource(R.string.lite_silence) to {
                                     val from = if (rangeStart >= 0) rangeStart else selected.startTime
                                     val to = if (rangeEnd > from) rangeEnd else selected.endTime
@@ -241,21 +270,45 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
             Spacer(Modifier.height(12.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Box(
-                    Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).background(LitePanelHi)
+                    Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).background(LitePanelHi).border(1.dp, LiteBorder, RoundedCornerShape(16.dp))
                         .clickable { onClose(); state.animationPresetsOpen = true }.padding(vertical = 14.dp),
                     Alignment.Center,
                 ) {
                     Text(stringResource(R.string.lite_add_sfx), color = LiteText, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                 }
                 Box(
-                    Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).background(LiteLilacDeep)
+                    Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).background(LiteLilac)
                         .clickable { fullOpen = true }.padding(vertical = 14.dp),
                     Alignment.Center,
                 ) {
-                    Text(stringResource(R.string.lite_send_full), color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.lite_send_full), color = LiteOnLilac, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1)
                 }
             }
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(14.dp))
+        }
+        Row(
+            Modifier.fillMaxWidth().background(Color(0xFF0D1119)).padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(liteTimeMs(state.timeMs), color = LiteText, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                Text(liteTimeMs(totalMs), color = LiteDim, fontSize = 12.sp)
+            }
+            Box(Modifier.size(48.dp).clip(RoundedCornerShape(50)).background(LitePanelHi).clickable { seek(state.timeMs - 5000) }, Alignment.Center) {
+                Text("<", color = LiteText, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            }
+            Spacer(Modifier.width(10.dp))
+            Box(
+                Modifier.size(62.dp).clip(RoundedCornerShape(50)).background(Color.White)
+                    .clickable { state.playing = !state.playing },
+                Alignment.Center,
+            ) {
+                Icon(if (state.playing) ChromeIcons.Pause else ChromeIcons.Play, null, Modifier.size(28.dp), tint = Color.Black)
+            }
+            Spacer(Modifier.width(10.dp))
+            Box(Modifier.size(48.dp).clip(RoundedCornerShape(50)).background(LitePanelHi).clickable { seek(state.timeMs + 5000) }, Alignment.Center) {
+                Text(">", color = LiteText, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            }
         }
     }
 
@@ -270,7 +323,7 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                 Text(stringResource(R.string.lite_full_text), color = LiteDim, fontSize = 14.sp)
                 Spacer(Modifier.height(16.dp))
                 Box(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(LiteLilacDeep)
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(LiteLilac)
                         .clickable(enabled = selected != null) {
                             val layer = selected ?: return@clickable
                             val title = context.getString(R.string.frey_sound_edit)
@@ -297,7 +350,7 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                         }.padding(vertical = 15.dp),
                     Alignment.Center,
                 ) {
-                    Text(stringResource(R.string.lite_send_full), color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.lite_send_full), color = LiteOnLilac, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -307,7 +360,7 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
 @Composable
 private fun LiteRuler(state: EditorState, totalMs: Int, rangeStart: Int, rangeEnd: Int, seek: (Int) -> Unit) {
     val marks = state.scene.bookmarkMarks
-    Row(Modifier.fillMaxWidth().height(30.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().height(44.dp), verticalAlignment = Alignment.CenterVertically) {
         Spacer(Modifier.width(84.dp))
         Canvas(
             Modifier.weight(1f).fillMaxHeight().pointerInput(totalMs) {
@@ -333,7 +386,7 @@ private fun LiteRuler(state: EditorState, totalMs: Int, rangeStart: Int, rangeEn
             for (mark in marks) {
                 if (mark.t !in 0..totalMs) continue
                 val x = size.width * mark.t / totalMs
-                val color = if (mark.beat) Color(0xFFFFC46B) else LiteLilac
+                val color = if (mark.beat) LiteLilac else Color.White.copy(alpha = 0.5f)
                 drawLine(color, Offset(x, 0f), Offset(x, if (mark.beat) size.height else size.height * 0.55f), if (mark.beat) 2.dp.toPx() else 1.5.dp.toPx())
             }
             val playX = size.width * state.timeMs.coerceIn(0, totalMs) / totalMs
@@ -362,13 +415,19 @@ private fun LiteClipRow(
             LiteTrack.Video -> R.string.lite_track_video
         },
     )
-    Row(Modifier.fillMaxWidth().height(62.dp), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.width(84.dp).padding(end = 8.dp)) {
-            Text(trackLabel, color = color, fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-            Text(clip.label, color = if (selected) LiteText else LiteDim, fontSize = 11.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+    Row(Modifier.fillMaxWidth().height(76.dp), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.width(84.dp).fillMaxHeight().clip(RoundedCornerShape(4.dp)).background(LitePanel).border(1.dp, LiteBorder, RoundedCornerShape(4.dp)).padding(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(8.dp).clip(RoundedCornerShape(50)).background(color))
+                Spacer(Modifier.width(6.dp))
+                Text(trackLabel.uppercase(), color = LiteText, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp, maxLines = 1)
+            }
+            Spacer(Modifier.height(4.dp))
+            Text(liteClipName(clip, trackLabel), color = if (selected) LiteLilac else LiteDim, fontSize = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(liteTime(clip.endTime - clip.startTime), color = LiteDim, fontSize = 11.sp)
         }
         Canvas(
-            Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(10.dp)).background(LitePanel)
+            Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(4.dp)).background(Color(0xFF10151F)).border(1.dp, if (selected) LiteLilac else LiteBorder, RoundedCornerShape(4.dp))
                 .pointerInput(clip.id, totalMs) {
                     detectTapGestures { offset -> onTap((offset.x / size.width * totalMs).roundToInt()) }
                 },
@@ -377,15 +436,16 @@ private fun LiteClipRow(
             val right = size.width * clip.endTime.coerceAtMost(totalMs) / totalMs
             if (right <= left) return@Canvas
             drawRoundRect(
-                color.copy(alpha = if (selected) 0.42f else 0.24f),
+                LiteClip,
                 Offset(left, 4.dp.toPx()),
                 Size(right - left, size.height - 8.dp.toPx()),
-                CornerRadius(8.dp.toPx()),
+                CornerRadius(3.dp.toPx()),
             )
+            drawCircle(LiteLilac, 3.5.dp.toPx(), Offset(right - 10.dp.toPx(), 12.dp.toPx()))
             if (selected) {
                 drawRoundRect(
                     color, Offset(left, 4.dp.toPx()), Size(right - left, size.height - 8.dp.toPx()),
-                    CornerRadius(8.dp.toPx()), style = androidx.compose.ui.graphics.drawscope.Stroke(1.5.dp.toPx()),
+                    CornerRadius(3.dp.toPx()), style = androidx.compose.ui.graphics.drawscope.Stroke(1.5.dp.toPx()),
                 )
             }
             val centre = size.height / 2
@@ -399,7 +459,7 @@ private fun LiteClipRow(
                 val localMs = (x - left) / (right - left) * spanMs
                 val peak = peaks?.peak(inMs + localMs, inMs + localMs + spanMs * column / (right - left)) ?: 0.18f
                 val half = max(1.dp.toPx(), peak * room)
-                drawLine(color.copy(alpha = 0.9f), Offset(x, centre - half), Offset(x, centre + half), 2.dp.toPx(), StrokeCap.Round)
+                drawLine(Color.White.copy(alpha = 0.92f), Offset(x, centre - half), Offset(x, centre + half), 2.dp.toPx(), StrokeCap.Round)
                 x += column
             }
             var gx = left
@@ -459,11 +519,12 @@ private fun LiteButtonRow(buttons: List<Pair<String, () -> Unit>>) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         for ((label, action) in buttons) {
             Box(
-                Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(LitePanelHi)
-                    .clickable(onClick = action).padding(horizontal = 4.dp, vertical = 11.dp),
+                Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).background(LitePanelHi)
+                    .border(1.dp, LiteBorder, RoundedCornerShape(16.dp))
+                    .clickable(onClick = action).padding(horizontal = 8.dp, vertical = 13.dp),
                 Alignment.Center,
             ) {
-                Text(label, color = LiteText, fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(label, color = LiteText, fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1)
             }
         }
     }
