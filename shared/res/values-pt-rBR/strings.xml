@@ -3967,4 +3967,9 @@
     <string name="animation_presets_references">Referências salvas</string>
     <string name="animation_preset_saved">Preset salvo</string>
     <string name="animation_preset_applied">Preset aplicado</string>
+    <string name="animation_preset_import">Importar do celular</string>
+    <string name="animation_preset_import_hint">Imagens, XML do Alight, .amproj e arquivos de preset entram nesta gaveta.</string>
+    <string name="animation_preset_import_failed">Não consegui importar. Usa imagem, XML do Alight, .amproj ou arquivo de preset.</string>
+    <string name="animation_preset_imported">Importei %1$d arquivo(s) pra gaveta</string>
+    <string name="animation_preset_preview_loading">Renderizando preview…</string>
 </resources>
