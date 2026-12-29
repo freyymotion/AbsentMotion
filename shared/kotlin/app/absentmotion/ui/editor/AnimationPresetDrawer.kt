@@ -1,0 +1,238 @@
+package app.absentmotion.ui.editor
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.absentmotion.R
+import app.absentmotion.editor.EditorState
+import app.absentmotion.editor.MultiSelect
+import app.absentmotion.editor.applyPreset
+import app.absentmotion.library.AnimationPreset
+import app.absentmotion.library.AnimationPresetStore
+import app.absentmotion.library.PresetStore
+import app.absentmotion.library.SavedPreset
+import app.absentmotion.library.animationPresetScene
+import app.absentmotion.library.insertAnimationPreset
+import app.absentmotion.platform.LocalContext
+import app.absentmotion.platform.Toast
+import app.absentmotion.ui.AppDialog
+import app.absentmotion.ui.home.DialogPill
+import app.absentmotion.ui.theme.Am
+import app.absentmotion.ui.theme.Presence
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+@Composable
+internal fun AnimationPresetDrawer(state: EditorState, onClose: () -> Unit) {
+    val context = LocalContext.current
+    val store = remember { AnimationPresetStore(context) }
+    val references = remember { PresetStore(context) }
+    val scope = rememberCoroutineScope()
+    var rev by remember { mutableIntStateOf(0) }
+    val animations by produceState<List<AnimationPreset>>(emptyList(), rev) {
+        value = withContext(Dispatchers.IO) { store.list() }
+    }
+    val saved by produceState<List<SavedPreset>>(emptyList(), rev) {
+        value = loadPresetList(references, context)
+    }
+    var naming by remember { mutableStateOf(false) }
+    var renaming by remember { mutableStateOf<AnimationPreset?>(null) }
+    var deleting by remember { mutableStateOf<AnimationPreset?>(null) }
+    var menuFor by remember { mutableStateOf<String?>(null) }
+    val selectedIds = if (MultiSelect.active) MultiSelect.ids else setOfNotNull(state.selectedId)
+    val selectedLayers = state.scene.layers.filter { it.id in selectedIds }
+    val savedText = stringResource(R.string.animation_preset_saved)
+    val appliedText = stringResource(R.string.animation_preset_applied)
+    val failedText = stringResource(R.string.preset_save_failed)
+
+    fun applyAnimation(preset: AnimationPreset) {
+        state.edit { it.insertAnimationPreset(preset, state.timeMs) }
+        Toast.makeText(context, appliedText, Toast.LENGTH_SHORT).show()
+        onClose()
+    }
+
+    Box(Modifier.fillMaxSize().background(Am.Scrim).clickable(onClick = onClose)) {
+        Column(
+            Modifier.align(Alignment.CenterEnd).fillMaxHeight().width(320.dp).background(Am.TopBar)
+                .clickable(enabled = false) {}.padding(16.dp),
+        ) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(R.string.animation_presets_title), Modifier.weight(1f),
+                    color = Am.OnDark, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 1,
+                )
+                Box(Modifier.size(40.dp).clickable(onClick = onClose), Alignment.Center) {
+                    Icon(ChromeIcons.Close, stringResource(R.string.action_close), Modifier.size(22.dp), tint = Am.OnDark)
+                }
+            }
+            Text(stringResource(R.string.animation_presets_hint), color = Am.OnDarkDim, fontSize = 13.sp, lineHeight = 18.sp)
+            Spacer(Modifier.height(12.dp))
+            Action(
+                stringResource(R.string.animation_preset_save_selection), Modifier.fillMaxWidth(),
+                primary = true, enabled = selectedLayers.isNotEmpty(),
+            ) { naming = true }
+            Spacer(Modifier.height(16.dp))
+            LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                if (animations.isEmpty()) item {
+                    Text(stringResource(R.string.animation_presets_empty), color = Am.OnDarkDim, fontSize = 14.sp, lineHeight = 20.sp)
+                }
+                items(animations, key = { it.id }) { preset ->
+                    Column(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Am.Button)
+                            .pointerInput(preset.id) {
+                                detectDragGesturesAfterLongPress(
+                                    onDragEnd = { applyAnimation(preset) },
+                                    onDragCancel = {},
+                                ) { change, _ -> change.consume() }
+                            }
+                            .clickable { applyAnimation(preset) }
+                            .padding(12.dp),
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                preset.title.ifBlank { stringResource(R.string.animation_preset_untitled) },
+                                Modifier.weight(1f), color = Am.OnDark, fontSize = 16.sp,
+                                fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            )
+                            Box(Modifier.size(36.dp).clickable { menuFor = preset.id }, Alignment.Center) {
+                                Icon(PanelIcons.More, stringResource(R.string.preset_more), Modifier.size(22.dp), tint = Am.OnDark)
+                                Presence(menuFor == preset.id) {
+                                    MenuPopup(DropOrRise, { menuFor = null }) {
+                                        MenuRow(stringResource(R.string.rename)) { menuFor = null; renaming = preset }
+                                        MenuRow(stringResource(R.string.delete)) { menuFor = null; deleting = preset }
+                                    }
+                                }
+                            }
+                        }
+                        Text(
+                            stringResource(R.string.animation_preset_meta, preset.layers.size, "%.1f".format(preset.durationMs / 1000f)),
+                            color = Am.OnDarkDim, fontSize = 12.sp,
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        MiniTimeline(preset)
+                    }
+                }
+                if (saved.isNotEmpty()) {
+                    item {
+                        Spacer(Modifier.height(8.dp))
+                        Text(stringResource(R.string.animation_presets_references), color = Am.OnDark, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                    }
+                    items(saved, key = { "ref-${it.id}" }) { preset ->
+                        Row(
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Am.Button)
+                                .clickable(enabled = state.selectedId != null) {
+                                    state.applyPreset(preset)
+                                    Toast.makeText(context, appliedText, Toast.LENGTH_SHORT).show()
+                                    onClose()
+                                }
+                                .padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(PanelIcons.Star, null, Modifier.size(20.dp), tint = Am.Accent)
+                            Spacer(Modifier.width(10.dp))
+                            Text(
+                                preset.title, Modifier.weight(1f), color = Am.OnDark, fontSize = 15.sp,
+                                maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if (naming) {
+        val fallback = selectedLayers.firstOrNull()?.label?.takeIf { it.isNotBlank() }
+            ?: stringResource(R.string.animation_preset_untitled)
+        RenamePresetDialog(fallback, onDone = { title ->
+            naming = false
+            val scene = animationPresetScene(state.scene, selectedLayers, title.ifBlank { fallback })
+            scope.launch {
+                val ok = scene != null && withContext(Dispatchers.IO) { runCatching { store.save(scene) }.isSuccess }
+                Toast.makeText(context, if (ok) savedText else failedText, Toast.LENGTH_SHORT).show()
+                rev++
+            }
+        }, onDismiss = { naming = false })
+    }
+    renaming?.let { preset ->
+        RenamePresetDialog(preset.title, onDone = { title ->
+            renaming = null
+            scope.launch {
+                withContext(Dispatchers.IO) { runCatching { store.rename(preset.id, title) } }
+                rev++
+            }
+        }, onDismiss = { renaming = null })
+    }
+    deleting?.let { preset ->
+        AppDialog(
+            onDismissRequest = { deleting = null },
+            title = { Text(stringResource(R.string.template_delete_preset)) },
+            confirmButton = {
+                DialogPill(stringResource(R.string.delete)) {
+                    deleting = null
+                    scope.launch {
+                        withContext(Dispatchers.IO) { runCatching { store.delete(preset.id) } }
+                        rev++
+                    }
+                }
+            },
+            dismissButton = { DialogPill(stringResource(R.string.cancel), primary = false, editor = true) { deleting = null } },
+            containerColor = Am.Field, titleContentColor = Am.OnDark,
+        )
+    }
+}
+
+@Composable
+private fun MiniTimeline(preset: AnimationPreset) {
+    val total = preset.durationMs.coerceAtLeast(1).toFloat()
+    val accent = Am.Accent
+    val track = Am.Field
+    Canvas(Modifier.fillMaxWidth().height((preset.layers.size.coerceAtMost(6) * 10).dp)) {
+        preset.layers.take(6).forEachIndexed { index, layer ->
+            val y = index * 10.dp.toPx()
+            drawRoundRect(track, Offset(0f, y), Size(size.width, 6.dp.toPx()), CornerRadius(3.dp.toPx()))
+            val left = layer.startTime / total * size.width
+            val width = ((layer.endTime - layer.startTime) / total * size.width).coerceAtLeast(6.dp.toPx())
+            drawRoundRect(accent, Offset(left, y), Size(width, 6.dp.toPx()), CornerRadius(3.dp.toPx()))
+        }
+    }
+}

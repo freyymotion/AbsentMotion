@@ -554,6 +554,8 @@ class EditorState(
 
     var assistantOpen by mutableStateOf(false)
 
+    var animationPresetsOpen by mutableStateOf(false)
+
     var beatMarkersOpen by mutableStateOf(false)
 
     var beatLinkOpen by mutableStateOf(false)

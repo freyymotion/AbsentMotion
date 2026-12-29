@@ -36,7 +36,10 @@ import app.absentmotion.assistant.AssistantRefused
 import app.absentmotion.assistant.AssistantSettings
 import app.absentmotion.assistant.GeminiClient
 import app.absentmotion.editor.EditorState
+import app.absentmotion.library.AnimationPresetStore
+import app.absentmotion.library.animationPresetScene
 import app.absentmotion.model.Scene
+import app.absentmotion.platform.Toast
 import app.absentmotion.platform.LocalContext
 import app.absentmotion.ui.theme.Am
 import kotlinx.coroutines.CancellationException
@@ -60,6 +63,7 @@ internal fun AssistantSheet(state: EditorState, onClose: () -> Unit) {
     var variants by remember { mutableStateOf<List<Pair<String, AssistantProposal>>>(emptyList()) }
     var selectedVariant by remember { mutableStateOf(0) }
     var error by remember { mutableStateOf<String?>(null) }
+    var namingPreset by remember { mutableStateOf(false) }
     val noKey = stringResource(R.string.assistant_error_no_key)
     val network = stringResource(R.string.assistant_error_network)
     val invalidKey = stringResource(R.string.assistant_error_invalid_key)
@@ -337,6 +341,11 @@ internal fun AssistantSheet(state: EditorState, onClose: () -> Unit) {
                     enabled = !busy && refineText.isNotBlank(),
                 ) { refine() }
                 Spacer(Modifier.height(10.dp))
+                Action(
+                    stringResource(R.string.animation_preset_save_proposal), Modifier.fillMaxWidth(),
+                    enabled = !busy,
+                ) { namingPreset = true }
+                Spacer(Modifier.height(10.dp))
                 Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) {
                     Action(stringResource(R.string.cancel), Modifier.weight(1f), enabled = !busy) {
                         proposal = null
@@ -351,6 +360,29 @@ internal fun AssistantSheet(state: EditorState, onClose: () -> Unit) {
                     }
                 }
                 Spacer(Modifier.height(10.dp))
+            }
+            if (namingPreset) {
+                val made = proposal
+                val fallback = lastRequest.take(40).ifBlank { stringResource(R.string.animation_preset_untitled) }
+                val savedText = stringResource(R.string.animation_preset_saved)
+                val failedText = stringResource(R.string.preset_save_failed)
+                RenamePresetDialog(fallback, onDone = { title ->
+                    namingPreset = false
+                    if (made != null) {
+                        val before = state.scene.layers.associateBy { it.id }
+                        val changed = made.scene.layers.filter { layer ->
+                            val old = before[layer.id]
+                            old == null || old.node != layer.node
+                        }
+                        val presetScene = animationPresetScene(made.scene, changed, title.ifBlank { fallback })
+                        scope.launch {
+                            val ok = presetScene != null && withContext(Dispatchers.IO) {
+                                runCatching { AnimationPresetStore(context).save(presetScene) }.isSuccess
+                            }
+                            Toast.makeText(context, if (ok) savedText else failedText, Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }, onDismiss = { namingPreset = false })
             }
             Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) {
                 Action(stringResource(R.string.cancel), Modifier.weight(1f), onClick = ::close)

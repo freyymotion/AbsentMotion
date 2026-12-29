@@ -24,6 +24,7 @@
         <exclude domain="sharedpref" path="export_history.xml" />
         <exclude domain="sharedpref" path="export_sizes.xml" />
         <exclude domain="sharedpref" path="assistant.xml" />
+        <exclude domain="file" path="animation-presets" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="root" path="cache" />
@@ -44,5 +45,6 @@
         <exclude domain="sharedpref" path="export_history.xml" />
         <exclude domain="sharedpref" path="export_sizes.xml" />
         <exclude domain="sharedpref" path="assistant.xml" />
+        <exclude domain="file" path="animation-presets" />
     </device-transfer>
 </data-extraction-rules>
