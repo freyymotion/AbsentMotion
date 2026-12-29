@@ -8726,5 +8726,6 @@
  "lite_full_text": "The Lite does the basics right here. The full FREY SOUND has fine mixing, real effects and 3D sound, and your markers travel with the audio.",
  "lite_send_full": "Send to FREY SOUND",
  "lite_selected_none": "Tap a clip",
- "lite_beats": "%1$d beat marker(s)"
+ "lite_beats": "%1$d beat marker(s)",
+ "lite_reference": "Reference"
 }
