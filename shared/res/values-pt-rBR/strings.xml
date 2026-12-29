@@ -3972,4 +3972,8 @@
     <string name="animation_preset_import_failed">Não consegui importar. Usa imagem, XML do Alight, .amproj ou arquivo de preset.</string>
     <string name="animation_preset_imported">Importei %1$d arquivo(s) pra gaveta</string>
     <string name="animation_preset_preview_loading">Renderizando preview…</string>
+    <string name="caption_karaoke">Karaokê (palavra a palavra)</string>
+    <string name="caption_karaoke_hint">Cada palavra aparece sozinha, no tempo da voz. Legendas SRT importadas ficam como frases.</string>
+    <string name="caption_review_title">Revisar legendas</string>
+    <string name="caption_review_hint">Edite o texto antes de aplicar. Deixe uma legenda vazia para pular.</string>
 </resources>
