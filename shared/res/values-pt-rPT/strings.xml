@@ -3972,6 +3972,10 @@
     <string name="animation_preset_import_failed">Não consegui importar. Usa imagem, XML do Alight, .amproj ou arquivo de preset.</string>
     <string name="animation_preset_imported">Importei %1$d arquivo(s) pra gaveta</string>
     <string name="animation_preset_preview_loading">Renderizando preview…</string>
+    <string name="beat_snap_insert">Encaixar no beat</string>
+    <string name="beat_snap_hint">%1$d marcadores de beat na timeline. O preset cai no mais próximo.</string>
+    <string name="beat_snap_none">Sem marcadores de beat ainda. Marca os beats numa camada de áudio primeiro.</string>
+    <string name="menu_snap_to_beat">Encaixar início no beat próximo</string>
     <string name="caption_karaoke">Karaoke (palavra a palavra)</string>
     <string name="caption_karaoke_hint">Cada palavra aparece sozinha, no tempo da voz. As legendas SRT importadas ficam como frases.</string>
     <string name="caption_review_title">Rever legendas</string>
