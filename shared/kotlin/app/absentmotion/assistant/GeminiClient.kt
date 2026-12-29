@@ -6,12 +6,12 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 
-enum class AssistantError { Network, InvalidKey, Quota, BadResponse, Refused }
+enum class AssistantError { Network, InvalidKey, Quota, BadResponse, Refused, ModelUnavailable, Server, InvalidRequest }
 
-class AssistantFailed(val error: AssistantError) : Exception(error.name)
+class AssistantFailed(val error: AssistantError, val detail: String = "") : Exception(error.name)
 
 object GeminiClient {
-    const val MODEL = "gemini-2.5-flash"
+    const val MODEL = "gemini-3.5-flash-lite"
 
     fun propose(apiKey: String, request: String, summary: JSONObject): String {
         val body = JSONObject()
@@ -22,7 +22,7 @@ object GeminiClient {
                     .put(JSONObject().put("text", "Pedido do usuário: $request"))
                     .put(JSONObject().put("text", "Resumo mínimo da camada selecionada: $summary")))))
             .put("generationConfig", JSONObject()
-                .put("temperature", 0.2)
+                .put("maxOutputTokens", 4096)
                 .put("responseMimeType", "application/json")
                 .put("responseSchema", schema()))
         val connection = try {
@@ -40,12 +40,8 @@ object GeminiClient {
             connection.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
             val code = connection.responseCode
             if (code !in 200..299) {
-                connection.errorStream?.use { it.readBytes() }
-                throw AssistantFailed(when (code) {
-                    400, 401, 403 -> AssistantError.InvalidKey
-                    429 -> AssistantError.Quota
-                    else -> AssistantError.BadResponse
-                })
+                val errorBody = connection.errorStream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }.orEmpty()
+                throw httpError(code, errorBody)
             }
             val text = connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
             return extract(text)
@@ -58,17 +54,44 @@ object GeminiClient {
         }
     }
 
+    internal fun httpError(code: Int, body: String): AssistantFailed {
+        val error = try { JSONObject(body).optJSONObject("error") } catch (e: Exception) { null }
+        val status = error?.optString("status").orEmpty()
+        val message = error?.optString("message").orEmpty()
+        val detail = listOf(code.toString(), status).filter { it.isNotBlank() }.joinToString(" ")
+        val kind = when {
+            code == 429 || status == "RESOURCE_EXHAUSTED" -> AssistantError.Quota
+            code == 404 || status == "NOT_FOUND" -> AssistantError.ModelUnavailable
+            code in listOf(500, 502, 503, 504) || status in listOf("INTERNAL", "UNAVAILABLE", "DEADLINE_EXCEEDED") -> AssistantError.Server
+            code == 401 || code == 403 || status in listOf("UNAUTHENTICATED", "PERMISSION_DENIED") -> AssistantError.InvalidKey
+            code == 400 && (message.contains("API key", ignoreCase = true) || message.contains("API_KEY")) -> AssistantError.InvalidKey
+            code == 400 || status == "INVALID_ARGUMENT" -> AssistantError.InvalidRequest
+            else -> AssistantError.BadResponse
+        }
+        return AssistantFailed(kind, detail)
+    }
+
     internal fun extract(response: String): String {
         val root = try {
             JSONObject(response)
         } catch (e: Exception) {
             throw AssistantFailed(AssistantError.BadResponse)
         }
+        if (root.optJSONObject("promptFeedback")?.optString("blockReason").orEmpty().isNotBlank()) {
+            throw AssistantFailed(AssistantError.Refused)
+        }
         val candidate = root.optJSONArray("candidates")?.optJSONObject(0)
             ?: throw AssistantFailed(AssistantError.Refused)
+        when (candidate.optString("finishReason")) {
+            "SAFETY", "RECITATION", "BLOCKLIST", "PROHIBITED_CONTENT", "SPII" -> throw AssistantFailed(AssistantError.Refused)
+            "MAX_TOKENS" -> throw AssistantFailed(AssistantError.BadResponse, "MAX_TOKENS")
+        }
         val parts = candidate.optJSONObject("content")?.optJSONArray("parts")
             ?: throw AssistantFailed(AssistantError.BadResponse)
-        val text = (0 until parts.length()).joinToString("") { parts.optJSONObject(it)?.optString("text").orEmpty() }
+        val text = (0 until parts.length()).joinToString("") { index ->
+            val part = parts.optJSONObject(index)
+            if (part == null || part.optBoolean("thought")) "" else part.optString("text")
+        }
         if (text.isBlank()) throw AssistantFailed(AssistantError.BadResponse)
         return text
     }
@@ -103,9 +126,10 @@ object GeminiClient {
                 .put("motionId", JSONObject().put("type", "STRING").put("nullable", true))
                 .put("ms", JSONObject().put("type", "INTEGER")))
             .put("required", JSONArray(listOf("type")))
+            .put("propertyOrdering", JSONArray(listOf("type", "text", "color", "size", "x", "y", "opacity", "durationMs", "slot", "motionId", "ms")))
         return JSONObject()
             .put("type", "OBJECT")
-            .put("properties", JSONObject().put("actions", JSONObject().put("type", "ARRAY").put("items", item)))
+            .put("properties", JSONObject().put("actions", JSONObject().put("type", "ARRAY").put("items", item).put("maxItems", 8)))
             .put("required", JSONArray(listOf("actions")))
     }
 }

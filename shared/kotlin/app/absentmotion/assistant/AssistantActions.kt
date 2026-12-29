@@ -93,11 +93,11 @@ object AssistantActions {
     fun parse(raw: String, scene: Scene, layer: Layer, projectDurationMs: Int): List<AssistantAction> {
         if (layer.kind != "text") throw AssistantRefused(AssistantRefusal.NotText)
         val root = try {
-            JSONObject(raw)
+            JSONObject(cleanJson(raw))
         } catch (e: Exception) {
             throw AssistantRefused(AssistantRefusal.BadValue, "json")
         }
-        if (root.keys().asSequence().any { it != "actions" }) throw AssistantRefused(AssistantRefusal.BadValue, "root")
+        if (root.keys().asSequence().any { it != "actions" && !root.isNull(it) }) throw AssistantRefused(AssistantRefusal.BadValue, "root")
         val array = root.optJSONArray("actions") ?: throw AssistantRefused(AssistantRefusal.BadValue, "actions")
         if (array.length() == 0) throw AssistantRefused(AssistantRefusal.Empty)
         if (array.length() > 8) throw AssistantRefused(AssistantRefusal.OutOfRange, "actions")
@@ -217,12 +217,24 @@ object AssistantActions {
     }
 
     private fun keys(item: JSONObject, allowed: Set<String>) {
-        if (item.keys().asSequence().any { it !in allowed }) throw AssistantRefused(AssistantRefusal.BadValue, item.optString("type"))
+        if (item.keys().asSequence().any { it !in allowed && !item.isNull(it) }) throw AssistantRefused(AssistantRefusal.BadValue, item.optString("type"))
+    }
+
+    internal fun cleanJson(raw: String): String {
+        var text = raw.trim()
+        if (text.startsWith("```")) {
+            text = text.removePrefix("```json").removePrefix("```JSON").removePrefix("```").trim()
+            if (text.endsWith("```")) text = text.dropLast(3).trim()
+        }
+        val start = text.indexOf('{')
+        val end = text.lastIndexOf('}')
+        return if (start >= 0 && end > start) text.substring(start, end + 1) else text
     }
 
     private fun number(item: JSONObject, name: String): Double {
         if (!item.has(name) || item.isNull(name)) throw AssistantRefused(AssistantRefusal.BadValue, name)
-        val value = item.optDouble(name, Double.NaN)
+        val value = item.optDouble(name, Double.NaN).takeIf { it.isFinite() }
+            ?: item.optString(name).toDoubleOrNull() ?: Double.NaN
         if (!value.isFinite()) throw AssistantRefused(AssistantRefusal.BadValue, name)
         return value
     }

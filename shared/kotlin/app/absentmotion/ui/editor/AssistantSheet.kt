@@ -59,6 +59,9 @@ internal fun AssistantSheet(state: EditorState, layer: Layer, onClose: () -> Uni
     val quota = stringResource(R.string.assistant_error_quota)
     val badResponse = stringResource(R.string.assistant_error_bad_response)
     val refusedAnswer = stringResource(R.string.assistant_error_refused)
+    val modelUnavailable = stringResource(R.string.assistant_error_model_unavailable)
+    val server = stringResource(R.string.assistant_error_server)
+    val invalidRequest = stringResource(R.string.assistant_error_invalid_request)
     val refusedEmpty = stringResource(R.string.assistant_refused_empty)
     val refusedUnknown = stringResource(R.string.assistant_refused_unknown)
     val refusedDuplicate = stringResource(R.string.assistant_refused_duplicate)
@@ -118,6 +121,9 @@ internal fun AssistantSheet(state: EditorState, layer: Layer, onClose: () -> Uni
                     AssistantError.Quota -> quota
                     AssistantError.BadResponse -> badResponse
                     AssistantError.Refused -> refusedAnswer
+                    AssistantError.ModelUnavailable -> modelUnavailable.format(e.detail)
+                    AssistantError.Server -> server.format(e.detail)
+                    AssistantError.InvalidRequest -> invalidRequest.format(e.detail)
                 }
             } catch (e: AssistantRefused) {
                 error = when (e.refusal) {
