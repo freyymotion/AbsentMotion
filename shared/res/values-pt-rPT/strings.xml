@@ -4012,4 +4012,10 @@
     <string name="sfx_imported">Importei %1$d som(ns) pra gaveta</string>
     <string name="sfx_import_failed">Não consegui importar. Usa arquivos de áudio do celular.</string>
     <string name="sfx_inserted">Som inserido</string>
+    <string name="frey_sound_edit">Editar no FREY SOUND</string>
+    <string name="frey_sound_export_markers">Exportar marcações pro FREY SOUND</string>
+    <string name="frey_sound_import_markers">Importar marcações do FREY SOUND</string>
+    <string name="frey_sound_markers_exported">Marcações exportadas pro FREY SOUND</string>
+    <string name="frey_sound_markers_imported">%1$d marcação(ões) importada(s)</string>
+    <string name="frey_sound_bridge_failed">Não consegui usar o arquivo da ponte FREY SOUND.</string>
 </resources>
