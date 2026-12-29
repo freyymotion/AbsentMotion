@@ -474,18 +474,18 @@
     },
     {
       "id": "ai.captions_srt",
-      "name": "Import SRT in the Auto Captions sheet",
+      "name": "Import SRT in the Auto Captions sheet, review before applying",
       "where": "CaptionsSheet.kt, ai/Captions.kt",
       "android": "untested",
       "macos": "untested",
       "windows": "untested",
       "linux": "untested",
       "ios": "untested",
-      "note": "plain Kotlin parsing; the file comes from the system picker (Android) or the file dialog (desktop)"
+      "note": "plain Kotlin parsing; the file comes from the system picker (Android) or the file dialog (desktop); cues are reviewed and edited before applying, and stay phrases in karaoke mode because SRT has no word timings"
     },
     {
       "id": "ai.captions",
-      "name": "Auto captions (Whisper)",
+      "name": "Auto captions (Whisper, karaoke word by word, review before applying)",
       "where": "CaptionsSheet.kt, ai/Captions.kt",
       "android": "works",
       "macos": "works",
