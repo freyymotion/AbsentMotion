@@ -181,6 +181,9 @@ fun EditorTopBar(state: EditorState, onExit: () -> Unit, modifier: Modifier = Mo
         }
         if (layer == null) {
             ToolBadges()
+            if (PlatformFeatures.assistant) TopButton(ChromeIcons.Sparkles, stringResource(R.string.assistant_title), color, cell.enterFade()) {
+                act { state.playing = false; state.assistantOpen = true }
+            }
             TopButton(ChromeIcons.Gear, stringResource(R.string.topbar_project_settings), color, cell.enterFade().tutorialTarget("gear")) { act { settingsOpen = true } }
             val exportLabel = stringResource(if (state.inGroup) R.string.export_group else R.string.topbar_export_share)
             val export = {
@@ -206,6 +209,9 @@ fun EditorTopBar(state: EditorState, onExit: () -> Unit, modifier: Modifier = Mo
                 } else BarButton(ChromeIcons.Share, exportLabel, cell.then(exportTarget), onClick = export)
             }
         } else if (!inPanel) {
+            if (PlatformFeatures.assistant) TopButton(ChromeIcons.Sparkles, stringResource(R.string.assistant_title), color, cell.enterFade()) {
+                act { state.playing = false; state.assistantOpen = true }
+            }
             Spacer(Modifier.width(5.dp))
             val parentLabel = stringResource(R.string.structure_link_parent)
             Box(cell.enterFade(), contentAlignment = Alignment.Center) {

@@ -14,13 +14,23 @@ object GeminiClient {
     const val MODEL = "gemini-3.5-flash-lite"
 
     fun propose(apiKey: String, request: String, summary: JSONObject): String {
+        return try {
+            once(apiKey, request, summary)
+        } catch (e: AssistantFailed) {
+            if (e.error != AssistantError.Server) throw e
+            Thread.sleep(1500)
+            once(apiKey, request, summary)
+        }
+    }
+
+    private fun once(apiKey: String, request: String, summary: JSONObject): String {
         val body = JSONObject()
             .put("systemInstruction", JSONObject().put("parts", JSONArray().put(JSONObject().put("text", systemPrompt()))))
             .put("contents", JSONArray().put(JSONObject()
                 .put("role", "user")
                 .put("parts", JSONArray()
                     .put(JSONObject().put("text", "Pedido do usuário: $request"))
-                    .put(JSONObject().put("text", "Resumo mínimo da camada selecionada: $summary")))))
+                    .put(JSONObject().put("text", "Resumo da cena: $summary")))))
             .put("generationConfig", JSONObject()
                 .put("maxOutputTokens", 4096)
                 .put("responseMimeType", "application/json")
@@ -97,39 +107,77 @@ object GeminiClient {
     }
 
     private fun systemPrompt(): String = """
-        Você é o assistente de edição do Frey Motion. Responda só com JSON no schema, sem texto fora dele.
-        Proponha apenas ações da lista permitida, só na camada de texto selecionada descrita no resumo.
-        Ações: set_text {text}; set_color {color em #RRGGBB}; set_text_size {size};
-        set_position {x, y}; set_opacity {opacity de 0 a 1}; set_duration {durationMs};
-        set_motion {slot in ou out, motionId de motionPresets ou null para remover, ms}.
-        Não invente ação, camada, preset nem campo. Se o pedido não couber nas ações, devolva a ação mais próxima que caiba.
-        Propriedade listada em animatedProperties está animada: mudar o valor cria keyframe no playheadMs.
-        Posição usa canvas.width, canvas.height e canvas.coordinates do resumo: origem no canto
-        superior esquerdo, x para a direita, y para baixo, unidade em pixels do canvas.
-        Duração e tempos em milissegundos.
+        Você é o assistente criador de motion do Frey Motion. Responda só com JSON no schema, sem texto fora dele.
+        Você cria e edita cenas com texto e formas simples, do seu conhecimento, sem ver imagem nenhuma.
+        Ações permitidas, no máximo ${AssistantActions.MAX_ACTIONS} no total e ${AssistantActions.MAX_CREATED} camadas criadas:
+        create_text {name, text, color #RRGGBB, size, x, y, rotation, opacity, startMs, durationMs,
+          motionIn, motionInMs, motionOut, motionOutMs, motionLoop, motionLoopMs};
+        create_shape {name, shape de shapes, width, height, color, x, y, rotation, opacity,
+          startMs, durationMs, motionIn, motionInMs, motionOut, motionOutMs, motionLoop, motionLoopMs};
+        set_text {layerId, text}; set_color {layerId, color}; set_text_size {layerId, size};
+        set_size {layerId, width, height}; set_position {layerId, x, y}; set_rotation {layerId, rotation};
+        set_opacity {layerId, opacity}; set_timing {layerId, startMs, durationMs};
+        set_motion {layerId, slot in/out/loop, motionId de motionPresets ou loopPresets, ou null para remover, ms}.
+        Editar só camada de texto ou forma que esteja em layers, usando o id dela. Não apague camada.
+        Não invente ação, camada, forma, preset nem campo. Se o pedido não couber, faça a cena mais próxima que caiba.
+        Marca conhecida: monte a palavra com as cores e formas simples da marca, sem fingir logo oficial.
+        Direção de motion: uma ideia e um herói visual por cena; tipografia como personagem;
+        hierarquia forte com apoio menor; paleta definida uma vez, um acento dominante e o resto neutro;
+        elementos entram em sequência com stagger curto, pouso limpo e leitura parada depois;
+        cena mediana de 1 a 1,5 segundo por batida, entrada rápida e saída curta;
+        centro é o palco, com respiro e margem segura; grande só de passagem, pouso em tamanho legível;
+        repetição cria sistema: mesmo ritmo de entrada e mesma linguagem nas camadas;
+        enfeite repetido igual em tudo não conta; cada camada tem função na leitura.
+        Posição usa canvas.width, canvas.height e canvas.coordinates: origem no canto superior
+        esquerdo, x para a direita, y para baixo, pixels do canvas; x,y é o centro da camada.
+        Tempos em milissegundos. Propriedade em animatedProperties está animada: mudar cria keyframe no playheadMs.
     """.trimIndent()
 
     private fun schema(): JSONObject {
         fun stringEnum(values: List<String>) = JSONObject().put("type", "STRING").put("enum", JSONArray(values))
+        fun str() = JSONObject().put("type", "STRING")
+        fun num() = JSONObject().put("type", "NUMBER")
+        fun int() = JSONObject().put("type", "INTEGER")
+        val fields = listOf(
+            "type", "layerId", "name", "text", "shape", "color", "size", "width", "height",
+            "x", "y", "rotation", "opacity", "startMs", "durationMs", "slot", "motionId", "ms",
+            "motionIn", "motionInMs", "motionOut", "motionOutMs", "motionLoop", "motionLoopMs",
+        )
         val item = JSONObject()
             .put("type", "OBJECT")
             .put("properties", JSONObject()
                 .put("type", stringEnum(AssistantActions.types))
-                .put("text", JSONObject().put("type", "STRING"))
-                .put("color", JSONObject().put("type", "STRING"))
-                .put("size", JSONObject().put("type", "NUMBER"))
-                .put("x", JSONObject().put("type", "NUMBER"))
-                .put("y", JSONObject().put("type", "NUMBER"))
-                .put("opacity", JSONObject().put("type", "NUMBER"))
-                .put("durationMs", JSONObject().put("type", "INTEGER"))
-                .put("slot", stringEnum(listOf("in", "out")))
+                .put("layerId", int())
+                .put("name", str())
+                .put("text", str())
+                .put("shape", stringEnum(AssistantActions.shapes))
+                .put("color", str())
+                .put("size", num())
+                .put("width", num())
+                .put("height", num())
+                .put("x", num())
+                .put("y", num())
+                .put("rotation", num())
+                .put("opacity", num())
+                .put("startMs", int())
+                .put("durationMs", int())
+                .put("slot", stringEnum(listOf("in", "out", "loop")))
                 .put("motionId", JSONObject().put("type", "STRING").put("nullable", true))
-                .put("ms", JSONObject().put("type", "INTEGER")))
+                .put("ms", int())
+                .put("motionIn", str())
+                .put("motionInMs", int())
+                .put("motionOut", str())
+                .put("motionOutMs", int())
+                .put("motionLoop", str())
+                .put("motionLoopMs", int()))
             .put("required", JSONArray(listOf("type")))
-            .put("propertyOrdering", JSONArray(listOf("type", "text", "color", "size", "x", "y", "opacity", "durationMs", "slot", "motionId", "ms")))
+            .put("propertyOrdering", JSONArray(fields))
         return JSONObject()
             .put("type", "OBJECT")
-            .put("properties", JSONObject().put("actions", JSONObject().put("type", "ARRAY").put("items", item).put("maxItems", 8)))
+            .put("properties", JSONObject().put(
+                "actions",
+                JSONObject().put("type", "ARRAY").put("items", item).put("maxItems", AssistantActions.MAX_ACTIONS),
+            ))
             .put("required", JSONArray(listOf("actions")))
     }
 }

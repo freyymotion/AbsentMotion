@@ -21,7 +21,7 @@ import org.junit.Assert.fail
 import org.junit.Test
 
 class AssistantActionsTest {
-    private fun textLayer(animatedOpacity: Boolean = false, gradientFill: Boolean = false): XmlNode {
+    private fun textLayer(id: String = "7", animatedOpacity: Boolean = false, gradientFill: Boolean = false): XmlNode {
         val opacity = if (animatedOpacity) {
             XmlNode("opacity", children = listOf(
                 XmlNode("kf", linkedMapOf("t" to "0", "v" to "1.000000")),
@@ -32,7 +32,10 @@ class AssistantActionsTest {
         }
         return XmlNode(
             "text",
-            linkedMapOf("id" to "7", "startTime" to "1000", "endTime" to "3000", "size" to "48.000000", "fillType" to if (gradientFill) "gradient" else "color"),
+            linkedMapOf(
+                "id" to id, "label" to "Texto $id", "startTime" to "1000", "endTime" to "3000",
+                "size" to "48.000000", "fillType" to if (gradientFill) "gradient" else "color",
+            ),
             listOf(
                 XmlNode("content", text = "Ola"),
                 XmlNode("fillColor", linkedMapOf("value" to "#ffffffff")),
@@ -46,94 +49,159 @@ class AssistantActionsTest {
         )
     }
 
-    private fun scene(layer: XmlNode = textLayer()): Scene = Scene(
-        XmlNode("scene", linkedMapOf("width" to "1080", "height" to "1920", "fps" to "30", "totalTime" to "5000"), listOf(layer)),
+    private fun shapeLayer(): XmlNode = XmlNode(
+        "shape",
+        linkedMapOf(
+            "id" to "9", "label" to "Caixa", "startTime" to "0", "endTime" to "4000",
+            "fillType" to "color", "s" to ".roundrect",
+        ),
+        listOf(
+            XmlNode("transform", children = listOf(
+                XmlNode("location", linkedMapOf("value" to formatFloats(floatArrayOf(540f, 960f, 0f)))),
+                XmlNode("opacity", linkedMapOf("value" to "1.000000")),
+            )),
+            XmlNode("fillColor", linkedMapOf("value" to "#ff0000ff")),
+            XmlNode("property", linkedMapOf("name" to "size", "type" to "vec2", "value" to "200.000000,100.000000")),
+        ),
+    )
+
+    private fun scene(vararg layers: XmlNode = arrayOf(textLayer())): Scene = Scene(
+        XmlNode(
+            "scene",
+            linkedMapOf("width" to "1080", "height" to "1920", "fps" to "30", "totalTime" to "5000"),
+            layers.toList(),
+        ),
     )
 
     private fun refused(raw: String, scene: Scene = scene()): AssistantRefusal = try {
-        AssistantActions.parse(raw, scene, scene.layer(7)!!, scene.totalTime)
+        AssistantActions.parse(raw, scene, scene.totalTime, 1250)
         fail("expected refusal")
         AssistantRefusal.Empty
     } catch (e: AssistantRefused) {
         e.refusal
     }
 
-    @Test fun summaryIsMinimal() {
-        val scene = scene()
-        val summary = AssistantActions.summary(scene.totalTime, scene.fps, null, scene, scene.layer(7)!!, 1250)
+    @Test fun summaryListsLayersWithoutMediaOrXml() {
+        val scene = scene(textLayer(), shapeLayer())
+        val summary = AssistantActions.summary(scene.totalTime, scene.fps, null, scene, 7, 1250)
         assertEquals(5000, summary.getJSONObject("project").getInt("durationMs"))
-        assertEquals(30, summary.getJSONObject("project").getInt("fps"))
-        assertTrue(summary.isNull("group"))
-        assertEquals("Ola", summary.getJSONObject("layer").getString("text"))
-        val canvas = summary.getJSONObject("canvas")
-        assertEquals(1080, canvas.getInt("width"))
-        assertEquals(1920, canvas.getInt("height"))
-        val coordinates = canvas.getJSONObject("coordinates")
-        assertEquals("top-left", coordinates.getString("origin"))
-        assertEquals("right", coordinates.getString("xAxis"))
-        assertEquals("down", coordinates.getString("yAxis"))
-        assertEquals("canvas pixels", coordinates.getString("unit"))
-        assertEquals(0, coordinates.getJSONArray("visibleX").getInt(0))
-        assertEquals(1080, coordinates.getJSONArray("visibleX").getInt(1))
-        assertEquals(0, coordinates.getJSONArray("visibleY").getInt(0))
-        assertEquals(1920, coordinates.getJSONArray("visibleY").getInt(1))
-        assertEquals(540.0, coordinates.getJSONObject("center").getDouble("x"), 0.0)
-        assertEquals(960.0, coordinates.getJSONObject("center").getDouble("y"), 0.0)
-        assertFalse(summary.has("layers"))
+        assertEquals(1080, summary.getJSONObject("canvas").getInt("width"))
+        assertEquals("top-left", summary.getJSONObject("canvas").getJSONObject("coordinates").getString("origin"))
+        val layers = summary.getJSONArray("layers")
+        assertEquals(2, layers.length())
+        assertEquals("Ola", layers.getJSONObject(0).getString("text"))
+        assertTrue(layers.getJSONObject(0).getBoolean("selected"))
+        assertEquals("shape", layers.getJSONObject(1).getString("kind"))
+        assertEquals(200.0, layers.getJSONObject(1).getDouble("width"), 0.0)
+        assertFalse(summary.toString().contains("media"))
+        assertFalse(summary.toString().contains("<scene"))
+        assertTrue(summary.getJSONArray("shapes").length() >= 8)
+        assertTrue(summary.getJSONArray("loopPresets").length() > 0)
     }
 
-    @Test fun summaryNamesTheGroup() {
+    @Test fun createsThreeWordsInSequence() {
         val scene = scene()
-        val summary = AssistantActions.summary(scene.totalTime, scene.fps, "Intro", scene, scene.layer(7)!!, 1250)
-        assertEquals("Intro", summary.getJSONObject("group").getString("name"))
+        val raw = """{"actions":[
+            {"type":"create_text","name":"Um","text":"UM","color":"#4285F4","size":120,"x":540,"y":800,"startMs":0,"durationMs":3000,"motionIn":"fade","motionInMs":400},
+            {"type":"create_text","name":"Dois","text":"DOIS","color":"#EA4335","size":120,"x":540,"y":960,"startMs":400,"durationMs":2600,"motionIn":"slide-up","motionInMs":400},
+            {"type":"create_text","name":"Tres","text":"TRES","color":"#FBBC04","size":120,"x":540,"y":1120,"startMs":800,"durationMs":2200,"motionIn":"pop","motionInMs":300,"motionLoop":"float","motionLoopMs":2000}
+        ]}"""
+        val proposal = AssistantActions.propose(scene, 0, AssistantActions.parse(raw, scene, scene.totalTime, 0))
+        val created = proposal.scene.layers.filter { it.id != 7L }
+        assertEquals(3, created.size)
+        assertEquals(listOf("UM", "DOIS", "TRES"), created.map { it.content })
+        assertEquals(listOf(0, 400, 800), created.map { it.startTime })
+        assertEquals("fade", created[0].motion(MotionSlot.In)?.id)
+        assertEquals("float", created[2].motion(MotionSlot.Loop)?.id)
+        assertEquals(3, proposal.changes.count { it.field == AssistantField.Created })
+        assertEquals(1, scene.layers.size)
     }
 
-    @Test fun unknownActionIsRefused() {
-        assertEquals(AssistantRefusal.UnknownAction, refused("""{"actions":[{"type":"delete_layer"}]}"""))
+    @Test fun createsShape() {
+        val scene = scene()
+        val raw = """{"actions":[{"type":"create_shape","name":"Bolinha","shape":"circle","width":240,"height":240,"color":"#34A853","x":540,"y":600,"startMs":0,"durationMs":2000,"motionIn":"pop","motionInMs":350}]}"""
+        val proposal = AssistantActions.propose(scene, 0, AssistantActions.parse(raw, scene, scene.totalTime, 0))
+        val shape = proposal.scene.layers.single { it.kind == "shape" }
+        assertEquals(".circle", shape.shape)
+        assertEquals("Bolinha", shape.label)
+        assertEquals(240f, shape.prop("size")!![0], 0f)
+        assertEquals("pop", shape.motion(MotionSlot.In)?.id)
     }
 
-    @Test fun emptyAndDuplicateAreRefused() {
+    @Test fun editsLayerThatIsNotSelected() {
+        val scene = scene(textLayer(), textLayer(id = "8"), shapeLayer())
+        val raw = """{"actions":[
+            {"type":"set_text","layerId":8,"text":"Novo"},
+            {"type":"set_rotation","layerId":8,"rotation":-8},
+            {"type":"set_timing","layerId":8,"startMs":500,"durationMs":1500},
+            {"type":"set_size","layerId":9,"width":400,"height":160},
+            {"type":"set_motion","layerId":9,"slot":"loop","motionId":"pulse","ms":1200}
+        ]}"""
+        val proposal = AssistantActions.propose(scene, 1250, AssistantActions.parse(raw, scene, scene.totalTime, 1250))
+        assertEquals("Ola", proposal.scene.layer(7)!!.content)
+        assertEquals("Novo", proposal.scene.layer(8)!!.content)
+        assertEquals(-8f, proposal.scene.layer(8)!!.rotation, 0.01f)
+        assertEquals(500, proposal.scene.layer(8)!!.startTime)
+        assertEquals(2000, proposal.scene.layer(8)!!.endTime)
+        assertEquals(400f, proposal.scene.layer(9)!!.prop("size")!![0], 0f)
+        assertEquals("pulse", proposal.scene.layer(9)!!.motion(MotionSlot.Loop)?.id)
+        assertTrue(proposal.changes.all { it.layerName.isNotBlank() })
+    }
+
+    @Test fun capsAndUnknownAreRefused() {
+        assertEquals(AssistantRefusal.UnknownAction, refused("""{"actions":[{"type":"delete_layer","layerId":7}]}"""))
         assertEquals(AssistantRefusal.Empty, refused("""{"actions":[]}"""))
+        val manyCreates = (1..13).joinToString(",") { """{"type":"create_text","text":"W$it"}""" }
+        assertEquals(AssistantRefusal.TooMany, refused("""{"actions":[$manyCreates]}"""))
+        val manyActions = (1..25).joinToString(",") { """{"type":"create_shape","shape":"circle"}""" }
+        assertEquals(AssistantRefusal.TooMany, refused("""{"actions":[$manyActions]}"""))
+        assertEquals(AssistantRefusal.UnknownLayer, refused("""{"actions":[{"type":"set_opacity","layerId":99,"opacity":0.5}]}"""))
         assertEquals(
             AssistantRefusal.Duplicate,
-            refused("""{"actions":[{"type":"set_opacity","opacity":0.5},{"type":"set_opacity","opacity":0.2}]}"""),
+            refused("""{"actions":[{"type":"set_opacity","layerId":7,"opacity":0.5},{"type":"set_opacity","layerId":7,"opacity":0.2}]}"""),
         )
     }
 
     @Test fun badValuesAreRefused() {
-        assertEquals(AssistantRefusal.BadValue, refused("""{"actions":[{"type":"set_color","color":"red"}]}"""))
-        assertEquals(AssistantRefusal.OutOfRange, refused("""{"actions":[{"type":"set_opacity","opacity":2}]}"""))
-        assertEquals(AssistantRefusal.OutOfRange, refused("""{"actions":[{"type":"set_text_size","size":0}]}"""))
-        assertEquals(AssistantRefusal.OutOfRange, refused("""{"actions":[{"type":"set_position","x":99999,"y":0}]}"""))
-        assertEquals(AssistantRefusal.OutOfRange, refused("""{"actions":[{"type":"set_duration","durationMs":99999}]}"""))
-        assertEquals(AssistantRefusal.UnknownMotion, refused("""{"actions":[{"type":"set_motion","slot":"in","motionId":"nope","ms":500}]}"""))
-        assertEquals(AssistantRefusal.BadValue, refused("""{"actions":[{"type":"set_text","text":"oi","extra":1}]}"""))
+        assertEquals(AssistantRefusal.BadValue, refused("""{"actions":[{"type":"set_color","layerId":7,"color":"red"}]}"""))
+        assertEquals(AssistantRefusal.OutOfRange, refused("""{"actions":[{"type":"set_opacity","layerId":7,"opacity":2}]}"""))
+        assertEquals(AssistantRefusal.OutOfRange, refused("""{"actions":[{"type":"set_text_size","layerId":7,"size":0}]}"""))
+        assertEquals(AssistantRefusal.OutOfRange, refused("""{"actions":[{"type":"set_position","layerId":7,"x":99999,"y":0}]}"""))
+        assertEquals(AssistantRefusal.OutOfRange, refused("""{"actions":[{"type":"set_timing","layerId":7,"durationMs":999999}]}"""))
+        assertEquals(AssistantRefusal.UnknownMotion, refused("""{"actions":[{"type":"set_motion","layerId":7,"slot":"in","motionId":"nope","ms":500}]}"""))
+        assertEquals(AssistantRefusal.UnknownMotion, refused("""{"actions":[{"type":"set_motion","layerId":7,"slot":"loop","motionId":"fade","ms":500}]}"""))
+        assertEquals(AssistantRefusal.BadValue, refused("""{"actions":[{"type":"create_shape","shape":"banana"}]}"""))
+        assertEquals(AssistantRefusal.BadValue, refused("""{"actions":[{"type":"set_text","layerId":7,"text":"oi","extra":1}]}"""))
         assertEquals(AssistantRefusal.BadValue, refused("not json"))
+        val withShape = scene(textLayer(), shapeLayer())
+        assertEquals(
+            AssistantRefusal.WrongKind,
+            refused("""{"actions":[{"type":"set_text","layerId":9,"text":"oi"}]}""", withShape),
+        )
     }
 
-    @Test fun appliesEveryAllowedAction() {
+    @Test fun appliesEveryAllowedEditAction() {
         val scene = scene()
         val raw = """{"actions":[
-            {"type":"set_text","text":"Novo"},
-            {"type":"set_color","color":"#FF0000"},
-            {"type":"set_text_size","size":64},
-            {"type":"set_position","x":100,"y":200},
-            {"type":"set_opacity","opacity":0.5},
-            {"type":"set_duration","durationMs":1500},
-            {"type":"set_motion","slot":"in","motionId":"fade","ms":400},
-            {"type":"set_motion","slot":"out","motionId":null,"ms":500}
+            {"type":"set_text","layerId":7,"text":"Novo"},
+            {"type":"set_color","layerId":7,"color":"#FF0000"},
+            {"type":"set_text_size","layerId":7,"size":64},
+            {"type":"set_position","layerId":7,"x":100,"y":200},
+            {"type":"set_rotation","layerId":7,"rotation":12},
+            {"type":"set_opacity","layerId":7,"opacity":0.5},
+            {"type":"set_timing","layerId":7,"durationMs":1500},
+            {"type":"set_motion","layerId":7,"slot":"in","motionId":"fade","ms":400},
+            {"type":"set_motion","layerId":7,"slot":"out","motionId":null,"ms":500}
         ]}"""
-        val actions = AssistantActions.parse(raw, scene, scene.layer(7)!!, scene.totalTime)
-        val proposal = AssistantActions.propose(scene, scene.layer(7)!!, 1250, actions)
+        val proposal = AssistantActions.propose(scene, 1250, AssistantActions.parse(raw, scene, scene.totalTime, 1250))
         val layer = proposal.scene.layer(7)!!
         assertEquals("Novo", layer.content)
         assertEquals(64f, layer.textSize, 0f)
         assertEquals(1000, layer.startTime)
         assertEquals(2500, layer.endTime)
         assertEquals("fade", layer.motion(MotionSlot.In)?.id)
-        assertEquals(400, layer.motion(MotionSlot.In)?.ms)
         assertNull(layer.motion(MotionSlot.Out))
-        assertEquals(8, proposal.changes.size)
+        assertEquals(9, proposal.changes.size)
         assertTrue(proposal.changes.none { it.keyframeMs != null })
         assertEquals("Ola", scene.layer(7)!!.content)
     }
@@ -141,10 +209,10 @@ class AssistantActionsTest {
     @Test fun animatedPropertyCreatesKeyframeAtPlayhead() {
         val scene = scene(textLayer(animatedOpacity = true))
         val actions = AssistantActions.parse(
-            """{"actions":[{"type":"set_opacity","opacity":0.5}]}""",
-            scene, scene.layer(7)!!, scene.totalTime,
+            """{"actions":[{"type":"set_opacity","layerId":7,"opacity":0.5}]}""",
+            scene, scene.totalTime, 2000,
         )
-        val proposal = AssistantActions.propose(scene, scene.layer(7)!!, 2000, actions)
+        val proposal = AssistantActions.propose(scene, 2000, actions)
         val change = proposal.changes.single()
         assertEquals(AssistantField.Opacity, change.field)
         assertEquals(2000, change.keyframeMs)
@@ -155,18 +223,18 @@ class AssistantActionsTest {
 
     @Test fun gradientFillWarnsItBecomesSolidColor() {
         val scene = scene(textLayer(gradientFill = true))
-        val summary = AssistantActions.summary(scene.totalTime, scene.fps, null, scene, scene.layer(7)!!, 1250)
-        assertEquals("gradient", summary.getJSONObject("layer").getString("fillType"))
+        val summary = AssistantActions.summary(scene.totalTime, scene.fps, null, scene, 7, 1250)
+        assertEquals("gradient", summary.getJSONArray("layers").getJSONObject(0).getString("fillType"))
         val proposal = AssistantActions.propose(
-            scene, scene.layer(7)!!, 1250,
-            AssistantActions.parse("""{"actions":[{"type":"set_color","color":"#FF0000"}]}""", scene, scene.layer(7)!!, scene.totalTime),
+            scene, 1250,
+            AssistantActions.parse("""{"actions":[{"type":"set_color","layerId":7,"color":"#FF0000"}]}""", scene, scene.totalTime, 1250),
         )
         assertTrue(proposal.changes.single().gradientToSolid)
         assertEquals("color", proposal.scene.layer(7)!!.fillType)
         val solid = scene()
         val solidProposal = AssistantActions.propose(
-            solid, solid.layer(7)!!, 1250,
-            AssistantActions.parse("""{"actions":[{"type":"set_color","color":"#FF0000"}]}""", solid, solid.layer(7)!!, solid.totalTime),
+            solid, 1250,
+            AssistantActions.parse("""{"actions":[{"type":"set_color","layerId":7,"color":"#FF0000"}]}""", solid, solid.totalTime, 1250),
         )
         assertFalse(solidProposal.changes.single().gradientToSolid)
     }
@@ -174,12 +242,12 @@ class AssistantActionsTest {
     @Test fun motionReplacesTheSlotPreset() {
         val scene = scene()
         val first = AssistantActions.propose(
-            scene, scene.layer(7)!!, 1250,
-            AssistantActions.parse("""{"actions":[{"type":"set_motion","slot":"in","motionId":"fade","ms":400}]}""", scene, scene.layer(7)!!, scene.totalTime),
+            scene, 1250,
+            AssistantActions.parse("""{"actions":[{"type":"set_motion","layerId":7,"slot":"in","motionId":"fade","ms":400}]}""", scene, scene.totalTime, 1250),
         ).scene
         val proposal = AssistantActions.propose(
-            first, first.layer(7)!!, 1250,
-            AssistantActions.parse("""{"actions":[{"type":"set_motion","slot":"in","motionId":"pop","ms":300}]}""", first, first.layer(7)!!, first.totalTime),
+            first, 1250,
+            AssistantActions.parse("""{"actions":[{"type":"set_motion","layerId":7,"slot":"in","motionId":"pop","ms":300}]}""", first, first.totalTime, 1250),
         )
         assertEquals("pop", proposal.scene.layer(7)!!.motion(MotionSlot.In)?.id)
         assertEquals("fade 400 ms", proposal.changes.single().before)

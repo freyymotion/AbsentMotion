@@ -36,7 +36,6 @@ import app.absentmotion.assistant.AssistantRefused
 import app.absentmotion.assistant.AssistantSettings
 import app.absentmotion.assistant.GeminiClient
 import app.absentmotion.editor.EditorState
-import app.absentmotion.model.Layer
 import app.absentmotion.platform.LocalContext
 import app.absentmotion.ui.theme.Am
 import kotlinx.coroutines.CancellationException
@@ -46,13 +45,13 @@ import kotlinx.coroutines.withContext
 import java.util.Locale
 
 @Composable
-internal fun AssistantSheet(state: EditorState, layer: Layer, onClose: () -> Unit) {
+internal fun AssistantSheet(state: EditorState, onClose: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var request by remember(layer.id) { mutableStateOf("") }
-    var busy by remember(layer.id) { mutableStateOf(false) }
-    var proposal by remember(layer.id) { mutableStateOf<AssistantProposal?>(null) }
-    var error by remember(layer.id) { mutableStateOf<String?>(null) }
+    var request by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    var proposal by remember { mutableStateOf<AssistantProposal?>(null) }
+    var error by remember { mutableStateOf<String?>(null) }
     val noKey = stringResource(R.string.assistant_error_no_key)
     val network = stringResource(R.string.assistant_error_network)
     val invalidKey = stringResource(R.string.assistant_error_invalid_key)
@@ -69,6 +68,10 @@ internal fun AssistantSheet(state: EditorState, layer: Layer, onClose: () -> Uni
     val refusedOutOfRange = stringResource(R.string.assistant_refused_out_of_range)
     val refusedUnknownMotion = stringResource(R.string.assistant_refused_unknown_motion)
     val refusedNotText = stringResource(R.string.assistant_refused_not_text)
+    val refusedUnknownLayer = stringResource(R.string.assistant_refused_unknown_layer)
+    val refusedWrongKind = stringResource(R.string.assistant_refused_wrong_kind)
+    val refusedTooMany = stringResource(R.string.assistant_refused_too_many)
+    val disabledNote = stringResource(R.string.assistant_disabled_note)
 
     fun clearPreview() {
         state.previewChange = null
@@ -79,7 +82,7 @@ internal fun AssistantSheet(state: EditorState, layer: Layer, onClose: () -> Uni
         onClose()
     }
 
-    DisposableEffect(layer.id) {
+    DisposableEffect(Unit) {
         onDispose { state.previewChange = null }
     }
 
@@ -95,21 +98,20 @@ internal fun AssistantSheet(state: EditorState, layer: Layer, onClose: () -> Uni
         proposal = null
         clearPreview()
         val scene = state.scene
-        val current = state.selectedLayer?.takeIf { it.id == layer.id } ?: layer
         val playheadMs = state.timeMs
         val summary = AssistantActions.summary(
             state.project.totalTime,
             state.project.fps,
             state.groupNames.lastOrNull()?.takeIf { it.isNotBlank() },
             scene,
-            current,
+            state.selectedId,
             playheadMs,
         )
         scope.launch {
             try {
                 val raw = withContext(Dispatchers.IO) { GeminiClient.propose(apiKey, request.trim(), summary) }
-                val actions = AssistantActions.parse(raw, scene, current, state.project.totalTime)
-                val made = AssistantActions.propose(scene, current, playheadMs, actions)
+                val actions = AssistantActions.parse(raw, scene, state.project.totalTime, playheadMs)
+                val made = AssistantActions.propose(scene, playheadMs, actions)
                 proposal = made
                 state.previewChange = { made.scene }
             } catch (e: CancellationException) {
@@ -134,6 +136,9 @@ internal fun AssistantSheet(state: EditorState, layer: Layer, onClose: () -> Uni
                     AssistantRefusal.OutOfRange -> refusedOutOfRange.format(e.detail)
                     AssistantRefusal.UnknownMotion -> refusedUnknownMotion.format(e.detail)
                     AssistantRefusal.NotText -> refusedNotText
+                    AssistantRefusal.UnknownLayer -> refusedUnknownLayer.format(e.detail)
+                    AssistantRefusal.WrongKind -> refusedWrongKind.format(e.detail)
+                    AssistantRefusal.TooMany -> refusedTooMany
                 }
             } catch (e: Exception) {
                 error = badResponse
@@ -145,6 +150,13 @@ internal fun AssistantSheet(state: EditorState, layer: Layer, onClose: () -> Uni
 
     MotionSheet(stringResource(R.string.assistant_title), ::close) {
         Column(Modifier.fillMaxWidth().heightIn(max = 520.dp).verticalScroll(rememberScrollState()).padding(bottom = 16.dp)) {
+            val settings = remember(context) { AssistantSettings(context) }
+            if (!settings.enabled || !settings.hasKey) {
+                Text(disabledNote, color = Am.OnDark, fontSize = 14.sp, lineHeight = 20.sp)
+                Spacer(Modifier.height(12.dp))
+                Action(stringResource(R.string.action_close), Modifier.fillMaxWidth()) { close() }
+                return@Column
+            }
             OutlinedTextField(
                 request,
                 { request = it.take(1000) },
@@ -171,14 +183,18 @@ internal fun AssistantSheet(state: EditorState, layer: Layer, onClose: () -> Uni
                 Spacer(Modifier.height(6.dp))
                 for (change in made.changes) {
                     val label = stringResource(when (change.field) {
+                        AssistantField.Created -> R.string.assistant_field_created
                         AssistantField.Text -> R.string.assistant_field_text
                         AssistantField.Color -> R.string.assistant_field_color
                         AssistantField.TextSize -> R.string.assistant_field_text_size
+                        AssistantField.Size -> R.string.assistant_field_size
                         AssistantField.Position -> R.string.assistant_field_position
+                        AssistantField.Rotation -> R.string.assistant_field_rotation
                         AssistantField.Opacity -> R.string.assistant_field_opacity
-                        AssistantField.Duration -> R.string.assistant_field_duration
+                        AssistantField.Timing -> R.string.assistant_field_timing
                         AssistantField.MotionIn -> R.string.assistant_field_motion_in
                         AssistantField.MotionOut -> R.string.assistant_field_motion_out
+                        AssistantField.MotionLoop -> R.string.assistant_field_motion_loop
                     })
                     val keyframe = change.keyframeMs?.let {
                         " (" + stringResource(R.string.assistant_keyframe_at, seconds(it)) + ")"
@@ -188,7 +204,7 @@ internal fun AssistantSheet(state: EditorState, layer: Layer, onClose: () -> Uni
                     } else {
                         ""
                     }
-                    Text("$label: ${change.before} → ${change.after}$gradient$keyframe", color = Am.OnDarkDim, fontSize = 14.sp, lineHeight = 20.sp)
+                    Text("${change.layerName} · $label: ${change.before} → ${change.after}$gradient$keyframe", color = Am.OnDarkDim, fontSize = 14.sp, lineHeight = 20.sp)
                 }
                 Spacer(Modifier.height(12.dp))
                 Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) {

@@ -30,22 +30,22 @@ class GeminiClientTest {
           "candidates": [{
             "content": {"role": "model", "parts": [
               {"text": "thinking out loud", "thought": true},
-              {"text": "{\"actions\":[{\"type\":\"set_text\",\"text\":\"OI\",\"color\":null,\"size\":null},"},
-              {"text": "{\"type\":\"set_color\",\"color\":\"#FFFFFF\",\"text\":null},{\"type\":\"set_text_size\",\"size\":\"80\"}]}"}
+              {"text": "{\"actions\":[{\"type\":\"set_text\",\"layerId\":7,\"text\":\"OI\",\"color\":null,\"size\":null},"},
+              {"text": "{\"type\":\"set_color\",\"layerId\":7,\"color\":\"#FFFFFF\",\"text\":null},{\"type\":\"set_text_size\",\"layerId\":7,\"size\":\"80\"}]}"}
             ]},
             "finishReason": "STOP"
           }],
           "usageMetadata": {"promptTokenCount": 10, "candidatesTokenCount": 5}
         }"""
         val scene = scene()
-        val actions = AssistantActions.parse(GeminiClient.extract(response), scene, scene.layer(7)!!, scene.totalTime)
+        val actions = AssistantActions.parse(GeminiClient.extract(response), scene, scene.totalTime, 0)
         assertEquals(3, actions.size)
     }
 
     @Test fun acceptsCodeFencedJson() {
         val scene = scene()
-        val raw = "```json\n{\"actions\":[{\"type\":\"set_text\",\"text\":\"OI\"}]}\n```"
-        assertEquals(1, AssistantActions.parse(raw, scene, scene.layer(7)!!, scene.totalTime).size)
+        val raw = "```json\n{\"actions\":[{\"type\":\"set_text\",\"layerId\":7,\"text\":\"OI\"}]}\n```"
+        assertEquals(1, AssistantActions.parse(raw, scene, scene.totalTime, 0).size)
     }
 
     @Test fun httpErrorsAreSpecific() {
