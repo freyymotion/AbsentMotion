@@ -4019,6 +4019,7 @@
     <string name="frey_sound_markers_imported">%1$d marcação(ões) importada(s)</string>
     <string name="frey_sound_bridge_failed">Não consegui usar o arquivo da ponte FREY SOUND.</string>
     <string name="lite_title">FREY SOUND Lite</string>
+    <string name="lite_reference">Referência</string>
     <string name="lite_subtitle">Sonoriza sem bagunça</string>
     <string name="lite_open">FREY SOUND Lite</string>
     <string name="lite_empty">Ainda sem áudio. Adiciona música, voz ou SFX que aparece aqui, organizado.</string>
