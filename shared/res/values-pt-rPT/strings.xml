@@ -3903,14 +3903,14 @@
         <item quantity="other">%1$s efeitos serão adicionados</item>
     </plurals>
     <string name="assistant_title">Assistente IA</string>
-    <string name="assistant_settings_note">Usa a sua própria chave da API Gemini. Só um resumo pequeno da camada de texto selecionada é enviado, incluindo o texto dela. Nada é enviado com isto desligado.</string>
+    <string name="assistant_settings_note">Usa a sua própria chave da API Gemini. Um resumo pequeno da cena é enviado: canvas, tempos e as camadas de texto e forma, incluindo o texto delas. Nenhuma imagem, mídia ou arquivo do projeto é enviado. Nada é enviado com isto desligado.</string>
     <string name="assistant_api_key">Chave da API Gemini</string>
     <string name="assistant_save_key">Salvar chave</string>
     <string name="assistant_delete_key">Apagar chave</string>
     <string name="assistant_key_saved">Salva</string>
     <string name="assistant_key_missing">Não definida</string>
     <string name="assistant_key_error">Não foi possível salvar a chave neste aparelho.</string>
-    <string name="assistant_request_hint">Peça uma mudança nesta camada de texto</string>
+    <string name="assistant_request_hint">Peça uma cena ou uma mudança, ex. crie uma animação com três palavras</string>
     <string name="assistant_send">Pedir</string>
     <string name="assistant_thinking">Perguntando ao Gemini…</string>
     <string name="assistant_proposal">Proposta</string>
@@ -3940,4 +3940,13 @@
     <string name="assistant_refused_out_of_range">A proposta tinha um valor fora da faixa: %1$s</string>
     <string name="assistant_refused_unknown_motion">A proposta citou uma animação desconhecida: %1$s</string>
     <string name="assistant_refused_not_text">Selecione uma camada de texto primeiro.</string>
+    <string name="assistant_disabled_note">Ligue o assistente e adicione sua chave da API Gemini nas Definições, na seção IA. Nada é enviado com isto desligado.</string>
+    <string name="assistant_field_created">Nova camada</string>
+    <string name="assistant_field_size">Tamanho</string>
+    <string name="assistant_field_rotation">Rotação</string>
+    <string name="assistant_field_timing">Tempo na timeline</string>
+    <string name="assistant_field_motion_loop">Animação em loop</string>
+    <string name="assistant_refused_unknown_layer">A proposta citou uma camada que não está nesta cena: %1$s</string>
+    <string name="assistant_refused_wrong_kind">A proposta tentou mudar uma camada que este assistente não edita: %1$s</string>
+    <string name="assistant_refused_too_many">A proposta tinha mudanças demais. Peça uma cena menor.</string>
 </resources>
