@@ -3980,4 +3980,12 @@
     <string name="caption_karaoke_hint">Cada palavra aparece sozinha, no tempo da voz. As legendas SRT importadas ficam como frases.</string>
     <string name="caption_review_title">Rever legendas</string>
     <string name="caption_review_hint">Edita o texto antes de aplicar. Deixa uma legenda vazia para a saltar.</string>
+    <string name="animation_preset_search_hint">Buscar presets</string>
+    <string name="animation_preset_search_empty">Nenhum preset bate com essa busca.</string>
+    <string name="animation_preset_folder_all">Todas</string>
+    <string name="animation_preset_folder_none">Sem pasta</string>
+    <string name="animation_preset_move_folder">Mover pra pasta</string>
+    <string name="animation_preset_pack_export">Exportar pack (%1$d)</string>
+    <string name="animation_preset_pack_exported">Pack exportado com %1$d preset(s)</string>
+    <string name="animation_preset_pack_failed">Não consegui exportar o pack.</string>
 </resources>
