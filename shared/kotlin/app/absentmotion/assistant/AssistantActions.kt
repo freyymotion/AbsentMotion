@@ -18,8 +18,6 @@ import app.absentmotion.model.motion
 import app.absentmotion.model.textSize
 import app.absentmotion.model.withAnimation
 import app.absentmotion.model.withContent
-import app.absentmotion.model.withProp
-import app.absentmotion.model.withRotation
 import app.absentmotion.model.withTextSize
 import org.json.JSONArray
 import org.json.JSONObject
