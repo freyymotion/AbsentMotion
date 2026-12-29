@@ -8696,5 +8696,11 @@
  "sfx_insert": "Insert",
  "sfx_imported": "Imported %1$d sound(s) to the drawer",
  "sfx_import_failed": "Could not import. Use audio files from your phone.",
- "sfx_inserted": "Sound inserted"
+ "sfx_inserted": "Sound inserted",
+ "frey_sound_edit": "Edit in FREY SOUND",
+ "frey_sound_export_markers": "Export markers for FREY SOUND",
+ "frey_sound_import_markers": "Import markers from FREY SOUND",
+ "frey_sound_markers_exported": "Markers exported for FREY SOUND",
+ "frey_sound_markers_imported": "Imported %1$d marker(s)",
+ "frey_sound_bridge_failed": "Could not use the FREY SOUND bridge file."
 }

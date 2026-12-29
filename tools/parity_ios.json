@@ -79,7 +79,7 @@
     },
     "ui/editor/EditorMenus.kt": {
       "swift": ["Editor/EditorMenus.swift", "Editor/ProjectSettings.swift", "Editor/TimelineMenu.swift"],
-      "hash": "0e16c066e0f0"
+      "hash": "f324b7a8099b"
     },
     "ui/editor/EditorScreen.kt": {
       "swift": ["Editor/EditorScreen.swift"],
@@ -718,6 +718,7 @@
     }
   },
   "strings": {
+    "FREY SOUND bridge is Android-first in the Frey Motion fork; not yet in the iPhone app": ["frey_sound_edit", "frey_sound_export_markers", "frey_sound_import_markers", "frey_sound_markers_exported", "frey_sound_markers_imported", "frey_sound_bridge_failed"],
     "VoiceOver says this in its own words, or the list fades instead of showing an arrow": ["a11y_select_layer", "export_more_below"],
     "only shown when a finished export waits for a separate save; the iPhone saves to Photos by itself": ["export_saving"],
     "Android notice for low-memory phones, not on iPhone": ["low_memory_body", "low_memory_title"],
