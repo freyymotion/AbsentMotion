@@ -8679,5 +8679,22 @@
  "animation_preset_move_folder": "Move to folder",
  "animation_preset_pack_export": "Export pack (%1$d)",
  "animation_preset_pack_exported": "Pack exported with %1$d preset(s)",
- "animation_preset_pack_failed": "Could not export the pack."
+ "animation_preset_pack_failed": "Could not export the pack.",
+ "drawer_tab_presets": "Presets",
+ "drawer_tab_sfx": "SFX",
+ "sfx_hint": "Your sounds, from your phone. Tap the waveform to preview, insert lands on the playhead or nearest beat.",
+ "sfx_import_files": "Import files",
+ "sfx_import_folder": "Import folder",
+ "sfx_search_hint": "Search sounds",
+ "sfx_filter_all": "All",
+ "sfx_filter_favorites": "Favorites",
+ "sfx_filter_recents": "Recents",
+ "sfx_empty": "No sounds yet. Import files or a whole folder from your phone.",
+ "sfx_search_empty": "No sound matches this search.",
+ "sfx_favorite": "Favorite",
+ "sfx_preview": "Preview",
+ "sfx_insert": "Insert",
+ "sfx_imported": "Imported %1$d sound(s) to the drawer",
+ "sfx_import_failed": "Could not import. Use audio files from your phone.",
+ "sfx_inserted": "Sound inserted"
 }
