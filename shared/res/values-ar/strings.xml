@@ -4136,4 +4136,21 @@
     <string name="animation_preset_pack_export">Export pack (%1$d)</string>
     <string name="animation_preset_pack_exported">Pack exported with %1$d preset(s)</string>
     <string name="animation_preset_pack_failed">Could not export the pack.</string>
+    <string name="drawer_tab_presets">Presets</string>
+    <string name="drawer_tab_sfx">SFX</string>
+    <string name="sfx_hint">Your sounds, from your phone. Tap the waveform to preview, insert lands on the playhead or nearest beat.</string>
+    <string name="sfx_import_files">Import files</string>
+    <string name="sfx_import_folder">Import folder</string>
+    <string name="sfx_search_hint">Search sounds</string>
+    <string name="sfx_filter_all">All</string>
+    <string name="sfx_filter_favorites">Favorites</string>
+    <string name="sfx_filter_recents">Recents</string>
+    <string name="sfx_empty">No sounds yet. Import files or a whole folder from your phone.</string>
+    <string name="sfx_search_empty">No sound matches this search.</string>
+    <string name="sfx_favorite">Favorite</string>
+    <string name="sfx_preview">Preview</string>
+    <string name="sfx_insert">Insert</string>
+    <string name="sfx_imported">Imported %1$d sound(s) to the drawer</string>
+    <string name="sfx_import_failed">Could not import. Use audio files from your phone.</string>
+    <string name="sfx_inserted">Sound inserted</string>
 </resources>

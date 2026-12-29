@@ -145,6 +145,7 @@ suspend fun slotPicture(context: Context, uri: String, video: Boolean): ImageBit
 object ActivityResultContracts {
     fun OpenDocument() = androidx.activity.result.contract.ActivityResultContracts.OpenDocument()
     fun OpenMultipleDocuments() = androidx.activity.result.contract.ActivityResultContracts.OpenMultipleDocuments()
+    fun OpenDocumentTree() = androidx.activity.result.contract.ActivityResultContracts.OpenDocumentTree()
 }
 
 @Composable

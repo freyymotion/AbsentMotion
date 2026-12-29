@@ -150,6 +150,7 @@ internal fun AnimationPresetDrawer(state: EditorState, onClose: () -> Unit) {
     }
 
     var snapToBeat by remember { mutableStateOf(true) }
+    var sfxTab by remember { mutableStateOf(false) }
     val beatCount = state.scene.beatTimes.size
 
     fun applyAnimation(preset: AnimationPreset) {
@@ -173,6 +174,15 @@ internal fun AnimationPresetDrawer(state: EditorState, onClose: () -> Unit) {
                     Icon(ChromeIcons.Close, stringResource(R.string.action_close), Modifier.size(22.dp), tint = Am.OnDark)
                 }
             }
+            Spacer(Modifier.height(10.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FolderChip(stringResource(R.string.drawer_tab_presets), !sfxTab) { sfxTab = false }
+                FolderChip(stringResource(R.string.drawer_tab_sfx), sfxTab) { sfxTab = true }
+            }
+            Spacer(Modifier.height(12.dp))
+            if (sfxTab) {
+                SfxDrawerContent(state, snapToBeat, Modifier.weight(1f), onClose)
+            } else {
             Text(stringResource(R.string.animation_presets_hint), color = Am.OnDarkDim, fontSize = 13.sp, lineHeight = 18.sp)
             Spacer(Modifier.height(12.dp))
             Action(
@@ -296,6 +306,7 @@ internal fun AnimationPresetDrawer(state: EditorState, onClose: () -> Unit) {
                         }
                     }
                 }
+            }
             }
         }
     }
