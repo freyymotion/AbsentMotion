@@ -3856,14 +3856,14 @@
         <item quantity="other">%1$s epekto ang idadagdag</item>
     </plurals>
     <string name="assistant_title">AI assistant</string>
-    <string name="assistant_settings_note">Uses your own Gemini API key. Only a small summary of the selected text layer is sent, including its text. Nothing is sent while this is off.</string>
+    <string name="assistant_settings_note">Uses your own Gemini API key. A small summary of the scene is sent: canvas, timing and the text and shape layers, including their text. No image, media or project file is sent. Nothing is sent while this is off.</string>
     <string name="assistant_api_key">Gemini API key</string>
     <string name="assistant_save_key">Save key</string>
     <string name="assistant_delete_key">Delete key</string>
     <string name="assistant_key_saved">Saved</string>
     <string name="assistant_key_missing">Not set</string>
     <string name="assistant_key_error">The key could not be saved on this device.</string>
-    <string name="assistant_request_hint">Ask for a change to this text layer</string>
+    <string name="assistant_request_hint">Ask for a scene or a change, e.g. create an animation with three words</string>
     <string name="assistant_send">Ask</string>
     <string name="assistant_thinking">Asking Gemini…</string>
     <string name="assistant_proposal">Proposal</string>
@@ -3893,4 +3893,13 @@
     <string name="assistant_refused_out_of_range">The proposal had a value out of range: %1$s</string>
     <string name="assistant_refused_unknown_motion">The proposal named an unknown animation: %1$s</string>
     <string name="assistant_refused_not_text">Select a text layer first.</string>
+    <string name="assistant_disabled_note">Turn on the assistant and add your Gemini API key in Settings, in the AI section. Nothing is sent while this is off.</string>
+    <string name="assistant_field_created">New layer</string>
+    <string name="assistant_field_size">Size</string>
+    <string name="assistant_field_rotation">Rotation</string>
+    <string name="assistant_field_timing">Timing</string>
+    <string name="assistant_field_motion_loop">Loop animation</string>
+    <string name="assistant_refused_unknown_layer">The proposal named a layer that is not in this scene: %1$s</string>
+    <string name="assistant_refused_wrong_kind">The proposal tried to change a layer this assistant cannot edit: %1$s</string>
+    <string name="assistant_refused_too_many">The proposal had too many changes. Ask for a smaller scene.</string>
 </resources>
