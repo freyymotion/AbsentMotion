@@ -5,6 +5,7 @@ import app.absentmotion.library.AnimationPresetStore
 import app.absentmotion.library.animationPresetScene
 import app.absentmotion.library.insertAnimationPreset
 import app.absentmotion.model.Layer
+import app.absentmotion.model.MediaDeclaration
 import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
 import java.io.File
@@ -50,6 +51,22 @@ class AnimationPresetTest {
         } finally {
             dir.deleteRecursively()
         }
+    }
+
+    @Test fun importedImagePresetCarriesMediaDeclaration() {
+        val source = Scene.create("Project", 1080, 1920, 30, 0)
+        val image = Layer(XmlNode("shape", linkedMapOf(
+            "id" to "7", "label" to "foto", "startTime" to "0", "endTime" to "4000",
+            "fillType" to "media", "fillImage" to "file:///data/foto.png", "s" to ".rect",
+        )))
+        val media = MediaDeclaration(XmlNode("media", linkedMapOf(
+            "uri" to "file:///data/foto.png", "type" to "image/png", "width" to "100", "height" to "100",
+        )))
+        val presetScene = animationPresetScene(source, listOf(image), "foto", listOf(media))!!
+        check(presetScene.media("file:///data/foto.png")?.node?.get("type") == "image/png")
+        val inserted = source.insertAnimationPreset(AnimationPreset("x", presetScene), 2000)
+        check(inserted.media("file:///data/foto.png")?.node?.get("width") == "100")
+        check(inserted.layers.single().startTime == 2000)
     }
 
     @Test fun emptySelectionDoesNotSave() {

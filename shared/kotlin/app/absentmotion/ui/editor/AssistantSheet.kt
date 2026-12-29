@@ -296,6 +296,15 @@ internal fun AssistantSheet(state: EditorState, onClose: () -> Unit) {
                 Spacer(Modifier.height(10.dp))
             }
             proposal?.let { made ->
+                val beforeIds = state.scene.layers.associateBy { it.id }
+                val changedLayers = made.scene.layers.filter { layer ->
+                    val old = beforeIds[layer.id]
+                    old == null || old.node != layer.node
+                }
+                val previewStart = changedLayers.minOfOrNull { it.startTime } ?: 0
+                val previewEnd = changedLayers.maxOfOrNull { it.endTime } ?: made.scene.totalTime
+                AnimatedScenePreview(state, made.scene, previewStart, previewEnd)
+                Spacer(Modifier.height(10.dp))
                 Text(stringResource(R.string.assistant_proposal), color = Am.OnDark, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(6.dp))
                 for (change in made.changes) {

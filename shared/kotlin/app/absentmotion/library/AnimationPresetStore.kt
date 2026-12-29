@@ -1,6 +1,8 @@
 package app.absentmotion.library
 
 import app.absentmotion.model.Layer
+import app.absentmotion.model.MediaDeclaration
+import app.absentmotion.model.mediaUris
 import app.absentmotion.model.Scene
 import app.absentmotion.platform.Context
 import java.io.File
@@ -13,12 +15,16 @@ data class AnimationPreset(val id: String, val scene: Scene) {
     val durationMs: Int get() = layers.maxOfOrNull { it.endTime } ?: 0
 }
 
-fun animationPresetScene(source: Scene, layers: List<Layer>, title: String): Scene? {
+fun animationPresetScene(source: Scene, layers: List<Layer>, title: String, media: List<MediaDeclaration> = emptyList()): Scene? {
     if (layers.isEmpty()) return null
     val ids = layers.map { it.id }.toSet()
     val start = layers.minOf { it.startTime }
     val base = Scene.create(title, source.width, source.height, source.fps, 0)
     var made = Scene(base.node.with("type", "animationPreset").with("ffver", "107"))
+    val used = layers.flatMap { it.node.mediaUris() }.toSet()
+    for (record in (source.media + media).distinctBy { it.uri }) {
+        if (record.uri in used) made = made.withMedia(record)
+    }
     for (layer in layers) {
         var node = layer.node.with("hidden", null)
         if (node["parent"]?.toLongOrNull() !in ids) node = node.with("parent", null)
@@ -32,7 +38,8 @@ fun Scene.insertAnimationPreset(preset: AnimationPreset, atMs: Int): Scene {
     var next = this
     for (layer in preset.layers) {
         val node = layer.node.with("hidden", null).with("parent", null).with("clippingMask", null)
-        next = next.add(Layer(node).movedTo(atMs + layer.startTime))
+        val records = preset.scene.media.filter { it.uri in layer.node.mediaUris() }
+        next = next.add(Layer(node).movedTo(atMs + layer.startTime), records)
     }
     return next
 }

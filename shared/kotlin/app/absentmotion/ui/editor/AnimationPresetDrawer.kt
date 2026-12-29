@@ -42,7 +42,18 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.absentmotion.R
+import android.net.Uri
 import app.absentmotion.editor.EditorState
+import app.absentmotion.editor.imageLayer
+import app.absentmotion.library.importFileName
+import app.absentmotion.media.mediaDeclaration
+import app.absentmotion.model.Scene
+import app.absentmotion.platform.ActivityResultContracts
+import app.absentmotion.platform.rememberLauncherForActivityResult
+import app.absentmotion.ui.home.loadPresetsReported
+import java.io.File
+import java.util.UUID
+import java.util.zip.ZipInputStream
 import app.absentmotion.editor.MultiSelect
 import app.absentmotion.editor.applyPreset
 import app.absentmotion.library.AnimationPreset
@@ -83,6 +94,26 @@ internal fun AnimationPresetDrawer(state: EditorState, onClose: () -> Unit) {
     val savedText = stringResource(R.string.animation_preset_saved)
     val appliedText = stringResource(R.string.animation_preset_applied)
     val failedText = stringResource(R.string.preset_save_failed)
+    val importFailedText = stringResource(R.string.animation_preset_import_failed)
+    val importedText = stringResource(R.string.animation_preset_imported)
+    var importing by remember { mutableStateOf(false) }
+    val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        if (uris.isEmpty() || importing) return@rememberLauncherForActivityResult
+        importing = true
+        scope.launch {
+            var ok = 0
+            for (uri in uris) {
+                if (importIntoDrawer(context, state, store, uri) { rev++ }) ok++
+            }
+            importing = false
+            rev++
+            Toast.makeText(
+                context,
+                if (ok > 0) importedText.format(ok) else importFailedText,
+                Toast.LENGTH_LONG,
+            ).show()
+        }
+    }
 
     fun applyAnimation(preset: AnimationPreset) {
         state.edit { it.insertAnimationPreset(preset, state.timeMs) }
@@ -110,6 +141,13 @@ internal fun AnimationPresetDrawer(state: EditorState, onClose: () -> Unit) {
                 stringResource(R.string.animation_preset_save_selection), Modifier.fillMaxWidth(),
                 primary = true, enabled = selectedLayers.isNotEmpty(),
             ) { naming = true }
+            Spacer(Modifier.height(10.dp))
+            Action(
+                stringResource(R.string.animation_preset_import), Modifier.fillMaxWidth(),
+                enabled = !importing,
+            ) { importer.launch(arrayOf("*/*")) }
+            Spacer(Modifier.height(6.dp))
+            Text(stringResource(R.string.animation_preset_import_hint), color = Am.OnDarkDim, fontSize = 12.sp, lineHeight = 17.sp)
             Spacer(Modifier.height(16.dp))
             LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (animations.isEmpty()) item {
@@ -147,6 +185,8 @@ internal fun AnimationPresetDrawer(state: EditorState, onClose: () -> Unit) {
                             stringResource(R.string.animation_preset_meta, preset.layers.size, "%.1f".format(preset.durationMs / 1000f)),
                             color = Am.OnDarkDim, fontSize = 12.sp,
                         )
+                        Spacer(Modifier.height(8.dp))
+                        AnimatedScenePreview(state, preset.scene, 0, preset.durationMs, maxHeight = 140.dp, thumbWidth = 240)
                         Spacer(Modifier.height(8.dp))
                         MiniTimeline(preset)
                     }
@@ -235,4 +275,88 @@ private fun MiniTimeline(preset: AnimationPreset) {
             drawRoundRect(accent, Offset(left, y), Size(width, 6.dp.toPx()), CornerRadius(3.dp.toPx()))
         }
     }
+}
+
+
+private suspend fun importIntoDrawer(
+    context: android.content.Context,
+    state: EditorState,
+    store: AnimationPresetStore,
+    uri: Uri,
+    onPresetBundle: () -> Unit,
+): Boolean {
+    val name = withContext(Dispatchers.IO) { importFileName(context, uri) }
+    val title = name.substringAfterLast('/').substringBeforeLast('.').ifBlank { "Preset" }
+    val mime = runCatching { context.contentResolver.getType(uri) }.getOrNull().orEmpty()
+    val ext = name.substringAfterLast('.', "").lowercase()
+    return try {
+        when {
+            mime.startsWith("image/") || ext in setOf("png", "jpg", "jpeg", "webp", "gif", "bmp") -> {
+                val dir = File(context.filesDir, "animation-presets-media").apply { mkdirs() }
+                val file = File(dir, "${UUID.randomUUID()}.${ext.ifBlank { "png" }}")
+                withContext(Dispatchers.IO) {
+                    val input = context.contentResolver.openInputStream(uri) ?: error("no input")
+                    input.use { file.outputStream().use { out -> it.copyTo(out) } }
+                }
+                val media = mediaDeclaration(context, Uri.fromFile(file), mime.ifBlank { "image/png" }) ?: return false
+                val layer = state.scene.imageLayer(media, 0, 4) ?: return false
+                val scene = animationPresetScene(state.scene, listOf(layer), title, listOf(media)) ?: return false
+                withContext(Dispatchers.IO) { store.save(scene) }
+                true
+            }
+            ext == "xml" || mime in setOf("text/xml", "application/xml") -> {
+                val text = withContext(Dispatchers.IO) {
+                    context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+                } ?: return false
+                saveImportedScene(store, Scene.parse(text.removePrefix("\uFEFF")), title)
+            }
+            ext in setOf("amproj", "absproj", "zip") -> {
+                val scene = withContext(Dispatchers.IO) { readZippedScene(context, uri) } ?: return false
+                saveImportedScene(store, scene, title)
+            }
+            else -> {
+                loadPresetsReported(context, uri, onPresetBundle)
+                true
+            }
+        }
+    } catch (e: kotlinx.coroutines.CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        false
+    }
+}
+
+private suspend fun saveImportedScene(store: AnimationPresetStore, imported: Scene, title: String): Boolean {
+    if (imported.layers.isEmpty()) return false
+    val scene = animationPresetScene(imported, imported.layers, title.ifBlank { imported.title }) ?: return false
+    withContext(Dispatchers.IO) { store.save(scene) }
+    return true
+}
+
+private fun readZippedScene(context: android.content.Context, uri: Uri): Scene? {
+    val input = context.contentResolver.openInputStream(uri) ?: return null
+    var xml: String? = null
+    val mediaDir = File(context.filesDir, "animation-presets-media").apply { mkdirs() }
+    val remap = HashMap<String, String>()
+    ZipInputStream(input).use { zip ->
+        var entry = zip.nextEntry
+        while (entry != null) {
+            val entryName = entry.name
+            when {
+                !entry.isDirectory && entryName.endsWith(".xml", ignoreCase = true) && xml == null ->
+                    xml = zip.readBytes().decodeToString()
+                !entry.isDirectory && (entryName.contains("media/") || entryName.substringAfterLast('.', "").lowercase() in setOf("png", "jpg", "jpeg", "webp", "gif")) -> {
+                    val file = File(mediaDir, "${UUID.randomUUID()}-${File(entryName).name}")
+                    file.outputStream().use { zip.copyTo(it) }
+                    remap[entryName] = Uri.fromFile(file).toString()
+                    remap["amproj:$entryName"] = Uri.fromFile(file).toString()
+                }
+                else -> zip.readBytes()
+            }
+            entry = zip.nextEntry
+        }
+    }
+    var text = xml ?: return null
+    for ((from, to) in remap) text = text.replace(from, to)
+    return Scene.parse(text.removePrefix("\uFEFF"))
 }
