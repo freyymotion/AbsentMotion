@@ -3920,4 +3920,9 @@
     <string name="animation_presets_references">Saved references</string>
     <string name="animation_preset_saved">Preset saved</string>
     <string name="animation_preset_applied">Preset applied</string>
+    <string name="animation_preset_import">Import from phone</string>
+    <string name="animation_preset_import_hint">Images, Alight XML, .amproj and preset files go into this drawer.</string>
+    <string name="animation_preset_import_failed">Could not import. Use an image, Alight XML, .amproj or preset file.</string>
+    <string name="animation_preset_imported">Imported %1$d file(s) to the drawer</string>
+    <string name="animation_preset_preview_loading">Rendering preview…</string>
 </resources>
