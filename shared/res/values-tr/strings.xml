@@ -3910,4 +3910,14 @@
     <string name="assistant_variants_cost">Uses 3 requests on your Gemini key instead of 1.</string>
     <string name="assistant_variant_n">Variant %1$d</string>
     <string name="assistant_variants_partial">Only %1$d of %2$d variants came back.</string>
+    <string name="animation_presets_title">Animation presets</string>
+    <string name="animation_presets_hint">Tap to insert at the playhead. Long-press and drag to insert too.</string>
+    <string name="animation_preset_save_selection">Save selection as preset</string>
+    <string name="animation_preset_save_proposal">Save proposal as preset</string>
+    <string name="animation_presets_empty">No animation presets yet. Select layers or save an assistant proposal.</string>
+    <string name="animation_preset_untitled">Animation preset</string>
+    <string name="animation_preset_meta">%1$d layers · %2$s s</string>
+    <string name="animation_presets_references">Saved references</string>
+    <string name="animation_preset_saved">Preset saved</string>
+    <string name="animation_preset_applied">Preset applied</string>
 </resources>

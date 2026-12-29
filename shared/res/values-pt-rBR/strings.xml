@@ -3957,4 +3957,14 @@
     <string name="assistant_variants_cost">Usa 3 pedidos na sua chave Gemini em vez de 1.</string>
     <string name="assistant_variant_n">Variante %1$d</string>
     <string name="assistant_variants_partial">Só %1$d de %2$d variantes voltaram.</string>
+    <string name="animation_presets_title">Presets de animação</string>
+    <string name="animation_presets_hint">Toca pra inserir no playhead. Segura e arrasta também insere.</string>
+    <string name="animation_preset_save_selection">Salvar seleção como preset</string>
+    <string name="animation_preset_save_proposal">Salvar proposta como preset</string>
+    <string name="animation_presets_empty">Nenhum preset de animação ainda. Seleciona camadas ou salva uma proposta do assistente.</string>
+    <string name="animation_preset_untitled">Preset de animação</string>
+    <string name="animation_preset_meta">%1$d camadas · %2$s s</string>
+    <string name="animation_presets_references">Referências salvas</string>
+    <string name="animation_preset_saved">Preset salvo</string>
+    <string name="animation_preset_applied">Preset aplicado</string>
 </resources>
