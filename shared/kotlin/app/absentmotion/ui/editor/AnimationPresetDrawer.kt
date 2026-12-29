@@ -65,6 +65,7 @@ import app.absentmotion.library.insertAnimationPreset
 import app.absentmotion.platform.LocalContext
 import app.absentmotion.platform.Toast
 import app.absentmotion.ui.AppDialog
+import app.absentmotion.ui.editor.panels.PanelSwitch
 import app.absentmotion.ui.home.DialogPill
 import app.absentmotion.ui.theme.Am
 import app.absentmotion.ui.theme.Presence
@@ -115,8 +116,12 @@ internal fun AnimationPresetDrawer(state: EditorState, onClose: () -> Unit) {
         }
     }
 
+    var snapToBeat by remember { mutableStateOf(true) }
+    val beatCount = state.scene.beatTimes.size
+
     fun applyAnimation(preset: AnimationPreset) {
-        state.edit { it.insertAnimationPreset(preset, state.timeMs) }
+        val atMs = if (snapToBeat) state.scene.nearestBeatMs(state.timeMs) ?: state.timeMs else state.timeMs
+        state.edit { it.insertAnimationPreset(preset, atMs) }
         Toast.makeText(context, appliedText, Toast.LENGTH_SHORT).show()
         onClose()
     }
@@ -148,6 +153,18 @@ internal fun AnimationPresetDrawer(state: EditorState, onClose: () -> Unit) {
             ) { importer.launch(arrayOf("*/*")) }
             Spacer(Modifier.height(6.dp))
             Text(stringResource(R.string.animation_preset_import_hint), color = Am.OnDarkDim, fontSize = 12.sp, lineHeight = 17.sp)
+            Spacer(Modifier.height(14.dp))
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.beat_snap_insert), color = Am.OnDark, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        if (beatCount > 0) stringResource(R.string.beat_snap_hint, beatCount)
+                        else stringResource(R.string.beat_snap_none),
+                        color = Am.OnDarkDim, fontSize = 12.sp, lineHeight = 16.sp,
+                    )
+                }
+                PanelSwitch(snapToBeat && beatCount > 0) { snapToBeat = it }
+            }
             Spacer(Modifier.height(16.dp))
             LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (animations.isEmpty()) item {

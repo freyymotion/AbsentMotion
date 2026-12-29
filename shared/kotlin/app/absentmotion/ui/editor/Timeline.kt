@@ -2933,8 +2933,14 @@ private fun DrawScope.drawRangeMarks(time: TimeScale) {
 }
 
 private fun DrawScope.drawMarks(marks: List<Scene.Mark>, time: TimeScale, outline: Path, measurer: TextMeasurer) {
-    fun shade(mark: Scene.Mark) = mark.colour?.let(::parseColor)?.let { Color(it) } ?: BookmarkColor
-    for (mark in marks) drawBookmark(time.x(mark.t.toFloat()), outline, shade(mark).copy(alpha = BOOKMARK_ALPHA))
+    fun shade(mark: Scene.Mark) = mark.colour?.let(::parseColor)?.let { Color(it) } ?: if (mark.beat) Am.Accent else BookmarkColor
+    for (mark in marks) {
+        val x = time.x(mark.t.toFloat())
+        if (mark.beat && x in -10.dp.toPx()..size.width + 10.dp.toPx()) {
+            drawRect(Am.Accent.copy(alpha = 0.16f), Offset(x - 0.5.dp.toPx(), RulerHeight.toPx()), Size(1.dp.toPx(), size.height - RulerHeight.toPx()))
+        }
+        drawBookmark(x, outline, shade(mark).copy(alpha = if (mark.beat) 0.9f else BOOKMARK_ALPHA))
+    }
     val named = marks.filter { it.name.isNotEmpty() }
     for ((i, mark) in named.withIndex()) {
         val x = time.x(mark.t.toFloat())

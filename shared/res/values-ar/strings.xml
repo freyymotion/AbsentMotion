@@ -4113,6 +4113,10 @@
     <string name="animation_preset_import_failed">Could not import. Use an image, Alight XML, .amproj or preset file.</string>
     <string name="animation_preset_imported">Imported %1$d file(s) to the drawer</string>
     <string name="animation_preset_preview_loading">Rendering preview…</string>
+    <string name="beat_snap_insert">Snap to the beat</string>
+    <string name="beat_snap_hint">%1$d beat markers on the timeline. Presets land on the nearest one.</string>
+    <string name="beat_snap_none">No beat markers yet. Mark beats on an audio layer first.</string>
+    <string name="menu_snap_to_beat">Snap start to nearest beat</string>
     <string name="caption_karaoke">Karaoke (word by word)</string>
     <string name="caption_karaoke_hint">Each word appears on its own, in time with the voice. Imported SRT captions stay as phrases.</string>
     <string name="caption_review_title">Review captions</string>

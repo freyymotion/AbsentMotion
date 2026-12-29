@@ -57,6 +57,17 @@ class BookmarksTest {
     }
 
     @Test
+    fun nearestBeatOnlyCountsBeatMarksAndRespectsTheDistanceLimit() {
+        val marked = base.withBookmarks(listOf(500, 1500), beat = true).withBookmarks(listOf(1100))
+        assertEquals(listOf(500, 1500), marked.beatTimes)
+        assertEquals(500, marked.nearestBeatMs(700))
+        assertEquals(1500, marked.nearestBeatMs(1100))
+        assertEquals(null, marked.nearestBeatMs(4000))
+        assertEquals(null, base.nearestBeatMs(500))
+        assertEquals(listOf(true, false, true), marked.bookmarkMarks.map { it.beat })
+    }
+
+    @Test
     fun thousandsOfBeatsOnABusyTimelineAreAddedOnceEachAndFast() {
         val busy = base.withBookmarks((0 until 3000).map { it * 40 })
         val beats = (0 until 3000).map { it * 40 + 20 }

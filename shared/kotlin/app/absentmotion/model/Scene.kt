@@ -43,10 +43,16 @@ value class Scene(val node: XmlNode) {
 
     val bookmarks: List<Int> get() = node.children.filter { it.name == "bookmark" }.mapNotNull { it["t"]?.toIntOrNull() }.sorted()
 
-    class Mark(val t: Int, val name: String, val colour: String?)
+    class Mark(val t: Int, val name: String, val colour: String?, val beat: Boolean = false)
 
     val bookmarkMarks: List<Mark>
-        get() = node.children.filter { it.name == "bookmark" }.mapNotNull { n -> n["t"]?.toIntOrNull()?.let { Mark(it, n["name"].orEmpty(), n["color"]) } }.sortedBy { it.t }
+        get() = node.children.filter { it.name == "bookmark" }.mapNotNull { n -> n["t"]?.toIntOrNull()?.let { Mark(it, n["name"].orEmpty(), n["color"], n["beat"] == "1") } }.sortedBy { it.t }
+
+    val beatTimes: List<Int>
+        get() = node.children.filter { it.name == "bookmark" && it["beat"] == "1" }.mapNotNull { it["t"]?.toIntOrNull() }.sorted()
+
+    fun nearestBeatMs(timeMs: Int, maxDistanceMs: Int = 1500): Int? =
+        beatTimes.minByOrNull { kotlin.math.abs(it - timeMs) }?.takeIf { kotlin.math.abs(it - timeMs) <= maxDistanceMs }
 
     fun withBookmarkDetails(t: Int, name: String?, colour: String?): Scene {
         val children = node.children.map { if (it.name == "bookmark" && it["t"]?.toIntOrNull() == t) it.with("name", name?.take(40)?.ifBlank { null }).with("color", colour?.takeIf { c -> parseColor(c) != null }) else it }

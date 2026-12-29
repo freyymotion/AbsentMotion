@@ -50,6 +50,14 @@ fun EditorState.clearRange() = app.absentmotion.export.ExportMarks.clear()
 
 fun EditorState.removeAllBookmarks() = edit { it.withoutBookmarks() }
 
+fun EditorState.snapSelectedToBeat(): Boolean {
+    val layer = selectedId?.let(scene::layer) ?: return false
+    val beat = scene.nearestBeatMs(layer.startTime) ?: return false
+    if (beat == layer.startTime) return false
+    edit { s -> s.layer(layer.id)?.let { s.update(it.id) { s.movedClip(it, beat) } } ?: s }
+    return true
+}
+
 internal fun hasBookmarkNear(sorted: List<Int>, time: Int, tolerance: Double): Boolean {
     val at = sorted.binarySearch(time)
     if (at >= 0) return true

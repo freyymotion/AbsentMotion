@@ -9,6 +9,7 @@ import app.absentmotion.editor.canPasteStyle
 import app.absentmotion.editor.pasteStyleOnChosen
 import app.absentmotion.editor.selectAll
 import app.absentmotion.editor.removeAllBookmarks
+import app.absentmotion.editor.snapSelectedToBeat
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -303,6 +304,10 @@ internal fun LayerMenu(state: EditorState, position: PopupPositionProvider = Rig
                 state.beatLinkOpen = true
                 onDismiss()
             }
+        }
+        if (state.scene.beatTimes.isNotEmpty() && state.selectedLayer != null && !MultiSelect.active) MenuRow(stringResource(R.string.menu_snap_to_beat)) {
+            state.snapSelectedToBeat()
+            onDismiss()
         }
         if (state.scene.bookmarks.isNotEmpty() && !MultiSelect.active) MenuRow(stringResource(R.string.menu_remove_all_bookmarks)) {
             state.removeAllBookmarks()
