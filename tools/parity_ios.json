@@ -79,15 +79,15 @@
     },
     "ui/editor/EditorMenus.kt": {
       "swift": ["Editor/EditorMenus.swift", "Editor/ProjectSettings.swift", "Editor/TimelineMenu.swift"],
-      "hash": "f324b7a8099b"
+      "hash": "b8e1292236bd"
     },
     "ui/editor/EditorScreen.kt": {
       "swift": ["Editor/EditorScreen.swift"],
-      "hash": "50ec540991d7"
+      "hash": "dd3ea92aa49f"
     },
     "ui/editor/EditorTopBar.kt": {
       "swift": ["Editor/EditorTopBar.swift"],
-      "hash": "ccbc52c13f6e"
+      "hash": "92d51bf170de"
     },
     "ui/editor/ElementUi.kt": {
       "swift": ["Editor/ElementUi.swift"],

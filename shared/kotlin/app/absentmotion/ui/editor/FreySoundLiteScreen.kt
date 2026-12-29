@@ -63,7 +63,7 @@ import app.absentmotion.editor.split
 import app.absentmotion.library.FREY_SOUND_MARKERS_EXTENSION
 import app.absentmotion.library.freySoundBridge
 import app.absentmotion.library.openableUri
-import app.absentmotion.library.stagedExportUri
+import app.absentmotion.platform.stagedExportUri
 import app.absentmotion.library.toJson
 import app.absentmotion.model.Layer
 import app.absentmotion.platform.BackHandler
