@@ -8607,6 +8607,8 @@
  "assistant_field_position": "Position",
  "assistant_field_opacity": "Opacity",
  "assistant_field_duration": "Duration",
+ "assistant_field_blend": "Blending",
+ "assistant_field_effect": "Effect",
  "assistant_field_motion_in": "Entry animation",
  "assistant_field_motion_out": "Exit animation",
  "assistant_error_no_key": "Add your Gemini API key in Settings first.",

@@ -8,7 +8,10 @@ import app.absentmotion.model.Layer
 import app.absentmotion.model.MotionSlot
 import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
+import app.absentmotion.assistant.AssistantManual
+import app.absentmotion.model.blend
 import app.absentmotion.model.content
+import app.absentmotion.model.effects
 import app.absentmotion.model.formatFloats
 import app.absentmotion.model.keyframes
 import app.absentmotion.model.motion
@@ -254,5 +257,56 @@ class AssistantActionsTest {
         assertEquals("pop 300 ms", proposal.changes.single().after)
         val layer: Layer = proposal.scene.layer(7)!!
         assertEquals(300, layer.motion(MotionSlot.In)?.ms)
+    }
+
+    @Test fun popTextWithGlowEffectAndBlend() {
+        val scene = scene()
+        val raw = """{"actions":[
+            {"type":"create_text","name":"Pop","text":"POP","size":120,"x":540,"y":960,"startMs":0,"durationMs":2000,"motionIn":"pop","motionInMs":400},
+            {"type":"add_effect","name":"Pop","motionId":"lightglow","opacity":0.5,"color":"#FF00AA"},
+            {"type":"add_effect","layerId":7,"motionId":"rgbsplit","opacity":0.4},
+            {"type":"set_blend","layerId":7,"name":"screen"}
+        ]}"""
+        val proposal = AssistantActions.propose(scene, 0, AssistantActions.parse(raw, scene, scene.totalTime, 0))
+        val created = proposal.scene.layers.first { it.label == "Pop" }
+        assertEquals("pop", created.motion(MotionSlot.In)?.id)
+        val glow = created.effects.single { it["id"] == "absent.lightglow" }
+        assertEquals("3.000000", glow.children.first { it["name"] == "intensity" }["value"])
+        assertEquals("#ffff00aa", glow.children.first { it["name"] == "color" }["value"])
+        assertTrue(proposal.scene.layer(7)!!.effects.any { it["id"] == "absent.rgbsplit" })
+        assertEquals("screen", proposal.scene.layer(7)!!.blend)
+        assertEquals(2, proposal.changes.count { it.field == AssistantField.Effect })
+        val removed = AssistantActions.propose(
+            proposal.scene, 0,
+            AssistantActions.parse(
+                """{"actions":[{"type":"remove_effect","layerId":7,"motionId":"rgbsplit"}]}""",
+                proposal.scene, proposal.scene.totalTime, 0,
+            ),
+        )
+        assertTrue(removed.scene.layer(7)!!.effects.none { it["id"] == "absent.rgbsplit" })
+    }
+
+    @Test fun unknownEffectAndBadBlendRefused() {
+        assertEquals(
+            AssistantRefusal.UnknownEffect,
+            refused("""{"actions":[{"type":"add_effect","layerId":7,"motionId":"nope","opacity":0.5}]}"""),
+        )
+        assertEquals(
+            AssistantRefusal.BadValue,
+            refused("""{"actions":[{"type":"set_blend","layerId":7,"name":"mask"}]}"""),
+        )
+        assertEquals(
+            AssistantRefusal.OutOfRange,
+            refused("""{"actions":[{"type":"add_effect","layerId":7,"motionId":"blur","opacity":2}]}"""),
+        )
+    }
+
+    @Test fun manualTeachesSpacingPresetsAndEffects() {
+        val manual = AssistantManual.manual()
+        assertTrue(manual.contains("ESPAÇAMENTO DE LETRAS"))
+        assertTrue(manual.contains("0.62 * size"))
+        assertTrue(manual.contains("pop"))
+        assertTrue(manual.contains("lightglow"))
+        assertTrue(AssistantManual.effects.all { it.lo <= it.hi || it.id == "posterize" })
     }
 }

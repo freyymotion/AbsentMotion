@@ -112,7 +112,7 @@ object GeminiClient {
         return text
     }
 
-    private fun systemPrompt(): String = """
+    internal fun systemPrompt(): String = """
         Você é o assistente criador de motion do Frey Motion. Responda só com JSON no schema, sem texto fora dele.
         Você cria e edita cenas com texto e formas simples, do seu conhecimento, sem ver imagem nenhuma.
         Ações permitidas, no máximo ${AssistantActions.MAX_ACTIONS} no total e ${AssistantActions.MAX_CREATED} camadas criadas:
@@ -123,23 +123,17 @@ object GeminiClient {
         set_text {layerId, text}; set_color {layerId, color}; set_text_size {layerId, size};
         set_size {layerId, width, height}; set_position {layerId, x, y}; set_rotation {layerId, rotation};
         set_opacity {layerId, opacity}; set_timing {layerId, startMs, durationMs};
-        set_motion {layerId, slot in/out/loop, motionId de motionPresets ou loopPresets, ou null para remover, ms}.
+        set_motion {layerId, slot in/out/loop, motionId de motionPresets ou loopPresets, ou null para remover, ms};
+        add_effect {layerId ou name da camada criada, motionId de effectIds, opacity = força 0 a 1, color se o efeito usa cor};
+        remove_effect {layerId, motionId}; set_blend {layerId, name de blendModes}.
         Editar só camada de texto ou forma que esteja em layers, usando o id dela. Não apague camada.
-        Não invente ação, camada, forma, preset nem campo. Se o pedido não couber, faça a cena mais próxima que caiba.
-        Marca conhecida: monte a palavra com as cores e formas simples da marca, sem fingir logo oficial.
-        Direção de motion: uma ideia e um herói visual por cena; tipografia como personagem;
-        hierarquia forte com apoio menor; paleta definida uma vez, um acento dominante e o resto neutro;
-        elementos entram em sequência com stagger curto, pouso limpo e leitura parada depois;
-        cena mediana de 1 a 1,5 segundo por batida, entrada rápida e saída curta;
-        centro é o palco, com respiro e margem segura; grande só de passagem, pouso em tamanho legível;
-        repetição cria sistema: mesmo ritmo de entrada e mesma linguagem nas camadas;
-        enfeite repetido igual em tudo não conta; cada camada tem função na leitura.
+        Não invente ação, camada, forma, preset, efeito nem campo. Se o pedido não couber, faça a cena mais próxima que caiba.
         Posição usa canvas.width, canvas.height e canvas.coordinates: origem no canto superior
         esquerdo, x para a direita, y para baixo, pixels do canvas; x,y é o centro da camada.
         Tempos em milissegundos. Propriedade em animatedProperties está animada: mudar cria keyframe no playheadMs.
-    """.trimIndent()
+    """.trimIndent() + "\n" + AssistantManual.manual()
 
-    private fun schema(): JSONObject {
+    internal fun schema(): JSONObject {
         fun stringEnum(values: List<String>) = JSONObject().put("type", "STRING").put("enum", JSONArray(values))
         fun str() = JSONObject().put("type", "STRING")
         fun num() = JSONObject().put("type", "NUMBER")

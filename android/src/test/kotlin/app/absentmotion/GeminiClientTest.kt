@@ -7,6 +7,8 @@ import app.absentmotion.assistant.GeminiClient
 import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
 
@@ -100,5 +102,11 @@ class GeminiClientTest {
             AssistantError.BadResponse,
             errorOf("""{"candidates":[{"content":{"parts":[{"text":"{\"actions\":["}]},"finishReason":"MAX_TOKENS"}]}"""),
         )
+    }
+
+    @Test fun schemaHasNoMaxItemsAndPromptCarriesManual() {
+        assertFalse(GeminiClient.schema().toString().contains("maxItems"))
+        assertTrue(GeminiClient.systemPrompt().contains("MANUAL DO EDITOR"))
+        assertTrue(GeminiClient.systemPrompt().contains("add_effect"))
     }
 }

@@ -134,7 +134,7 @@ internal fun AssistantSheet(state: EditorState, onClose: () -> Unit) {
                     AssistantRefusal.Duplicate -> refusedDuplicate.format(e.detail)
                     AssistantRefusal.BadValue -> refusedBadValue.format(e.detail)
                     AssistantRefusal.OutOfRange -> refusedOutOfRange.format(e.detail)
-                    AssistantRefusal.UnknownMotion -> refusedUnknownMotion.format(e.detail)
+                    AssistantRefusal.UnknownMotion, AssistantRefusal.UnknownEffect -> refusedUnknownMotion.format(e.detail)
                     AssistantRefusal.NotText -> refusedNotText
                     AssistantRefusal.UnknownLayer -> refusedUnknownLayer.format(e.detail)
                     AssistantRefusal.WrongKind -> refusedWrongKind.format(e.detail)
@@ -195,6 +195,8 @@ internal fun AssistantSheet(state: EditorState, onClose: () -> Unit) {
                         AssistantField.MotionIn -> R.string.assistant_field_motion_in
                         AssistantField.MotionOut -> R.string.assistant_field_motion_out
                         AssistantField.MotionLoop -> R.string.assistant_field_motion_loop
+                        AssistantField.Effect -> R.string.assistant_field_effect
+                        AssistantField.Blend -> R.string.assistant_field_blend
                     })
                     val keyframe = change.keyframeMs?.let {
                         " (" + stringResource(R.string.assistant_keyframe_at, seconds(it)) + ")"
