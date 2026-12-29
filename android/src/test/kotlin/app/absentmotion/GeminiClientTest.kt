@@ -3,6 +3,8 @@ package app.absentmotion
 import app.absentmotion.assistant.AssistantActions
 import app.absentmotion.assistant.AssistantError
 import app.absentmotion.assistant.AssistantFailed
+import app.absentmotion.assistant.AssistantRefusal
+import app.absentmotion.assistant.AssistantRefused
 import app.absentmotion.assistant.GeminiClient
 import app.absentmotion.model.Scene
 import app.absentmotion.model.XmlNode
@@ -108,5 +110,15 @@ class GeminiClientTest {
         assertFalse(GeminiClient.schema().toString().contains("maxItems"))
         assertTrue(GeminiClient.systemPrompt().contains("MANUAL DO EDITOR"))
         assertTrue(GeminiClient.systemPrompt().contains("add_effect"))
+        assertTrue(GeminiClient.systemPrompt().contains("\"name\":\"FREY\",\"motionId\":\"lightglow\""))
+    }
+
+    @Test fun refusalFeedbackNamesTheProblem() {
+        val feedback = GeminiClient.refusalFeedback(
+            """{"actions":[{"type":"add_effect","motionId":"lightglow"}]}""",
+            AssistantRefused(AssistantRefusal.BadValue, "add_effect:startMs"),
+        )
+        assertTrue(feedback.contains("add_effect:startMs"))
+        assertTrue(feedback.contains("efeito não tem startMs"))
     }
 }

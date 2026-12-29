@@ -13,24 +13,49 @@ class AssistantFailed(val error: AssistantError, val detail: String = "") : Exce
 object GeminiClient {
     const val MODEL = "gemini-3.5-flash-lite"
 
-    fun propose(apiKey: String, request: String, summary: JSONObject): String {
+    fun propose(apiKey: String, request: String, summary: JSONObject, extra: String? = null): String {
         return try {
-            once(apiKey, request, summary)
+            once(apiKey, request, summary, extra)
         } catch (e: AssistantFailed) {
             if (e.error != AssistantError.Server) throw e
             Thread.sleep(1500)
-            once(apiKey, request, summary)
+            once(apiKey, request, summary, extra)
         }
     }
 
-    private fun once(apiKey: String, request: String, summary: JSONObject): String {
+    fun <T> proposeValidated(
+        apiKey: String, request: String, summary: JSONObject, extra: String? = null,
+        validate: (String) -> T,
+    ): Pair<String, T> {
+        val raw = propose(apiKey, request, summary, extra)
+        return try {
+            raw to validate(raw)
+        } catch (e: AssistantRefused) {
+            val feedback = listOfNotNull(extra, refusalFeedback(raw, e)).joinToString("\n")
+            val retryRaw = propose(apiKey, request, summary, feedback)
+            retryRaw to validate(retryRaw)
+        }
+    }
+
+    internal fun refusalFeedback(raw: String, refused: AssistantRefused): String = """
+        A proposta anterior foi recusada pela validação local: ${refused.refusal} (${refused.detail}).
+        Proposta recusada: ${raw.take(4000)}
+        Gere uma proposta nova e completa, corrigindo só o problema. Lembre: add_effect aceita só type,
+        name ou layerId, motionId de effectIds, opacity (força 0 a 1) e color; efeito não tem startMs
+        nem durationMs; em camada criada nesta proposta o name do add_effect é o nome da camada criada.
+        Não invente ação, camada, preset, efeito nem campo.
+    """.trimIndent()
+
+    private fun once(apiKey: String, request: String, summary: JSONObject, extra: String?): String {
+        val parts = JSONArray()
+            .put(JSONObject().put("text", "Pedido do usuário: $request"))
+            .put(JSONObject().put("text", "Resumo da cena: $summary"))
+        if (!extra.isNullOrBlank()) parts.put(JSONObject().put("text", extra))
         val body = JSONObject()
             .put("systemInstruction", JSONObject().put("parts", JSONArray().put(JSONObject().put("text", systemPrompt()))))
             .put("contents", JSONArray().put(JSONObject()
                 .put("role", "user")
-                .put("parts", JSONArray()
-                    .put(JSONObject().put("text", "Pedido do usuário: $request"))
-                    .put(JSONObject().put("text", "Resumo da cena: $summary")))))
+                .put("parts", parts)))
             .put("generationConfig", JSONObject()
                 .put("maxOutputTokens", 4096)
                 .put("responseMimeType", "application/json")

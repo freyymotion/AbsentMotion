@@ -295,10 +295,29 @@ class AssistantActionsTest {
             AssistantRefusal.BadValue,
             refused("""{"actions":[{"type":"set_blend","layerId":7,"name":"mask"}]}"""),
         )
-        assertEquals(
-            AssistantRefusal.OutOfRange,
-            refused("""{"actions":[{"type":"add_effect","layerId":7,"motionId":"blur","opacity":2}]}"""),
+    }
+
+    @Test fun addEffectNormalizesModelSlips() {
+        val scene = scene()
+        val raw = """{"actions":[
+            {"type":"create_text","name":"Texto FREY","text":"FREY","size":160,"x":540,"y":960,"startMs":0,"durationMs":2000,"motionIn":"pop","motionInMs":400},
+            {"type":"add_effect","motionId":"glow","opacity":50,"startMs":0,"durationMs":2000}
+        ]}"""
+        val proposal = AssistantActions.propose(scene, 0, AssistantActions.parse(raw, scene, scene.totalTime, 0))
+        val created = proposal.scene.layers.first { it.label == "Texto FREY" }
+        val glow = created.effects.single { it["id"] == "absent.lightglow" }
+        assertEquals("3.000000", glow.children.first { it["name"] == "intensity" }["value"])
+        val byText = """{"actions":[
+            {"type":"create_text","name":"Texto FREY","text":"FREY","size":160},
+            {"type":"add_effect","name":"frey","motionId":"light-glow","opacity":0.5}
+        ]}"""
+        val second = AssistantActions.propose(scene, 0, AssistantActions.parse(byText, scene, scene.totalTime, 0))
+        assertTrue(second.scene.layers.first { it.label == "Texto FREY" }.effects.any { it["id"] == "absent.lightglow" })
+        val clamped = AssistantActions.propose(
+            scene, 0,
+            AssistantActions.parse("""{"actions":[{"type":"add_effect","layerId":7,"motionId":"blur","opacity":200}]}""", scene, scene.totalTime, 0),
         )
+        assertTrue(clamped.scene.layer(7)!!.effects.any { it["id"] == "absent.blur" })
     }
 
     @Test fun manualTeachesSpacingPresetsAndEffects() {

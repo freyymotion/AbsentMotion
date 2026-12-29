@@ -178,7 +178,7 @@ object AssistantActions {
                 }
                 "add_effect" -> {
                     val action = addEffectAction(item, scene)
-                    val target = action.layerId?.toString() ?: "name:${action.targetName}"
+                    val target = action.layerId?.toString() ?: action.targetName?.let { "name:${normalize(it)}" } ?: "implicit:$index"
                     if (!seen.add("$type:$target:${action.effect.id}")) throw AssistantRefused(AssistantRefusal.Duplicate, type)
                     action
                 }
@@ -305,12 +305,12 @@ object AssistantActions {
             }
             "remove_effect" -> {
                 keys(item, setOf("type", "layerId", "motionId"))
-                val effectId = item.optString("motionId")
-                if (AssistantManual.effect(effectId) == null) throw AssistantRefused(AssistantRefusal.UnknownEffect, effectId)
-                if (layer.effects.none { it["gen"] == null && it["id"] == "absent.$effectId" }) {
-                    throw AssistantRefused(AssistantRefusal.BadValue, effectId)
+                val effect = AssistantManual.effect(item.optString("motionId"))
+                    ?: throw AssistantRefused(AssistantRefusal.UnknownEffect, item.optString("motionId"))
+                if (layer.effects.none { it["gen"] == null && it["id"] == "absent.${effect.id}" }) {
+                    throw AssistantRefused(AssistantRefusal.BadValue, effect.id)
                 }
-                AssistantAction.RemoveEffect(layerId, effectId)
+                AssistantAction.RemoveEffect(layerId, effect.id)
             }
             else -> {
                 keys(item, setOf("type", "layerId", "name"))
@@ -325,8 +325,8 @@ object AssistantActions {
         keys(item, setOf("type", "layerId", "name", "motionId", "opacity", "color"))
         val effectId = item.optString("motionId")
         val effect = AssistantManual.effect(effectId) ?: throw AssistantRefused(AssistantRefusal.UnknownEffect, effectId)
-        val amount = optNumber(item, "opacity", 0.5)
-        if (amount !in 0.0..1.0) throw AssistantRefused(AssistantRefusal.OutOfRange, "add_effect")
+        val rawAmount = optNumber(item, "opacity", 0.5)
+        val amount = (if (rawAmount > 1.0 && rawAmount <= 100.0) rawAmount / 100.0 else rawAmount).coerceIn(0.0, 1.0)
         val color = optColor(item)
         if (item.has("layerId") && !item.isNull("layerId")) {
             val layerId = layerId(item)
@@ -335,8 +335,7 @@ object AssistantActions {
             return AssistantAction.AddEffect(layerId, null, effect, amount.toFloat(), color)
         }
         val name = optText(item, "name", 60)
-        if (name.isBlank()) throw AssistantRefused(AssistantRefusal.BadValue, "add_effect")
-        return AssistantAction.AddEffect(null, name, effect, amount.toFloat(), color)
+        return AssistantAction.AddEffect(null, name.ifBlank { null }, effect, amount.toFloat(), color)
     }
 
     fun propose(scene: Scene, playheadMs: Int, actions: List<AssistantAction>): AssistantProposal {
@@ -344,13 +343,16 @@ object AssistantActions {
         val changes = ArrayList<AssistantChange>()
         val motions = ArrayList<Pair<Long, AssistantMotion>>()
         val createdIds = HashMap<String, Long>()
+        val createdOrder = ArrayList<Long>()
         val effectActions = ArrayList<AssistantAction>()
         val newId = scene.freeLayerIds()
         for (action in actions) {
             when (action) {
                 is AssistantAction.CreateText -> {
                     val id = newId()
-                    createdIds[action.name] = id
+                    createdIds[normalize(action.name)] = id
+                    createdIds.putIfAbsent(normalize(action.text), id)
+                    createdOrder += id
                     val layer = textLayer(id, action)
                     next = next.add(layer)
                     changes += AssistantChange(action.name, AssistantField.Created, "-", "\"${action.text}\" ${action.startMs}–${action.startMs + action.durationMs} ms")
@@ -358,7 +360,8 @@ object AssistantActions {
                 }
                 is AssistantAction.CreateShape -> {
                     val id = newId()
-                    createdIds[action.name] = id
+                    createdIds[normalize(action.name)] = id
+                    createdOrder += id
                     val layer = shapeLayer(id, action)
                     next = next.add(layer)
                     changes += AssistantChange(
@@ -373,7 +376,7 @@ object AssistantActions {
             }
         }
         for (action in effectActions) {
-            next = applyEffect(next, createdIds, action, changes)
+            next = applyEffect(next, createdIds, createdOrder, action, changes)
         }
         for ((layerId, motion) in motions) {
             val beforeLayer = next.layer(layerId) ?: continue
@@ -391,13 +394,16 @@ object AssistantActions {
     }
 
     private fun applyEffect(
-        next: Scene, createdIds: Map<String, Long>, action: AssistantAction, changes: MutableList<AssistantChange>,
+        next: Scene, createdIds: Map<String, Long>, createdOrder: List<Long>,
+        action: AssistantAction, changes: MutableList<AssistantChange>,
     ): Scene = when (action) {
         is AssistantAction.AddEffect -> {
-            val layerId = action.layerId ?: createdIds[action.targetName]
+            val layerId = action.layerId
+                ?: action.targetName?.let { createdIds[normalize(it)] }
+                ?: if (action.targetName == null) createdOrder.lastOrNull() else null
             val layer = layerId?.let { next.layer(it) }
             if (layerId == null || layer == null) {
-                throw AssistantRefused(AssistantRefusal.UnknownLayer, action.targetName ?: "")
+                throw AssistantRefused(AssistantRefusal.UnknownLayer, action.targetName ?: "add_effect:name")
             }
             val props = LinkedHashMap<String, String>()
             props[action.effect.param] = formatFloats(floatArrayOf(action.effect.value(action.amount)))
@@ -643,9 +649,20 @@ object AssistantActions {
         }
     }
 
+    private val schemaFields = setOf(
+        "type", "layerId", "name", "text", "shape", "color", "size", "width", "height",
+        "x", "y", "rotation", "opacity", "startMs", "durationMs", "slot", "motionId", "ms",
+        "motionIn", "motionInMs", "motionOut", "motionOutMs", "motionLoop", "motionLoopMs",
+    )
+
     private fun keys(item: JSONObject, allowed: Set<String>) {
-        if (item.keys().asSequence().any { it !in allowed && !item.isNull(it) }) throw AssistantRefused(AssistantRefusal.BadValue, item.optString("type"))
+        val bad = item.keys().asSequence().firstOrNull { it !in allowed && it !in schemaFields && !item.isNull(it) }
+        if (bad != null) throw AssistantRefused(AssistantRefusal.BadValue, "${item.optString("type")}:$bad")
     }
+
+    internal fun normalize(text: String): String =
+        java.text.Normalizer.normalize(text.trim().lowercase(Locale.ROOT), java.text.Normalizer.Form.NFD)
+            .replace(Regex("\\p{Mn}+"), "")
 
     internal fun cleanJson(raw: String): String {
         var text = raw.trim()

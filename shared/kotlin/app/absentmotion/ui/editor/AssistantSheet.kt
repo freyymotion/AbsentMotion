@@ -36,12 +36,14 @@ import app.absentmotion.assistant.AssistantRefused
 import app.absentmotion.assistant.AssistantSettings
 import app.absentmotion.assistant.GeminiClient
 import app.absentmotion.editor.EditorState
+import app.absentmotion.model.Scene
 import app.absentmotion.platform.LocalContext
 import app.absentmotion.ui.theme.Am
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.json.JSONObject
 import java.util.Locale
 
 @Composable
@@ -51,6 +53,12 @@ internal fun AssistantSheet(state: EditorState, onClose: () -> Unit) {
     var request by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     var proposal by remember { mutableStateOf<AssistantProposal?>(null) }
+    var proposalRaw by remember { mutableStateOf<String?>(null) }
+    var lastRequest by remember { mutableStateOf("") }
+    var refineText by remember { mutableStateOf("") }
+    var variantsMode by remember { mutableStateOf(false) }
+    var variants by remember { mutableStateOf<List<Pair<String, AssistantProposal>>>(emptyList()) }
+    var selectedVariant by remember { mutableStateOf(0) }
     var error by remember { mutableStateOf<String?>(null) }
     val noKey = stringResource(R.string.assistant_error_no_key)
     val network = stringResource(R.string.assistant_error_network)
@@ -72,6 +80,7 @@ internal fun AssistantSheet(state: EditorState, onClose: () -> Unit) {
     val refusedWrongKind = stringResource(R.string.assistant_refused_wrong_kind)
     val refusedTooMany = stringResource(R.string.assistant_refused_too_many)
     val disabledNote = stringResource(R.string.assistant_disabled_note)
+    val variantsPartial = stringResource(R.string.assistant_variants_partial)
 
     fun clearPreview() {
         state.previewChange = null
@@ -86,6 +95,55 @@ internal fun AssistantSheet(state: EditorState, onClose: () -> Unit) {
         onDispose { state.previewChange = null }
     }
 
+    fun errorText(e: Exception): String = when (e) {
+        is AssistantFailed -> when (e.error) {
+            AssistantError.Network -> network
+            AssistantError.InvalidKey -> invalidKey
+            AssistantError.Quota -> quota
+            AssistantError.BadResponse -> badResponse
+            AssistantError.Refused -> refusedAnswer
+            AssistantError.ModelUnavailable -> modelUnavailable.format(e.detail)
+            AssistantError.Server -> server.format(e.detail)
+            AssistantError.InvalidRequest -> invalidRequest.format(e.detail)
+        }
+        is AssistantRefused -> when (e.refusal) {
+            AssistantRefusal.Empty -> refusedEmpty
+            AssistantRefusal.UnknownAction -> refusedUnknown.format(e.detail)
+            AssistantRefusal.Duplicate -> refusedDuplicate.format(e.detail)
+            AssistantRefusal.BadValue -> refusedBadValue.format(e.detail)
+            AssistantRefusal.OutOfRange -> refusedOutOfRange.format(e.detail)
+            AssistantRefusal.UnknownMotion, AssistantRefusal.UnknownEffect -> refusedUnknownMotion.format(e.detail)
+            AssistantRefusal.NotText -> refusedNotText
+            AssistantRefusal.UnknownLayer -> refusedUnknownLayer.format(e.detail)
+            AssistantRefusal.WrongKind -> refusedWrongKind.format(e.detail)
+            AssistantRefusal.TooMany -> refusedTooMany
+        }
+        else -> badResponse
+    }
+
+    fun summary(scene: Scene, playheadMs: Int): JSONObject = AssistantActions.summary(
+        state.project.totalTime,
+        state.project.fps,
+        state.groupNames.lastOrNull()?.takeIf { it.isNotBlank() },
+        scene,
+        state.selectedId,
+        playheadMs,
+    )
+
+    fun runOne(
+        apiKey: String, requestText: String, extra: String?, scene: Scene, playheadMs: Int,
+    ): Pair<String, AssistantProposal> = GeminiClient.proposeValidated(
+        apiKey, requestText, summary(scene, playheadMs), extra,
+    ) { raw ->
+        AssistantActions.propose(scene, playheadMs, AssistantActions.parse(raw, scene, state.project.totalTime, playheadMs))
+    }
+
+    fun show(pair: Pair<String, AssistantProposal>) {
+        proposalRaw = pair.first
+        proposal = pair.second
+        state.previewChange = { pair.second.scene }
+    }
+
     fun ask() {
         val settings = AssistantSettings(context)
         val apiKey = settings.apiKey()
@@ -93,55 +151,85 @@ internal fun AssistantSheet(state: EditorState, onClose: () -> Unit) {
             error = noKey
             return
         }
+        val requestText = request.trim()
+        val scene = state.scene
+        val playheadMs = state.timeMs
         busy = true
         error = null
         proposal = null
+        proposalRaw = null
+        variants = emptyList()
+        selectedVariant = 0
         clearPreview()
-        val scene = state.scene
-        val playheadMs = state.timeMs
-        val summary = AssistantActions.summary(
-            state.project.totalTime,
-            state.project.fps,
-            state.groupNames.lastOrNull()?.takeIf { it.isNotBlank() },
-            scene,
-            state.selectedId,
-            playheadMs,
-        )
         scope.launch {
             try {
-                val raw = withContext(Dispatchers.IO) { GeminiClient.propose(apiKey, request.trim(), summary) }
-                val actions = AssistantActions.parse(raw, scene, state.project.totalTime, playheadMs)
-                val made = AssistantActions.propose(scene, playheadMs, actions)
-                proposal = made
-                state.previewChange = { made.scene }
+                if (variantsMode) {
+                    val made = ArrayList<Pair<String, AssistantProposal>>()
+                    var firstError: Exception? = null
+                    val directions = listOf(
+                        "Variante 1 de 3: a leitura mais limpa e segura do pedido, hierarquia clara e pouso legível.",
+                        "Variante 2 de 3: outra composição de verdade, muda ritmo, posição e paleta em relação à variante 1.",
+                        "Variante 3 de 3: a mais ousada, com efeito ou preset de impacto, sem perder a leitura.",
+                    )
+                    for (direction in directions) {
+                        try {
+                            made += withContext(Dispatchers.IO) { runOne(apiKey, requestText, direction, scene, playheadMs) }
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            if (firstError == null) firstError = e
+                        }
+                    }
+                    if (made.isEmpty()) throw firstError ?: AssistantFailed(AssistantError.BadResponse)
+                    variants = made
+                    lastRequest = requestText
+                    show(made.first())
+                    if (made.size < directions.size) error = variantsPartial.format(made.size, directions.size)
+                } else {
+                    val made = withContext(Dispatchers.IO) { runOne(apiKey, requestText, null, scene, playheadMs) }
+                    lastRequest = requestText
+                    show(made)
+                }
             } catch (e: CancellationException) {
                 throw e
-            } catch (e: AssistantFailed) {
-                error = when (e.error) {
-                    AssistantError.Network -> network
-                    AssistantError.InvalidKey -> invalidKey
-                    AssistantError.Quota -> quota
-                    AssistantError.BadResponse -> badResponse
-                    AssistantError.Refused -> refusedAnswer
-                    AssistantError.ModelUnavailable -> modelUnavailable.format(e.detail)
-                    AssistantError.Server -> server.format(e.detail)
-                    AssistantError.InvalidRequest -> invalidRequest.format(e.detail)
-                }
-            } catch (e: AssistantRefused) {
-                error = when (e.refusal) {
-                    AssistantRefusal.Empty -> refusedEmpty
-                    AssistantRefusal.UnknownAction -> refusedUnknown.format(e.detail)
-                    AssistantRefusal.Duplicate -> refusedDuplicate.format(e.detail)
-                    AssistantRefusal.BadValue -> refusedBadValue.format(e.detail)
-                    AssistantRefusal.OutOfRange -> refusedOutOfRange.format(e.detail)
-                    AssistantRefusal.UnknownMotion, AssistantRefusal.UnknownEffect -> refusedUnknownMotion.format(e.detail)
-                    AssistantRefusal.NotText -> refusedNotText
-                    AssistantRefusal.UnknownLayer -> refusedUnknownLayer.format(e.detail)
-                    AssistantRefusal.WrongKind -> refusedWrongKind.format(e.detail)
-                    AssistantRefusal.TooMany -> refusedTooMany
-                }
             } catch (e: Exception) {
-                error = badResponse
+                error = errorText(e)
+            } finally {
+                busy = false
+            }
+        }
+    }
+
+    fun refine() {
+        val settings = AssistantSettings(context)
+        val apiKey = settings.apiKey()
+        val currentRaw = proposalRaw
+        if (!settings.enabled || apiKey == null) {
+            error = noKey
+            return
+        }
+        if (currentRaw == null || refineText.isBlank()) return
+        val scene = state.scene
+        val playheadMs = state.timeMs
+        val extra = """
+            Refine a proposta atual em vez de começar do zero. Mantenha o que o ajuste não citar.
+            Proposta atual: ${currentRaw.take(4000)}
+            Ajuste pedido pelo usuário: ${refineText.trim()}
+            Responda com a proposta completa já ajustada, no mesmo schema.
+        """.trimIndent()
+        busy = true
+        error = null
+        scope.launch {
+            try {
+                val made = withContext(Dispatchers.IO) { runOne(apiKey, lastRequest, extra, scene, playheadMs) }
+                variants = emptyList()
+                selectedVariant = 0
+                refineText = ""
+                show(made)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                error = errorText(e)
             } finally {
                 busy = false
             }
@@ -167,6 +255,17 @@ internal fun AssistantSheet(state: EditorState, onClose: () -> Unit) {
                 enabled = !busy,
             )
             Spacer(Modifier.height(10.dp))
+            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) {
+                Action(
+                    stringResource(R.string.assistant_variants), Modifier.weight(1f),
+                    primary = variantsMode, enabled = !busy,
+                ) { variantsMode = !variantsMode }
+            }
+            if (variantsMode) {
+                Spacer(Modifier.height(6.dp))
+                Text(stringResource(R.string.assistant_variants_cost), color = Am.OnDarkDim, fontSize = 13.sp, lineHeight = 18.sp)
+            }
+            Spacer(Modifier.height(10.dp))
             if (busy) {
                 Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) {
                     CircularProgressIndicator(Modifier.height(20.dp), color = Am.Accent, strokeWidth = 2.dp)
@@ -176,6 +275,20 @@ internal fun AssistantSheet(state: EditorState, onClose: () -> Unit) {
             }
             error?.let {
                 Text(it, color = Am.OnDark, fontSize = 14.sp, lineHeight = 20.sp)
+                Spacer(Modifier.height(10.dp))
+            }
+            if (variants.size > 1) {
+                Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) {
+                    variants.forEachIndexed { index, pair ->
+                        Action(
+                            stringResource(R.string.assistant_variant_n, index + 1), Modifier.weight(1f),
+                            primary = index == selectedVariant, enabled = !busy,
+                        ) {
+                            selectedVariant = index
+                            show(pair)
+                        }
+                    }
+                }
                 Spacer(Modifier.height(10.dp))
             }
             proposal?.let { made ->
@@ -209,12 +322,29 @@ internal fun AssistantSheet(state: EditorState, onClose: () -> Unit) {
                     Text("${change.layerName} · $label: ${change.before} → ${change.after}$gradient$keyframe", color = Am.OnDarkDim, fontSize = 14.sp, lineHeight = 20.sp)
                 }
                 Spacer(Modifier.height(12.dp))
+                OutlinedTextField(
+                    refineText,
+                    { refineText = it.take(500) },
+                    Modifier.fillMaxWidth(),
+                    label = { Text(stringResource(R.string.assistant_refine_hint)) },
+                    minLines = 1,
+                    maxLines = 3,
+                    enabled = !busy,
+                )
+                Spacer(Modifier.height(10.dp))
+                Action(
+                    stringResource(R.string.assistant_refine), Modifier.fillMaxWidth(),
+                    enabled = !busy && refineText.isNotBlank(),
+                ) { refine() }
+                Spacer(Modifier.height(10.dp))
                 Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) {
-                    Action(stringResource(R.string.cancel), Modifier.weight(1f)) {
+                    Action(stringResource(R.string.cancel), Modifier.weight(1f), enabled = !busy) {
                         proposal = null
+                        proposalRaw = null
+                        variants = emptyList()
                         clearPreview()
                     }
-                    Action(stringResource(R.string.apply), Modifier.weight(1f), primary = true) {
+                    Action(stringResource(R.string.apply), Modifier.weight(1f), primary = true, enabled = !busy) {
                         clearPreview()
                         state.edit { made.scene }
                         onClose()

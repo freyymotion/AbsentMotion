@@ -50,7 +50,18 @@ object AssistantManual {
         AssistantEffect("glitch", "distort", "intensity", 0f, 1f, "blocos deslocados e canais fora do lugar"),
     )
 
-    fun effect(id: String?): AssistantEffect? = effects.firstOrNull { it.id == id }
+    private val effectAliases = mapOf(
+        "glow" to "lightglow", "neon" to "lightglow", "rgb" to "rgbsplit",
+        "shake" to "autoshake", "pulse" to "pulsesize", "crt" to "scanlines",
+    )
+
+    fun effect(id: String?): AssistantEffect? {
+        val raw = id?.trim()?.lowercase().orEmpty()
+        if (raw.isBlank()) return null
+        val squashed = raw.replace(Regex("[-_\\s]+"), "")
+        val wanted = effectAliases[raw] ?: effectAliases[squashed] ?: squashed
+        return effects.firstOrNull { it.id == wanted }
+    }
 
     val blends = listOf(
         "normal", "multiply", "darken", "darker-color", "color-burn", "linear-burn",
@@ -80,6 +91,8 @@ object AssistantManual {
         $fx
         Efeito é tempero: no máximo 2 por camada, e só quando o pedido ou o clima pede. Glow pede fundo escuro.
         add_effect em camada criada nesta proposta: use name igual ao nome da camada criada, sem layerId.
+        Efeito não tem startMs nem durationMs: dura o tempo da camada. Em add_effect só vão type, name ou
+        layerId, motionId, opacity (força 0 a 1) e color quando o efeito usa cor.
         remove_effect {layerId, motionId} tira efeito aplicado. Camada em layers lista os efeitos dela em effects.
         Blending com set_blend {layerId, name}: ${blends.joinToString(", ")}.
         screen/lighten clareiam sobre fundo escuro; multiply/darken escurecem; overlay/soft-light dão contraste suave.
@@ -95,7 +108,8 @@ object AssistantManual {
         Palavra inteira numa camada só é o padrão; letra por camada só quando cada letra anima ou tem cor própria.
         Linha de palavras: largura da palavra = soma das letras; mesmo cálculo entre palavras, respiro de 0.35 * size.
         EXEMPLOS:
-        Pop: create_text com motionIn pop 400ms + add_effect lightglow opacity 0.5 se fundo escuro; pouso legível.
+        Pop: {"type":"create_text","name":"FREY","text":"FREY","size":160,"motionIn":"pop","motionInMs":400}
+        + {"type":"add_effect","name":"FREY","motionId":"lightglow","opacity":0.5} se fundo escuro; pouso legível.
         Fade em sequência: 3 create_text, motionIn fade 500ms, startMs 0/150/300, mesmo y, x pelo espaçamento acima.
         Título com forma: create_shape rounded-rectangle atrás (startMs 0, motionIn slide-up), create_text por cima
         (startMs 120, motionIn pop), forma maior que o texto com respiro de 0.6 * size de cada lado.
