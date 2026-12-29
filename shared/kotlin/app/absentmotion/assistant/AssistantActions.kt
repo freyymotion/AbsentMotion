@@ -393,7 +393,6 @@ object AssistantActions {
                         )
                     }
                 }
-                else -> current
             }
         }
     }
