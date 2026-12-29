@@ -51,8 +51,62 @@ class CaptionsTest {
         val chunks = chunkWords(slow, 10)
         assertTrue(chunks.all { it.endMs - it.startMs <= 3000 })
         assertEquals(slow.size, chunks.sumOf { it.text.split(' ').size })
-        assertEquals(Chunk("held", 11_000, 14_000), chunks.last())
+        assertEquals(Chunk("held", 11_000, 14_000, listOf(Word("held", 11_000, 16_000))), chunks.last())
         assertTrue(chunkWords(emptyList(), 4).isEmpty())
+    }
+
+    @Test fun chunksKeepTheirWordsForKaraoke() {
+        val chunks = chunkWords(spoken, 4)
+        assertEquals(spoken.subList(0, 2), chunks[0].words)
+        assertEquals(spoken.subList(2, 6), chunks[1].words)
+        assertEquals(spoken, chunks.flatMap { it.words })
+    }
+
+    @Test fun karaokeUnitsFollowWordTimingWithMinimumAndCaps() {
+        val chunk = Chunk("hello there friend", 0, 2000, listOf(Word("hello", 0, 300), Word("there", 400, 460), Word("friend", 1500, 1900)))
+        val srt = Chunk("srt line", 2500, 3500)
+        assertEquals(
+            listOf(Chunk("hello", 0, 400), Chunk("there", 400, 650), Chunk("friend", 1500, 2000), srt),
+            captionUnits(listOf(chunk, srt), karaoke = true),
+        )
+        assertEquals(listOf(chunk, srt), captionUnits(listOf(chunk, srt), karaoke = false))
+        val late = Chunk("late", 0, 1000, listOf(Word("late", 1200, 1500)))
+        assertEquals(listOf(Chunk("late", 0, 1000)), captionUnits(listOf(late), karaoke = true))
+    }
+
+    @Test fun karaokeLayersAreOneWordAtATimeInTheCaptionStyle() {
+        val scene = Scene.create("t", 1080, 1920, 30, 0)
+        val chunk = Chunk("hello there", 0, 1050, listOf(Word("hello", 0, 300), Word("there", 500, 900)))
+        val style = CaptionStyle(color = 0xFFFFE14D.toInt(), position = CaptionPosition.Top, karaoke = true,
+            outlineColor = 0xFF123456.toInt(), outlineThickness = 13)
+        val layers = scene.captionLayers(listOf(chunk), style, { "Caption $it" }) { _, size -> size * 3.5f }
+        assertEquals(listOf("hello", "there"), layers.map { it.content })
+        assertEquals(listOf("Caption 1", "Caption 2"), layers.map { it.label })
+        assertEquals(listOf(0 to 465, 500 to 1065), layers.map { it.startTime to it.endTime })
+        assertTrue(layers.all { it.fillColor == 0xFFFFE14D.toInt() && it.borders.single().color == 0xFF123456.toInt() && it.borders.single().size == 13f })
+        assertEquals(layers[0].location[1], layers[1].location[1], 0f)
+        assertTrue(layers[0].location[1] < 960f)
+        val phrase = scene.captionLayers(listOf(chunk), style.copy(karaoke = false), { "Caption $it" }) { _, size -> size }
+        assertEquals(listOf("hello there"), phrase.map { it.content })
+        val srt = scene.srtChunks("00:00:01,000 --> 00:00:02,000\nHi there\n")
+        assertEquals(listOf("Hi there"), scene.captionLayers(srt, style) { _, size -> size }.map { it.content })
+    }
+
+    @Test fun reviewEditsKeepWordTimingsOnlyWhenTheWordCountMatches() {
+        val chunk = Chunk("hello there", 100, 1100, listOf(Word("hello", 100, 500), Word("there", 600, 1000, glued = true)))
+        val srt = Chunk("old line", 2000, 3000)
+        val same = reviewedCaptions(listOf(chunk), listOf("goodbye friend")).single()
+        assertEquals("goodbye friend", same.text)
+        assertEquals(listOf(Word("goodbye", 100, 500), Word("friend", 600, 1000, glued = true)), same.words)
+        assertEquals(listOf("goodbye", "friend"), captionUnits(listOf(same), karaoke = true).map { it.text })
+        val fewer = reviewedCaptions(listOf(chunk), listOf("goodbye")).single()
+        assertEquals(Chunk("goodbye", 100, 1100), fewer)
+        assertEquals(listOf(fewer), captionUnits(listOf(fewer), karaoke = true))
+        val more = reviewedCaptions(listOf(chunk), listOf("goodbye my friend")).single()
+        assertTrue(more.words.isEmpty())
+        assertEquals(chunk, reviewedCaptions(listOf(chunk), listOf("hello there")).single())
+        assertEquals(chunk, reviewedCaptions(listOf(chunk), emptyList()).single())
+        assertEquals(listOf(Chunk("new line", 2000, 3000)), reviewedCaptions(listOf(chunk, srt), listOf("  ", "new line")))
     }
 
     @Test fun soundIsResampledTo16kMonoWithoutSeams() = runBlocking {

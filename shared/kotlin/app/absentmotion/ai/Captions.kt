@@ -45,7 +45,7 @@ import kotlin.math.roundToInt
 
 data class Word(val text: String, val startMs: Int, val endMs: Int, val glued: Boolean = false)
 
-data class Chunk(val text: String, val startMs: Int, val endMs: Int)
+data class Chunk(val text: String, val startMs: Int, val endMs: Int, val words: List<Word> = emptyList())
 
 enum class CaptionPosition { Top, Middle, Bottom }
 
@@ -54,7 +54,7 @@ data class CaptionStyle(
     val outline: Boolean = true, val position: CaptionPosition = CaptionPosition.Bottom, val maxWords: Int = 4,
     val english: Boolean = false, val highPrecision: Boolean = false,
     val outlineColor: Int = StyleColors.Black, val outlineThickness: Int = 6,
-    val language: String = "auto",
+    val language: String = "auto", val karaoke: Boolean = false,
 ) {
     val effectiveLanguage: String get() = if (language != "auto") language else if (english) "en" else "auto"
 }
@@ -97,6 +97,7 @@ private const val MAX_CAPTION_MS = 3000
 private const val PAUSE_MS = 500
 private const val HANG_MS = 150
 private const val MIN_CAPTION_MS = 700
+internal const val MIN_KARAOKE_MS = 250
 private const val SENTENCE_ENDS = ".?!…。？！"
 private const val PHRASE_ENDS = ",;:、，；："
 
@@ -156,7 +157,40 @@ fun chunkWords(words: List<Word>, maxWords: Int): List<Chunk> {
         val next = pieces.getOrNull(i + 1)?.first()?.startMs ?: Int.MAX_VALUE
         val end = minOf(maxOf(piece.last().endMs + HANG_MS, start + MIN_CAPTION_MS), next, start + MAX_CAPTION_MS)
         val text = piece.zipWithNext().joinToString("", piece.first().text) { (_, b) -> (if (b.glued) "" else " ") + b.text }
-        Chunk(text, start, maxOf(end, start + 1))
+        Chunk(text, start, maxOf(end, start + 1), piece.toList())
+    }
+}
+
+internal fun reviewedCaptions(chunks: List<Chunk>, texts: List<String>): List<Chunk> =
+    chunks.mapIndexedNotNull { i, chunk ->
+        val edited = (texts.getOrNull(i) ?: chunk.text).trim()
+        when {
+            edited.isEmpty() -> null
+            edited == chunk.text -> chunk
+            else -> {
+                val tokens = edited.split(Regex("\\s+")).filter { it.isNotEmpty() }
+                if (chunk.words.isNotEmpty() && tokens.size == chunk.words.size)
+                    chunk.copy(text = edited, words = chunk.words.mapIndexed { at, word -> word.copy(text = tokens[at]) })
+                else chunk.copy(text = edited, words = emptyList())
+            }
+        }
+    }
+
+internal fun captionUnits(chunks: List<Chunk>, karaoke: Boolean): List<Chunk> {
+    if (!karaoke) return chunks
+    val expanded = ArrayList<Pair<Chunk, Int>>()
+    for (chunk in chunks) {
+        val words = chunk.words.filter { it.text.isNotBlank() && it.startMs < chunk.endMs }
+        if (words.isEmpty()) expanded += chunk.copy(words = emptyList()) to chunk.endMs
+        else for (word in words) {
+            val start = maxOf(word.startMs, chunk.startMs)
+            val end = maxOf(word.endMs + HANG_MS, start + MIN_KARAOKE_MS)
+            expanded += Chunk(word.text, start, end) to chunk.endMs
+        }
+    }
+    return expanded.mapIndexed { i, (unit, cap) ->
+        val next = expanded.getOrNull(i + 1)?.first?.startMs ?: Int.MAX_VALUE
+        unit.copy(endMs = maxOf(minOf(unit.endMs, cap, next), unit.startMs + 1))
     }
 }
 
@@ -186,8 +220,9 @@ internal fun Scene.captionLayers(
             ?.let { it.substring(head.length, it.length - tail.length).toIntOrNull() }
     }.maxOrNull() ?: 0)
     val wrap = captionWrap(width)
-    val starts = chunks.map { frameAt(it.startMs) }
-    return chunks.mapIndexed { i, chunk ->
+    val units = captionUnits(chunks, style.karaoke)
+    val starts = units.map { frameAt(it.startMs) }
+    return units.mapIndexed { i, chunk ->
         val lastFrame = maxOf(starts[i], min(frameAt(chunk.endMs - 1), (starts.getOrNull(i + 1) ?: Int.MAX_VALUE) - 1))
         var size = captionSize(width, height, style.sizePercent)
         var tall = measure(chunk.text, size)

@@ -32,6 +32,8 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -71,8 +73,10 @@ import app.absentmotion.ai.CAPTION_LANGUAGES
 import app.absentmotion.ai.CaptionModel
 import app.absentmotion.ai.CaptionPosition
 import app.absentmotion.ai.CaptionStyle
+import app.absentmotion.ai.Chunk
 import app.absentmotion.ai.addCaptions
 import app.absentmotion.ai.recogniseCaptions
+import app.absentmotion.ai.reviewedCaptions
 import app.absentmotion.ai.srtChunks
 import app.absentmotion.ai.srtText
 import app.absentmotion.platform.readAtMost
@@ -127,7 +131,7 @@ private fun CaptionPosition.labelRes() = when (this) {
     CaptionPosition.Bottom -> R.string.caption_position_bottom
 }
 
-private enum class Phase { Choose, Confirm, Download, Work }
+private enum class Phase { Choose, Confirm, Download, Work, Review }
 
 internal fun captionRemainingSeconds(elapsedMs: Long, progress: Float): Long? {
     if (elapsedMs < 2_000L || !progress.isFinite()) return null
@@ -193,6 +197,8 @@ internal fun CaptionsSheet(state: EditorState, clipId: Long? = null, onClose: ()
     var message by remember { mutableStateOf("") }
     var job by remember { mutableStateOf<Job?>(null) }
     app.absentmotion.ui.theme.ThemeFade.Hold(phase == Phase.Work || phase == Phase.Download)
+    var review by remember { mutableStateOf<List<Chunk>>(emptyList()) }
+    var reviewTexts by remember { mutableStateOf<List<String>>(emptyList()) }
     var browsing by remember { mutableStateOf(false) }
     var choosingLanguage by remember { mutableStateOf(false) }
     var advancedOpen by remember { mutableStateOf(false) }
@@ -208,8 +214,25 @@ internal fun CaptionsSheet(state: EditorState, clipId: Long? = null, onClose: ()
             catch (e: Exception) { message = app.absentmotion.i18n.failureText(context.getString(R.string.caption_unable), e) }
             catch (_: OutOfMemoryError) { message = context.getString(R.string.caption_out_of_memory) }
             catch (_: LinkageError) { message = context.getString(R.string.caption_unavailable_build) }
-            finally { job = null; phase = Phase.Choose }
+            finally { job = null; if (phase == Phase.Work || phase == Phase.Download) phase = Phase.Choose }
         }
+    }
+    fun openReview(chunks: List<Chunk>) {
+        review = chunks
+        reviewTexts = chunks.map { it.text }
+        message = ""
+        phase = Phase.Review
+    }
+    fun cancelReview() {
+        review = emptyList()
+        reviewTexts = emptyList()
+        phase = Phase.Choose
+    }
+    fun applyReview() {
+        val edited = reviewedCaptions(review, reviewTexts)
+        if (edited.isEmpty()) return
+        state.addCaptions(edited, style, fonts)
+        onClose()
     }
     suspend fun captions() {
         phase = Phase.Work
@@ -220,8 +243,7 @@ internal fun CaptionsSheet(state: EditorState, clipId: Long? = null, onClose: ()
             scope.launch { if (phase == Phase.Work && job?.isActive == true) { progress = fraction; status = text } }
         }
         coroutineContext.ensureActive()
-        state.addCaptions(chunks, style, fonts)
-        onClose()
+        openReview(chunks)
     }
     fun generate() {
         if (chosen.any { id -> sources.none { it.id == id } }) { message = context.getString(R.string.ai_no_sound_to_caption); return }
@@ -232,8 +254,7 @@ internal fun CaptionsSheet(state: EditorState, clipId: Long? = null, onClose: ()
             val text = withContext(Dispatchers.IO) { context.contentResolver.openInputStream(uri)?.use { srtText(it.readAtMost(MaxSrtBytes)) } }
                 ?: error(context.getString(R.string.caption_unable))
             val chunks = snapshot.srtChunks(text, chosen.singleOrNull()).ifEmpty { error(context.getString(R.string.caption_srt_empty)) }
-            state.addCaptions(chunks, style, fonts)
-            onClose()
+            openReview(chunks)
         }
     }
     fun download() = start {
@@ -250,12 +271,14 @@ internal fun CaptionsSheet(state: EditorState, clipId: Long? = null, onClose: ()
             running != null -> running.cancel()
             browsing -> browsing = false
             choosingLanguage -> choosingLanguage = false
+            phase == Phase.Review -> cancelReview()
             else -> onClose()
         }
     }
 
     val working = phase == Phase.Download || phase == Phase.Work
     val subSheet = browsing || choosingLanguage
+    val expanded = subSheet || phase == Phase.Review
     val scrimTap by rememberUpdatedState { if (!working && !subSheet) dismiss() }
     if (state.sourcePick == null) Dialog(::dismiss, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false, dismissOnClickOutside = false)) {
         val wide = app.absentmotion.ui.adaptive.adaptiveWindowIsWide()
@@ -264,8 +287,8 @@ internal fun CaptionsSheet(state: EditorState, clipId: Long? = null, onClose: ()
             Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { scrimTap() } }.windowInsetsPadding(WindowInsets.safeDrawing),
             if (deskLayout) Alignment.Center else Alignment.BottomCenter,
         ) {
-            val sheetMax = captionSheetHeight(maxWidth.value, maxHeight.value, subSheet).dp
-            val sheetSize = if (wide) Modifier.fillMaxSize() else if (subSheet) Modifier.height(sheetMax) else Modifier.heightIn(max = sheetMax)
+            val sheetMax = captionSheetHeight(maxWidth.value, maxHeight.value, expanded).dp
+            val sheetSize = if (wide) Modifier.fillMaxSize() else if (expanded) Modifier.height(sheetMax) else Modifier.heightIn(max = sheetMax)
             Column(
                 Modifier.then(if (wide) Modifier else Modifier.widthIn(max = 560.dp)).fillMaxWidth().then(sheetSize).clip(SheetShape).background(Am.Panel)
                     .pointerInput(Unit) { detectTapGestures { } },
@@ -278,6 +301,13 @@ internal fun CaptionsSheet(state: EditorState, clipId: Long? = null, onClose: ()
                         minHeight = minOf(sheetMax, 300.dp),
                         onCancel = { phase = Phase.Choose },
                         onDownload = { download() },
+                    )
+                    phase == Phase.Review -> ReviewScreen(
+                        chunks = review,
+                        texts = reviewTexts,
+                        onText = { at, text -> reviewTexts = reviewTexts.mapIndexed { i, old -> if (i == at) text else old } },
+                        onCancel = ::cancelReview,
+                        onApply = ::applyReview,
                     )
                     working -> WorkingScreen(
                         phase = phase,
@@ -373,6 +403,8 @@ private fun SetupScreen(
                                 if (style.highPrecision) 1 else 0) { onStyle(style.copy(highPrecision = it == 1)) }
                         }
                     }
+                    Line(stringResource(R.string.caption_karaoke)) { ThinSwitch(style.karaoke) { onStyle(style.copy(karaoke = it)) } }
+                    if (style.karaoke) Text(stringResource(R.string.caption_karaoke_hint), Modifier.fillMaxWidth().padding(bottom = 8.dp), color = Am.OnDarkDim, fontSize = 12.sp, lineHeight = 16.sp)
                 }
                 Spacer(Modifier.height(10.dp))
                 Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Am.Field).padding(horizontal = 12.dp)) {
@@ -430,6 +462,40 @@ private fun SetupScreen(
                 Action(stringResource(R.string.caption_import_srt), Modifier.weight(1f), onClick = onImport)
                 Action(stringResource(R.string.caption_generate), Modifier.weight(1f), primary = true, onClick = onGenerate)
             }
+        }
+    }
+}
+
+private fun captionClock(ms: Int): String {
+    val tenths = (ms.coerceAtLeast(0) / 100).toLong()
+    return formatClock(tenths / 10) + "." + (tenths % 10)
+}
+
+@Composable
+private fun ReviewScreen(chunks: List<Chunk>, texts: List<String>, onText: (Int, String) -> Unit, onCancel: () -> Unit, onApply: () -> Unit) {
+    Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.caption_review_title), Modifier.weight(1f), color = Am.OnDark, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            BarButton(ChromeIcons.Close, stringResource(R.string.action_close), Modifier.size(40.dp), onClick = onCancel)
+        }
+        Text(stringResource(R.string.caption_review_hint), Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), color = Am.OnDarkDim, fontSize = 13.sp, lineHeight = 18.sp)
+        LazyColumn(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            itemsIndexed(chunks) { at, chunk ->
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(captionClock(chunk.startMs), Modifier.width(52.dp), color = Am.OnDarkDim, fontSize = 12.sp, maxLines = 1)
+                    Box(Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(Am.Field).padding(horizontal = 12.dp, vertical = 10.dp)) {
+                        BasicTextField(
+                            texts.getOrElse(at) { chunk.text }, { onText(at, it) }, Modifier.fillMaxWidth(),
+                            textStyle = TextStyle(color = Am.OnDark, fontSize = 14.sp, lineHeight = 18.sp).withUiFont(),
+                            cursorBrush = SolidColor(Am.Accent), maxLines = 3,
+                        )
+                    }
+                }
+            }
+        }
+        Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Action(stringResource(R.string.cancel), Modifier.weight(1f), onClick = onCancel)
+            Action(stringResource(R.string.apply), Modifier.weight(1f), primary = true, enabled = texts.any { it.isNotBlank() }, onClick = onApply)
         }
     }
 }
@@ -503,8 +569,9 @@ private fun PreviewSample(style: CaptionStyle, library: FontLibrary?) {
         CaptionPosition.Bottom -> Alignment.BottomCenter
     }
     Box(Modifier.fillMaxWidth().height(96.dp).clip(ChoiceShape).background(Am.Field).padding(8.dp), alignment) {
+        val sample = stringResource(R.string.caption_preview_text)
         Text(
-            stringResource(R.string.caption_preview_text),
+            if (style.karaoke) sample.substringBefore(' ') else sample,
             color = Color(style.color),
             fontSize = (style.sizePercent / 100f * 16f).sp,
             fontFamily = rememberFontFamily(fonts, style.font, download = false),
