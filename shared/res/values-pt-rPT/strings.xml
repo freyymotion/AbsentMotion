@@ -4043,4 +4043,8 @@
     <string name="lite_send_full">Enviar pro FREY SOUND</string>
     <string name="lite_selected_none">Toca num clipe</string>
     <string name="lite_beats">%1$d marcador(es) de beat</string>
+    <string name="lite_markers">Marcações</string>
+    <string name="lite_markers_copy">Copiar marcações</string>
+    <string name="lite_markers_paste">Colar marcações</string>
+    <string name="lite_markers_copied">Marcações copiadas. Cola no outro app.</string>
 </resources>
