@@ -4160,6 +4160,7 @@
     <string name="frey_sound_markers_imported">Imported %1$d marker(s)</string>
     <string name="frey_sound_bridge_failed">Could not use the FREY SOUND bridge file.</string>
     <string name="lite_title">FREY SOUND Lite</string>
+    <string name="lite_reference">Reference</string>
     <string name="lite_subtitle">Sonorize without the mess</string>
     <string name="lite_open">FREY SOUND Lite</string>
     <string name="lite_empty">No audio yet. Add music, voice or SFX and it shows up here, organized.</string>
