@@ -513,7 +513,39 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                                 if (uris == null) {
                                     Toast.makeText(context, bridgeFailedText, Toast.LENGTH_LONG).show()
                                 } else {
-                                    runCatching { shareFiles(context, uris, "*@Composable
+                                    runCatching { shareFiles(context, uris, "*/*", title) }
+                                        .onFailure { Toast.makeText(context, bridgeFailedText, Toast.LENGTH_LONG).show() }
+                                }
+                                fullOpen = false
+                            }
+                        }.padding(vertical = 15.dp),
+                    Alignment.Center,
+                ) {
+                    Text(
+                        stringResource(R.string.lite_send_full),
+                        color = if (selected != null) LiteOnLilac else LiteSecondary,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LiteRoundButton(icon: ImageVector, onClick: () -> Unit) {
+    Box(
+        Modifier.size(40.dp).clip(CircleShape).background(Color.Black)
+            .border(1.dp, LiteGrid, CircleShape)
+            .clickable(onClick = onClick),
+        Alignment.Center,
+    ) {
+        Icon(icon, null, Modifier.size(18.dp), tint = Color.White)
+    }
+}
+
+@Composable
 private fun LiteToolAction(
     label: String,
     icon: ImageVector,

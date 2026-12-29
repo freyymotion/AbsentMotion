@@ -719,7 +719,7 @@
     "ui/editor/FreySoundLiteScreen.kt": {
       "swift": [],
       "reason": "FREY SOUND Lite sonorization timeline is Android-first in the Frey Motion fork; not yet in the iPhone app",
-      "hash": "12354b33b3d5"
+      "hash": "ac0b94e54159"
     }
   },
   "strings": {
