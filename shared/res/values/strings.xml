@@ -3961,4 +3961,8 @@
     <string name="animation_preset_import_failed">Could not import. Use an image, Alight XML, .amproj or preset file.</string>
     <string name="animation_preset_imported">Imported %1$d file(s) to the drawer</string>
     <string name="animation_preset_preview_loading">Rendering preview…</string>
+    <string name="caption_karaoke">Karaoke (word by word)</string>
+    <string name="caption_karaoke_hint">Each word appears on its own, in time with the voice. Imported SRT captions stay as phrases.</string>
+    <string name="caption_review_title">Review captions</string>
+    <string name="caption_review_hint">Edit the text before applying. Leave a caption empty to skip it.</string>
 </resources>
