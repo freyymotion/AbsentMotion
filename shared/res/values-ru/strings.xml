@@ -3993,6 +3993,8 @@
     <string name="assistant_field_rotation">Rotation</string>
     <string name="assistant_field_timing">Timing</string>
     <string name="assistant_field_motion_loop">Loop animation</string>
+    <string name="assistant_field_effect">Effect</string>
+    <string name="assistant_field_blend">Blending</string>
     <string name="assistant_refused_unknown_layer">The proposal named a layer that is not in this scene: %1$s</string>
     <string name="assistant_refused_wrong_kind">The proposal tried to change a layer this assistant cannot edit: %1$s</string>
     <string name="assistant_refused_too_many">The proposal had too many changes. Ask for a smaller scene.</string>
