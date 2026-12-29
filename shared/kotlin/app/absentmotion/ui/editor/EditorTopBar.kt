@@ -187,6 +187,9 @@ fun EditorTopBar(state: EditorState, onExit: () -> Unit, modifier: Modifier = Mo
             TopButton(PanelIcons.Star, stringResource(R.string.animation_presets_title), color, cell.enterFade()) {
                 act { state.playing = false; state.animationPresetsOpen = true }
             }
+            TopButton(AudioIcons.Speaker, stringResource(R.string.lite_open), color, cell.enterFade()) {
+                act { state.freySoundLiteOpen = true }
+            }
             TopButton(ChromeIcons.Gear, stringResource(R.string.topbar_project_settings), color, cell.enterFade().tutorialTarget("gear")) { act { settingsOpen = true } }
             val exportLabel = stringResource(if (state.inGroup) R.string.export_group else R.string.topbar_export_share)
             val export = {

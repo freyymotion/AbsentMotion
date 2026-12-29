@@ -250,6 +250,7 @@ private fun EditorMain(state: EditorState, onExit: () -> Unit) {
         if (state.beatLinkOpen) state.selectedLayer?.takeIf { it.soundUri != null }?.let { BeatLinkSheet(state, it) { state.beatLinkOpen = false } }
         if (state.assistantOpen) AssistantSheet(state) { state.assistantOpen = false }
         if (state.animationPresetsOpen) AnimationPresetDrawer(state) { state.animationPresetsOpen = false }
+        if (state.freySoundLiteOpen) app.absentmotion.ui.editor.panels.NativeOverlayLayer { FreySoundLiteScreen(state) { state.freySoundLiteOpen = false } }
         LiveEditorLink(state)
     }
 }
