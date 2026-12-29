@@ -3835,6 +3835,9 @@
     <string name="assistant_error_invalid_key">Gemini refused the key. Check it in Settings.</string>
     <string name="assistant_error_quota">Gemini quota reached. Try again later.</string>
     <string name="assistant_error_bad_response">Gemini sent an unreadable answer. Nothing was changed.</string>
+    <string name="assistant_error_model_unavailable">Gemini model unavailable for this key (%1$s). Nothing was changed.</string>
+    <string name="assistant_error_server">Gemini server busy or down (%1$s). Try again later. Nothing was changed.</string>
+    <string name="assistant_error_invalid_request">Gemini rejected the request format (%1$s). Nothing was changed.</string>
     <string name="assistant_error_refused">Gemini did not propose a change.</string>
     <string name="assistant_refused_empty">The proposal had no changes.</string>
     <string name="assistant_refused_unknown">The proposal asked for something this assistant cannot do: %1$s</string>
