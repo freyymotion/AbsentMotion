@@ -79,4 +79,6 @@
     <string name="assistant_gradient_to_solid">gradient fill → solid colour</string>
     <string name="assistant_field_color">Colour</string>
     <string name="assistant_refine_hint">Refine this proposal, e.g. faster, change the colour</string>
+    <string name="sfx_filter_favorites">Favourites</string>
+    <string name="sfx_favorite">Favourite</string>
 </resources>
