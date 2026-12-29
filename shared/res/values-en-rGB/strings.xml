@@ -78,4 +78,5 @@
     <string name="depth_heat_hint">The same, in colours you can change</string>
     <string name="assistant_gradient_to_solid">gradient fill → solid colour</string>
     <string name="assistant_field_color">Colour</string>
+    <string name="assistant_refine_hint">Refine this proposal, e.g. faster, change the colour</string>
 </resources>
