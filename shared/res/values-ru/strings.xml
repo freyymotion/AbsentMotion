@@ -4059,4 +4059,10 @@
     <string name="sfx_imported">Imported %1$d sound(s) to the drawer</string>
     <string name="sfx_import_failed">Could not import. Use audio files from your phone.</string>
     <string name="sfx_inserted">Sound inserted</string>
+    <string name="frey_sound_edit">Edit in FREY SOUND</string>
+    <string name="frey_sound_export_markers">Export markers for FREY SOUND</string>
+    <string name="frey_sound_import_markers">Import markers from FREY SOUND</string>
+    <string name="frey_sound_markers_exported">Markers exported for FREY SOUND</string>
+    <string name="frey_sound_markers_imported">Imported %1$d marker(s)</string>
+    <string name="frey_sound_bridge_failed">Could not use the FREY SOUND bridge file.</string>
 </resources>
