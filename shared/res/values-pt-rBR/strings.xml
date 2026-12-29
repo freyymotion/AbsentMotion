@@ -3957,6 +3957,13 @@
     <string name="assistant_variants_cost">Usa 3 pedidos na sua chave Gemini em vez de 1.</string>
     <string name="assistant_variant_n">Variante %1$d</string>
     <string name="assistant_variants_partial">Só %1$d de %2$d variantes voltaram.</string>
+    <string name="assistant_style">Estilo</string>
+    <string name="assistant_style_pop">Pop</string>
+    <string name="assistant_style_clean">Limpo</string>
+    <string name="assistant_style_editorial">Editorial</string>
+    <string name="assistant_style_neon">Neon</string>
+    <string name="assistant_history">Pedidos recentes</string>
+    <string name="assistant_history_clear">Limpar</string>
     <string name="animation_presets_title">Presets de animação</string>
     <string name="animation_presets_hint">Toca pra inserir no playhead. Segura e arrasta também insere.</string>
     <string name="animation_preset_save_selection">Salvar seleção como preset</string>
