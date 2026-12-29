@@ -57,6 +57,7 @@ object ActivityResultContracts {
     fun OpenDocument() = androidx.activity.result.contract.ActivityResultContracts.OpenDocument()
     fun OpenMultipleDocuments() = androidx.activity.result.contract.ActivityResultContracts.OpenMultipleDocuments()
     fun OpenDocumentTree() = androidx.activity.result.contract.ActivityResultContracts.OpenDocumentTree()
+    fun CreateDocument(mime: String) = androidx.activity.result.contract.ActivityResultContracts.CreateDocument(mime)
 }
 @androidx.compose.runtime.Composable
 fun <I, O> rememberLauncherForActivityResult(contract: androidx.activity.result.contract.ActivityResultContract<I, O>, onResult: (O) -> Unit) =
@@ -309,6 +310,15 @@ fun ExportBars(dark: Boolean, running: Boolean) {
     androidx.compose.runtime.DisposableEffect(running) { view.keepScreenOn = running; onDispose { view.keepScreenOn = false } }
 }
 internal const val MAX_SHARED_PICTURES = 500
+fun shareFiles(context: Context, uris: List<Uri>, mime: String, title: String) {
+    if (uris.isEmpty()) return
+    val send = if (uris.size > 1) android.content.Intent(android.content.Intent.ACTION_SEND_MULTIPLE)
+        .putParcelableArrayListExtra(android.content.Intent.EXTRA_STREAM, ArrayList(uris))
+    else android.content.Intent(android.content.Intent.ACTION_SEND).putExtra(android.content.Intent.EXTRA_STREAM, uris.first())
+    send.setType(mime).addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    context.startActivity(android.content.Intent.createChooser(send, title))
+}
+
 fun shareExport(context: Context, result: app.absentmotion.export.ExportResult) {
     val many = result.uris.size > 1
     val send = if (many) android.content.Intent(android.content.Intent.ACTION_SEND_MULTIPLE).putParcelableArrayListExtra(android.content.Intent.EXTRA_STREAM, ArrayList(result.uris))

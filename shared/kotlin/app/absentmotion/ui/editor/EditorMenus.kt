@@ -69,6 +69,16 @@ import app.absentmotion.editor.setRangeOut
 import app.absentmotion.editor.clearRange
 import app.absentmotion.editor.removeEmptyGaps
 import app.absentmotion.audio.soundUri
+import app.absentmotion.library.FREY_SOUND_MARKERS_EXTENSION
+import app.absentmotion.library.freySoundBridge
+import app.absentmotion.library.parseFreySoundBridge
+import app.absentmotion.library.withBridgeMarkers
+import app.absentmotion.library.openableUri
+import app.absentmotion.platform.ActivityResultContracts
+import app.absentmotion.platform.rememberLauncherForActivityResult
+import app.absentmotion.platform.shareFiles
+import app.absentmotion.platform.stagedExportUri
+import java.io.File
 import app.absentmotion.editor.canClip
 import app.absentmotion.editor.toggleClippingMask
 import app.absentmotion.editor.toggleIgnoreCamera
@@ -243,6 +253,50 @@ internal fun LayerMenu(state: EditorState, position: PopupPositionProvider = Rig
         return
     }
     val saveElement = rememberSaveToMyElements(state)
+    val bridgeLayer = state.selectedLayer?.takeIf { it.soundUri != null && !MultiSelect.active }
+    val bridgeExportedText = stringResource(R.string.frey_sound_markers_exported)
+    val bridgeImportedText = stringResource(R.string.frey_sound_markers_imported)
+    val bridgeFailedText = stringResource(R.string.frey_sound_bridge_failed)
+    val bridgeExporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        val layer = bridgeLayer
+        if (uri != null && layer != null) scope.launch {
+            val ok = withContext(Dispatchers.IO) {
+                runCatching {
+                    val bridge = state.scene.freySoundBridge(layer) ?: error("no bridge")
+                    val out = context.contentResolver.openOutputStream(uri) ?: error("no output")
+                    out.use { it.write(bridge.toJson().toByteArray()) }
+                }.isSuccess
+            }
+            Toast.makeText(context, if (ok) bridgeExportedText else bridgeFailedText, Toast.LENGTH_LONG).show()
+            onDismiss()
+        }
+    }
+    val bridgeImporter = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        val layer = bridgeLayer
+        if (uri != null && layer != null) scope.launch {
+            val added = withContext(Dispatchers.IO) {
+                runCatching {
+                    val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: error("no input")
+                    require(bytes.size <= 2_000_000)
+                    parseFreySoundBridge(bytes.toString(Charsets.UTF_8)) ?: error("bad bridge")
+                }.getOrNull()
+            }?.let { bridge ->
+                var count = 0
+                state.edit { scene ->
+                    val (next, added) = scene.withBridgeMarkers(bridge, scene.layer(layer.id))
+                    count = added
+                    next
+                }
+                count
+            } ?: -1
+            Toast.makeText(
+                context,
+                if (added >= 0) bridgeImportedText.format(added) else bridgeFailedText,
+                Toast.LENGTH_LONG,
+            ).show()
+            onDismiss()
+        }
+    }
     MenuPopup(position, onDismiss) {
         if (state.selectedLayer?.link == null && !MultiSelect.active) MenuRow(stringResource(R.string.menu_save_to_my_assets)) { saveElement(onDismiss) }
         if (state.selectedLayer?.kind != "audio") {
@@ -303,6 +357,37 @@ internal fun LayerMenu(state: EditorState, position: PopupPositionProvider = Rig
                 state.playing = false
                 state.beatLinkOpen = true
                 onDismiss()
+            }
+            MenuRow(stringResource(R.string.frey_sound_edit)) {
+                val layer = beatLayer
+                val title = context.getString(R.string.frey_sound_edit)
+                scope.launch {
+                    val uris = withContext(Dispatchers.IO) {
+                        runCatching {
+                            val bridge = state.scene.freySoundBridge(layer) ?: error("no bridge")
+                            val dir = File(context.cacheDir, "frey-sound-bridge").apply { mkdirs() }
+                            val safeName = bridge.audioName.replace(Regex("[^A-Za-z0-9._-]"), "_").ifBlank { "audio" }
+                            val audioFile = File(dir, safeName)
+                            val input = context.contentResolver.openInputStream(android.net.Uri.parse(openableUri(layer.soundUri!!)))
+                                ?: error("no audio")
+                            input.use { source -> audioFile.outputStream().use { source.copyTo(it) } }
+                            val markersFile = File(dir, safeName.substringBeforeLast('.', safeName) + "." + FREY_SOUND_MARKERS_EXTENSION)
+                            markersFile.writeText(bridge.toJson())
+                            listOf(stagedExportUri(context, audioFile), stagedExportUri(context, markersFile))
+                        }.getOrNull()
+                    }
+                    if (uris == null) Toast.makeText(context, bridgeFailedText, Toast.LENGTH_LONG).show()
+                    else runCatching { shareFiles(context, uris, "*/*", title) }
+                        .onFailure { Toast.makeText(context, bridgeFailedText, Toast.LENGTH_LONG).show() }
+                    onDismiss()
+                }
+            }
+            MenuRow(stringResource(R.string.frey_sound_export_markers)) {
+                val name = bridgeLayer?.let { state.scene.freySoundBridge(it)?.audioName }?.substringBeforeLast('.') ?: "audio"
+                bridgeExporter.launch(name.replace(Regex("[^A-Za-z0-9._-]"), "_") + "." + FREY_SOUND_MARKERS_EXTENSION)
+            }
+            MenuRow(stringResource(R.string.frey_sound_import_markers)) {
+                bridgeImporter.launch(arrayOf("application/json", "text/plain", "*/*"))
             }
         }
         if (state.scene.beatTimes.isNotEmpty() && state.selectedLayer != null && !MultiSelect.active) MenuRow(stringResource(R.string.menu_snap_to_beat)) {

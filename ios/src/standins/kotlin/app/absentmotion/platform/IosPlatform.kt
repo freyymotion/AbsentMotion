@@ -81,6 +81,7 @@ suspend fun slotPicture(context: Context, uri: String, video: Boolean): ImageBit
     fun OpenDocument() = androidx.activity.result.contract.ActivityResultContracts.OpenDocument()
     fun OpenMultipleDocuments() = androidx.activity.result.contract.ActivityResultContracts.OpenMultipleDocuments()
     fun OpenDocumentTree() = androidx.activity.result.contract.ActivityResultContracts.OpenDocumentTree()
+    fun CreateDocument(mime: String) = androidx.activity.result.contract.ActivityResultContracts.CreateDocument(mime)
 }
 
 fun android.media.MediaFormat.intOr(key: String, default: Int): Int = if (containsKey(key)) getInteger(key) else default
@@ -120,6 +121,8 @@ fun encodeRgba(pixels: ByteArray, width: Int, height: Int, settings: app.absentm
 }
 
 const val MAX_SHARED_PICTURES = 500
+
+fun shareFiles(context: Context, uris: List<Uri>, mime: String, title: String) = app.absentmotion.ios.IosExports.share(app.absentmotion.export.ExportResult(uris, mime, title))
 
 fun shareExport(context: Context, result: app.absentmotion.export.ExportResult) = app.absentmotion.ios.IosExports.share(result)
 

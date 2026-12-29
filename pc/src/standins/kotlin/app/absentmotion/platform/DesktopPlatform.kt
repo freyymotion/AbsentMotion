@@ -146,6 +146,7 @@ object ActivityResultContracts {
     fun OpenDocument() = androidx.activity.result.contract.ActivityResultContracts.OpenDocument()
     fun OpenMultipleDocuments() = androidx.activity.result.contract.ActivityResultContracts.OpenMultipleDocuments()
     fun OpenDocumentTree() = androidx.activity.result.contract.ActivityResultContracts.OpenDocumentTree()
+    fun CreateDocument(mime: String) = androidx.activity.result.contract.ActivityResultContracts.CreateDocument(mime)
 }
 
 @Composable
@@ -244,6 +245,8 @@ fun ExportBars(dark: Boolean, running: Boolean) {
 }
 
 internal const val MAX_SHARED_PICTURES = 500
+
+fun shareFiles(context: Context, uris: List<Uri>, mime: String, title: String) = DeskFiles.reveal(uris)
 
 fun shareExport(context: Context, result: app.absentmotion.export.ExportResult) = DeskFiles.reveal(result.uris)
 
