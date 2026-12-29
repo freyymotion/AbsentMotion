@@ -556,6 +556,8 @@ class EditorState(
 
     var animationPresetsOpen by mutableStateOf(false)
 
+    var freySoundLiteOpen by mutableStateOf(false)
+
     var beatMarkersOpen by mutableStateOf(false)
 
     var beatLinkOpen by mutableStateOf(false)

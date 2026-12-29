@@ -349,6 +349,10 @@ internal fun LayerMenu(state: EditorState, position: PopupPositionProvider = Rig
         }
         val beatLayer = state.selectedLayer
         if (beatLayer?.soundUri != null && !MultiSelect.active) {
+            MenuRow(stringResource(R.string.lite_open)) {
+                state.freySoundLiteOpen = true
+                onDismiss()
+            }
             MenuRow(stringResource(R.string.menu_mark_beats)) {
                 state.playing = false
                 state.beatMarkersOpen = true
