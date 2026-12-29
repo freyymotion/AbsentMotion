@@ -162,20 +162,20 @@ object AssistantActions {
                 "create_text", "create_shape" -> {
                     created++
                     if (created > MAX_CREATED) throw AssistantRefused(AssistantRefusal.TooMany, "created")
-                    createAction(type, item, scene, projectDurationMs, playheadMs)
+                    createAction(type, item, scene, playheadMs)
                 }
                 else -> {
                     val layerId = layerId(item)
                     val slot = if (type == "set_motion") item.optString("slot") else ""
                     if (!seen.add("$type:$layerId:$slot")) throw AssistantRefused(AssistantRefusal.Duplicate, type)
-                    editAction(type, item, scene, projectDurationMs, layerId)
+                    editAction(type, item, scene, layerId)
                 }
             }
         }
     }
 
     private fun createAction(
-        type: String, item: JSONObject, scene: Scene, projectDurationMs: Int, playheadMs: Int,
+        type: String, item: JSONObject, scene: Scene, playheadMs: Int,
     ): AssistantAction {
         val common = setOf(
             "type", "name", "color", "x", "y", "rotation", "opacity", "startMs", "durationMs",
@@ -221,7 +221,7 @@ object AssistantActions {
     }
 
     private fun editAction(
-        type: String, item: JSONObject, scene: Scene, projectDurationMs: Int, layerId: Long,
+        type: String, item: JSONObject, scene: Scene, layerId: Long,
     ): AssistantAction {
         val layer = scene.layer(layerId) ?: throw AssistantRefused(AssistantRefusal.UnknownLayer, layerId.toString())
         if (layer.kind != "text" && layer.kind != "shape") throw AssistantRefused(AssistantRefusal.WrongKind, layer.kind)
