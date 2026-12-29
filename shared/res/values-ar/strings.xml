@@ -4184,4 +4184,8 @@
     <string name="lite_send_full">Send to FREY SOUND</string>
     <string name="lite_selected_none">Tap a clip</string>
     <string name="lite_beats">%1$d beat marker(s)</string>
+    <string name="lite_markers">Markers</string>
+    <string name="lite_markers_copy">Copy markers</string>
+    <string name="lite_markers_paste">Paste markers</string>
+    <string name="lite_markers_copied">Markers copied. Paste them in the other app.</string>
 </resources>
