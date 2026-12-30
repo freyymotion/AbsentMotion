@@ -214,7 +214,7 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
     val markersImportedText = stringResource(R.string.frey_sound_markers_imported)
     val markersExportedText = stringResource(R.string.frey_sound_markers_exported)
     val markersCopiedText = stringResource(R.string.lite_markers_copied)
-    val clipboard = LocalClipboardManager.current
+    @Suppress("DEPRECATION") val clipboard = LocalClipboardManager.current
     fun applyMarkersText(text: String?) {
         val bridge = text?.let { parseFreySoundBridge(it) }
         if (bridge == null) {
