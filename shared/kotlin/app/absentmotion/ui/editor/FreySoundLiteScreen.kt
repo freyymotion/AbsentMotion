@@ -94,7 +94,9 @@ import app.absentmotion.library.parseFreySoundBridge
 import app.absentmotion.library.withBridgeMarkers
 import app.absentmotion.library.visibleSfx
 import app.absentmotion.library.toJson
+import app.absentmotion.model.LabelColour
 import app.absentmotion.model.Layer
+import app.absentmotion.model.labelColour
 import app.absentmotion.model.trimmedTo
 import app.absentmotion.platform.ActivityResultContracts
 import app.absentmotion.platform.BackHandler
@@ -194,6 +196,11 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
     }
     fun zoomStep(factor: Float) = applyZoom(factor, viewStart + viewMs / 2, 0.5f)
     fun fitTimeline() { zoom = 1f; viewStartMs = 0 }
+    fun panTimeline(dxPx: Float, widthPx: Float) {
+        if (widthPx <= 0f || viewMs >= totalMs) return
+        viewStartMs = (viewStartMs - dxPx / widthPx * viewMs).roundToInt()
+            .coerceIn(0, (totalMs - viewMs).coerceAtLeast(0))
+    }
     fun pinch(factor: Float, panPx: Float, centroidX: Float, widthPx: Float) {
         if (widthPx <= 0f) return
         val fraction = (centroidX / widthPx).coerceIn(0f, 1f)
@@ -400,7 +407,10 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                 for (track in shownTracks) {
                     val laneClips = clips.filter { it.liteTrack == track }
                     if (laneClips.isEmpty()) {
-                        LiteEmptyRow(state, track, totalMs, viewStart, viewMs, Modifier.weight(1f), { seek(it) }) { f, pan, cx, w -> pinch(f, pan, cx, w) }
+                        LiteEmptyRow(
+                            state, track, totalMs, viewStart, viewMs, Modifier.weight(1f), { seek(it) },
+                            onPan = { dx, w -> panTimeline(dx, w) },
+                        ) { f, pan, cx, w -> pinch(f, pan, cx, w) }
                     } else {
                         for (clip in laneClips) {
                             LiteClipRow(
@@ -422,6 +432,7 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                                     state.selectedId = clip.id
                                     state.edit { scene -> scene.update(clip.id) { it.trimmedTo(newStart, newEnd) } }
                                 },
+                                onPan = { dx, w -> panTimeline(dx, w) },
                                 onPinch = { f, pan, cx, w -> pinch(f, pan, cx, w) },
                             )
                         }
@@ -504,6 +515,39 @@ internal fun FreySoundLiteScreen(state: EditorState, onClose: () -> Unit) {
                         LiteToolChip(stringResource(R.string.delete)) {
                             state.edit { it.remove(selected.id) }
                             selectedId = clips.firstOrNull { it.id != selected.id }?.id
+                        }
+                        Text(
+                            stringResource(R.string.color),
+                            color = LiteSecondary,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                        )
+                        for (colour in listOf<LabelColour?>(null) + LabelColour.entries) {
+                            val chosen = selected.labelColour == colour
+                            Box(
+                                Modifier.size(28.dp).clip(LiteCutSmall)
+                                    .background(
+                                        if (colour == null) Color.Black
+                                        else Color(colour.start).copy(alpha = 0.45f),
+                                    )
+                                    .border(
+                                        if (chosen) 2.dp else 1.dp,
+                                        if (chosen) Color.White else Color.White.copy(alpha = 0.3f),
+                                        LiteCutSmall,
+                                    )
+                                    .clickable { editClip { it.withLabelColour(colour) } },
+                                Alignment.Center,
+                            ) {
+                                if (colour == null) {
+                                    Icon(
+                                        ChromeIcons.Close,
+                                        stringResource(R.string.none),
+                                        Modifier.size(13.dp),
+                                        tint = LiteSecondary,
+                                    )
+                                }
+                            }
                         }
                         if (rangeStart >= 0 || rangeEnd >= 0) {
                             Text(
@@ -960,13 +1004,26 @@ private fun LiteRuler(
 }
 
 @Composable
-private fun LiteTrackHeader(track: LiteTrack, name: String, selected: Boolean, modifier: Modifier = Modifier) {
+private fun LiteTrackHeader(
+    track: LiteTrack,
+    name: String,
+    selected: Boolean,
+    modifier: Modifier = Modifier,
+    accent: LabelColour? = null,
+) {
     Row(
         modifier.background(if (selected) LiteHeaderSelected else LiteHeaderFill)
             .border(1.dp, LiteBorder)
-            .padding(start = 8.dp, end = 5.dp),
+            .padding(start = 5.dp, end = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        if (accent != null) {
+            Box(
+                Modifier.width(3.dp).fillMaxHeight().padding(vertical = 5.dp)
+                    .background(Color(accent.start).copy(alpha = 0.8f)),
+            )
+            Spacer(Modifier.width(5.dp))
+        }
         Icon(
             liteTrackIcon(track),
             liteTrackLabel(track),
@@ -995,11 +1052,13 @@ private fun LiteEmptyRow(
     viewMs: Int,
     modifier: Modifier = Modifier,
     seek: (Int) -> Unit,
+    onPan: (Float, Float) -> Unit,
     onPinch: (Float, Float, Float, Float) -> Unit,
 ) {
     val currentViewStart by rememberUpdatedState(viewStart)
     val currentViewMs by rememberUpdatedState(viewMs)
     val currentSeek by rememberUpdatedState(seek)
+    val currentPan by rememberUpdatedState(onPan)
     val currentPinch by rememberUpdatedState(onPinch)
     Row(modifier.fillMaxWidth().padding(vertical = 1.dp)) {
         LiteTrackHeader(track, liteTrackLabel(track), selected = false, Modifier.width(72.dp).fillMaxHeight())
@@ -1009,19 +1068,38 @@ private fun LiteEmptyRow(
                     awaitEachGesture {
                         val down = awaitFirstDown()
                         var pinching = false
+                        var lanePanning = false
+                        var lastX = down.position.x
                         down.consume()
                         do {
                             val event = awaitPointerEvent()
-                            if (event.changes.count { it.pressed } >= 2) {
+                            val pressed = event.changes.filter { it.pressed }
+                            if (pressed.size >= 2) {
                                 pinching = true
                                 val centroid = event.calculateCentroid(useCurrent = true)
                                 if (centroid != Offset.Unspecified) {
                                     currentPinch(event.calculateZoom(), event.calculatePan().x, centroid.x, size.width.toFloat())
                                 }
                                 event.changes.forEach { it.consume() }
+                            } else if (!pinching) {
+                                val change = pressed.firstOrNull { it.id == down.id }
+                                if (change != null) {
+                                    val totalDx = change.position.x - down.position.x
+                                    val totalDy = change.position.y - down.position.y
+                                    if (!lanePanning && abs(totalDx) > viewConfiguration.touchSlop &&
+                                        abs(totalDx) >= abs(totalDy)
+                                    ) {
+                                        lanePanning = true
+                                        lastX = change.position.x
+                                    } else if (lanePanning) {
+                                        currentPan(change.position.x - lastX, size.width.toFloat())
+                                        lastX = change.position.x
+                                    }
+                                    change.consume()
+                                }
                             }
                         } while (event.changes.any { it.pressed })
-                        if (!pinching) {
+                        if (!pinching && !lanePanning) {
                             currentSeek((currentViewStart + down.position.x / size.width * currentViewMs).roundToInt().coerceIn(0, totalMs))
                         }
                     }
@@ -1058,6 +1136,7 @@ private fun LiteClipRow(
     onTap: (Int) -> Unit,
     onMove: (Int) -> Unit,
     onTrim: (Int, Int) -> Unit,
+    onPan: (Float, Float) -> Unit,
     onPinch: (Float, Float, Float, Float) -> Unit,
 ) {
     val track = clip.liteTrack
@@ -1073,6 +1152,7 @@ private fun LiteClipRow(
     val currentTap by rememberUpdatedState(onTap)
     val currentMove by rememberUpdatedState(onMove)
     val currentTrim by rememberUpdatedState(onTrim)
+    val currentPan by rememberUpdatedState(onPan)
     val currentPinch by rememberUpdatedState(onPinch)
     val shownEnd = when (dragMode) {
         1 -> shownStart + (clip.endTime - clip.startTime)
@@ -1085,6 +1165,7 @@ private fun LiteClipRow(
             liteClipName(clip, trackLabel),
             selected,
             Modifier.width(72.dp).fillMaxHeight(),
+            accent = clip.labelColour,
         )
         Canvas(
             Modifier.weight(1f).fillMaxHeight().background(LiteTimelineBg)
@@ -1106,6 +1187,8 @@ private fun LiteClipRow(
                         }
                         var totalDx = 0f
                         var dragging = false
+                        var lanePanning = false
+                        var lastX = down.position.x
                         var pinching = false
                         down.consume()
                         do {
@@ -1114,6 +1197,7 @@ private fun LiteClipRow(
                             if (pressed.size >= 2) {
                                 pinching = true
                                 dragging = false
+                                lanePanning = false
                                 dragMode = 0
                                 dragDeltaMs = 0
                                 val centroid = event.calculateCentroid(useCurrent = true)
@@ -1132,12 +1216,21 @@ private fun LiteClipRow(
                                         dragging = true
                                         dragMode = mode
                                         dragDeltaMs = (totalDx * msPerPx).roundToInt()
+                                    } else if (mode == 0 && !lanePanning &&
+                                        abs(totalDx) > viewConfiguration.touchSlop &&
+                                        abs(totalDx) >= abs(totalDy)
+                                    ) {
+                                        lanePanning = true
+                                        lastX = change.position.x
+                                    } else if (mode == 0 && lanePanning) {
+                                        currentPan(change.position.x - lastX, size.width.toFloat())
+                                        lastX = change.position.x
                                     }
-                                    if (mode != 0) change.consume()
+                                    change.consume()
                                 }
                             }
                         } while (event.changes.any { it.pressed })
-                        if (pinching) {
+                        if (pinching || lanePanning) {
 
                         } else if (dragging) {
                             val delta = (totalDx * msPerPx).roundToInt()
@@ -1175,8 +1268,16 @@ private fun LiteClipRow(
                     Offset(left, top),
                     Size(right - left, height),
                 )
+                clip.labelColour?.let { colour ->
+                    drawRect(
+                        Color(colour.start).copy(alpha = if (selected) 0.38f else 0.27f),
+                        Offset(left, top),
+                        Size(right - left, height),
+                    )
+                }
                 drawRect(
-                    if (selected) Color.White else LiteBorder,
+                    if (selected) Color.White
+                    else clip.labelColour?.let { Color(it.start).copy(alpha = 0.75f) } ?: LiteBorder,
                     Offset(left, top),
                     Size(right - left, height),
                     style = Stroke(if (selected) 1.5.dp.toPx() else 1f),
