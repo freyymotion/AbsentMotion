@@ -50,7 +50,7 @@ import androidx.compose.ui.semantics.semantics
 import app.absentmotion.ui.theme.Am
 import app.absentmotion.ui.HoldName
 
-private val DisabledTint = Color(0xFF818390)
+private val DisabledTint = Color(0xFF8A8A8A)
 
 @Composable
 internal fun PreviewModePanel(state: EditorState, modifier: Modifier = Modifier) {
@@ -176,7 +176,7 @@ internal fun CanvasZoomIcon(on: Boolean, guide: Boolean) = Canvas(Modifier.size(
 
 internal fun DrawScope.drawCanvasZoom(on: Boolean, guide: Boolean) = units(28f) {
     val glyph = if (guide) Color.Black.copy(alpha = 0.4f) else if (on) Am.Accent else Color.White
-    drawRoundRect(if (guide) Color.White.copy(alpha = 0.2f) else Color(0xFF2C3046), size = Size(28f, 28f), cornerRadius = CornerRadius(3f))
+    drawRoundRect(if (guide) Color.White.copy(alpha = 0.2f) else Color(0xFF2A2A2A), size = Size(28f, 28f), cornerRadius = CornerRadius(3f))
     withTransform({ translate(14f, 14f); scale(0.8f, 0.8f, Offset.Zero); translate(-12f, -12f) }) {
         drawPath(svg(ZOOM_GLYPH), glyph, style = round(1.9f))
     }

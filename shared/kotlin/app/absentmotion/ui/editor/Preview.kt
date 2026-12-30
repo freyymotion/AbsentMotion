@@ -834,7 +834,7 @@ internal suspend fun PointerInputScope.previewGestures(model: PreviewModel, scop
 @Composable
 private fun SpaceHud(state: EditorState, modifier: Modifier) {
     Row(
-        modifier.padding(8.dp).clip(RoundedCornerShape(8.dp)).background(Color(0xCC1C2030)).horizontalScroll(rememberScrollState()).padding(horizontal = 4.dp),
+        modifier.padding(8.dp).clip(RoundedCornerShape(8.dp)).background(Color(0xCC0A0A0A)).horizontalScroll(rememberScrollState()).padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         listOf(
@@ -979,7 +979,7 @@ internal fun DrawScope.drawSpaceGuides(state: EditorState, scale: Float, offset:
         val along = (0..2).first { it != axis && it != eye.facing }
         fun end(side: Float) = at.copyOf().also { it[axis] = guide.at; it[along] += side }
         val (x0, y0, x1, y1) = eye.line(end(-reach), end(reach)) ?: continue
-        drawLine(Color(0xFFFF3B30), Offset(x0, y0) * scale + offset, Offset(x1, y1) * scale + offset, (if (guide.wide) 3f else 1.5f) * px)
+        drawLine(Color(0xFFFFFFFF), Offset(x0, y0) * scale + offset, Offset(x1, y1) * scale + offset, (if (guide.wide) 3f else 1.5f) * px)
     }
 }
 

@@ -19,9 +19,9 @@ import androidx.compose.ui.unit.dp
 import app.absentmotion.editor.EditorState
 import kotlin.math.floor
 
-private val MeterGreen = Color(0xFF34C759)
-private val MeterYellow = Color(0xFFFFCC00)
-private val MeterRed = Color(0xFFFF3B30)
+private val MeterGreen = Color(0xFF8A8A8A)
+private val MeterYellow = Color(0xFFD8D8D8)
+private val MeterRed = Color(0xFFFFFFFF)
 private val PeakTick = Color.White.copy(alpha = 0.7f)
 
 @Composable

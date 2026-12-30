@@ -523,7 +523,7 @@ private fun EffectHeaderActions(
     }
 }
 
-private val DeleteRed = Color(0xFFD93A3A)
+private val DeleteRed = Color(0xFFFFFFFF)
 
 @Composable
 private fun Modifier.deleteWhenHovered(remove: () -> Unit): Modifier {

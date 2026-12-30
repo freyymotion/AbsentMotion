@@ -322,7 +322,7 @@ private const val FAR_OUT_MS = 600_000f
 private const val MAX_ZOOM = 1000f
 
 private val TickColor get() = Am.Line
-private val CacheBarColor = Color(0xFF45C46A)
+private val CacheBarColor = Color(0xFFFFFFFF)
 private val CacheBarHeight = 3.dp
 private val RulerMajor get() = Am.Inactive
 private val RulerMinor get() = Am.Inactive.copy(alpha = 0.7f)
@@ -333,8 +333,8 @@ private val HeaderEdge get() = Am.Line
 private val BarStripe get() = Am.LayerBarStripe
 private val TextBar get() = Am.TextBar
 private val TextStripe get() = Am.TextBarStripe
-private val CameraBar = Color(0xFFC32F5B)
-private val CameraStripe = Color(0xFFC83D66)
+private val CameraBar = Color(0xFFA8A8A8)
+private val CameraStripe = Color(0xFF989898)
 private val BarShadow get() = Am.PreviewBg
 private val GripColor get() = Am.Inactive
 private val HandleColor get() = Am.Inactive

@@ -183,7 +183,7 @@
     },
     "ui/editor/Preview.kt": {
       "swift": ["Editor/Preview.swift"],
-      "hash": "f95e59b2e736"
+      "hash": "bfbfcb271678"
     },
     "ui/editor/PreviewMode.kt": {
       "swift": ["Editor/PlayBar.swift", "Editor/Preview.swift"],
@@ -609,11 +609,11 @@
     },
     "ui/home/SettingsDrawer.kt": {
       "swift": ["Home/SettingsDrawer.swift", "Home/SettingsRows.swift"],
-      "hash": "b1d65c97b503"
+      "hash": "35ba0506cbc0"
     },
     "ui/home/SettingsPage.kt": {
       "swift": ["Home/SettingsPage.swift"],
-      "hash": "e020bf88ec21"
+      "hash": "18ca7bd1d13d"
     },
     "ui/home/SmoothSlowmoScreen.kt": {
       "swift": ["Tools/SmoothSlowmo.swift"],
@@ -686,7 +686,7 @@
     },
     "ui/theme/UiFont.kt": {
       "swift": ["Core/Type.swift"],
-      "hash": "9cfcbb24057a"
+      "hash": "e2c361172351"
     },
     "ui/tutorial/Gate.kt": {
       "swift": ["Home/TourRunner.swift"],

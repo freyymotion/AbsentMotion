@@ -7,7 +7,6 @@ import app.absentmotion.i18n.UiText
 import app.absentmotion.i18n.txt
 import app.absentmotion.platform.Context
 import org.json.JSONObject
-import java.io.File
 
 class Theme(val name: String?, val palette: Palette, val devices: Map<String, Map<String, Color>> = emptyMap()) {
     fun paletteFor(device: String): Palette = devices[device]?.let { Palette.from(it, palette) } ?: palette
@@ -58,47 +57,27 @@ object Themes {
         if (desktop) "computer" else if (app.absentmotion.ui.editor.isTablet(smallestWidthDp)) "tablet" else "phone"
 
     private val OwnId = Regex("$CUSTOM(\\d{0,6})")
-    private val Fixed = setOf(SYSTEM, DEFAULT, "Dark")
-
-    private fun ownNumber(id: String): Int = id.removePrefix(CUSTOM).toIntOrNull() ?: 1
-
-    private fun ownFile(context: Context, id: String) = File(context.filesDir, "themes/$id.json")
-
-    private fun ownIds(context: Context): List<String> =
-        File(context.filesDir, "themes").list().orEmpty().filter { it.endsWith(".json") }.map { it.removeSuffix(".json") }.filter(OwnId::matches).sortedBy(::ownNumber)
-
     fun isOwn(id: String): Boolean = OwnId.matches(id)
 
-    fun canDelete(id: String): Boolean = id !in Fixed
+    fun canDelete(id: String): Boolean = false
 
-    fun own(context: Context): List<Pair<String, String>> = ownIds(context).mapNotNull { id -> custom(context, id)?.let { id to it.name.orEmpty() } }
+    fun own(context: Context): List<Pair<String, String>> = emptyList()
 
-    fun custom(context: Context, id: String = CUSTOM): Theme? = if (!isOwn(id)) null else runCatching { ThemeFile.parse(ownFile(context, id).readText()) }.getOrNull()
+    fun custom(context: Context, id: String = CUSTOM): Theme? = null
 
-    fun delete(context: Context, id: String): Boolean = isOwn(id) && ownFile(context, id).delete()
+    fun delete(context: Context, id: String): Boolean = false
 
-    fun resolve(id: String, systemDark: Boolean): String = if (id != SYSTEM) id else if (systemDark) "Dark" else DEFAULT
+    fun resolve(id: String, systemDark: Boolean): String = DEFAULT
 
-    fun firstChoice(saved: String?, onboarding: Int, lookChosen: Boolean): String = saved ?: if (onboarding == 0 && !lookChosen) SYSTEM else DEFAULT
+    fun firstChoice(saved: String?, onboarding: Int, lookChosen: Boolean): String = DEFAULT
 
-    fun palette(context: Context, id: String, systemDark: Boolean = false): Palette = palette(context, resolve(id, systemDark))
+    fun palette(context: Context, id: String, systemDark: Boolean = false): Palette = Palette.AbsentMotion
 
-    private fun palette(context: Context, id: String): Palette =
-        if (isOwn(id)) custom(context, id)?.paletteFor(device) ?: Palette.AbsentMotion
-        else Palette.BuiltIn.firstOrNull { it.first == id }?.let { (name, base) -> Palette.BuiltInDevices[name]?.get(device)?.let { Palette.from(it, base) } ?: base } ?: Palette.AbsentMotion
-
-    fun import(context: Context, text: String, replace: String? = null): String {
-        ThemeFile.parse(text)
-        val ids = ownIds(context)
-        val id = replace?.takeIf(::isOwn) ?: ids.firstOrNull { runCatching { ownFile(context, it).readText() }.getOrNull() == text }
-            ?: ids.lastOrNull()?.let { CUSTOM + (ownNumber(it) + 1) } ?: CUSTOM
-        app.absentmotion.library.writeAtomically(ownFile(context, id), text, sync = false)
-        return id
-    }
+    fun import(context: Context, text: String, replace: String? = null): String = DEFAULT
 }
 
 object Accents {
-    val Presets: List<Int> = listOf(0xFF3B82F6.toInt(), 0xFF22A861.toInt(), 0xFF9B6BFF.toInt(), 0xFFE8508F.toInt())
+    val Presets: List<Int> = emptyList()
     private val Dark = Color(0xFF17181B)
 
     fun contrast(a: Color, b: Color): Float {
@@ -131,13 +110,5 @@ object Accents {
         return Color.hsl(h, s, lightness(like), like.alpha)
     }
 
-    fun apply(palette: Palette, accent: Int?): Palette {
-        if (accent == null) return palette
-        val c = Color(accent).copy(alpha = 1f)
-        return palette.copy(
-            Accent = c, HomeAccent = c, OnAccent = on(c),
-            AccentLit = shade(c, palette.AccentLit), AccentGlow = shade(c, palette.AccentGlow), AccentDeep = shade(c, palette.AccentDeep),
-            OnNavyAccent = shade(c, palette.OnNavyAccent),
-        )
-    }
+    fun apply(palette: Palette, accent: Int?): Palette = palette
 }

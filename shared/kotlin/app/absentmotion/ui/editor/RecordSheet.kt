@@ -120,7 +120,7 @@ internal class CaptureGate {
     var last: CompletableDeferred<Unit>? = null
 }
 
-private val RecordRed = Color(0xFFE53935)
+private val RecordRed = Color(0xFFFFFFFF)
 private val SideButtonSize = 56.dp
 private val ControlSpacing = 28.dp
 private val BarHeight = 6.dp

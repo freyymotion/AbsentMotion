@@ -102,16 +102,16 @@ internal fun icon(name: String): ImageVector = icons.getOrPut(name) {
 }
 
 internal enum class SettingsSection(@StringRes val title: Int, @StringRes val summary: Int, val icon: String, val tint: Color) {
-    Customization(R.string.settings_section_customization, R.string.settings_summary_customization, "palette", Color(0xFFDB5322)),
-    Editor(R.string.settings_group_editor, R.string.settings_summary_editor, "editor", Color(0xFF3B82F6)),
-    Playback(R.string.settings_group_playback, R.string.settings_summary_playback, "play", Color(0xFF22A06B)),
-    Projects(R.string.settings_group_projects, R.string.settings_summary_projects, "folder", Color(0xFFD98A0B)),
-    Ai(R.string.settings_section_ai, R.string.settings_summary_ai, "ai", Color(0xFF8B5CF6)),
-    Backup(R.string.settings_group_backup, R.string.settings_summary_backup, "backup", Color(0xFF6366F1)),
-    Tools(R.string.home_tab_tools, R.string.settings_summary_tools, "tools", Color(0xFF0EA5A5)),
-    Language(R.string.settings_language, 0, "globe", Color(0xFFE0508F)),
-    Help(R.string.settings_help, R.string.settings_summary_help, "help", Color(0xFF64748B)),
-    Advanced(R.string.settings_section_advanced, R.string.settings_summary_advanced, "alert", Color(0xFFE0A100)),
+    Customization(R.string.settings_section_customization, R.string.settings_summary_customization, "palette", Color(0xFFFFFFFF)),
+    Editor(R.string.settings_group_editor, R.string.settings_summary_editor, "editor", Color(0xFFFFFFFF)),
+    Playback(R.string.settings_group_playback, R.string.settings_summary_playback, "play", Color(0xFFFFFFFF)),
+    Projects(R.string.settings_group_projects, R.string.settings_summary_projects, "folder", Color(0xFFFFFFFF)),
+    Ai(R.string.settings_section_ai, R.string.settings_summary_ai, "ai", Color(0xFFFFFFFF)),
+    Backup(R.string.settings_group_backup, R.string.settings_summary_backup, "backup", Color(0xFFFFFFFF)),
+    Tools(R.string.home_tab_tools, R.string.settings_summary_tools, "tools", Color(0xFFFFFFFF)),
+    Language(R.string.settings_language, 0, "globe", Color(0xFFFFFFFF)),
+    Help(R.string.settings_help, R.string.settings_summary_help, "help", Color(0xFFFFFFFF)),
+    Advanced(R.string.settings_section_advanced, R.string.settings_summary_advanced, "alert", Color(0xFFFFFFFF)),
 }
 
 private val Ease = tween<Float>(280, easing = FastOutSlowInEasing)
@@ -319,7 +319,7 @@ private fun SectionRow(section: SettingsSection, onClick: () -> Unit) {
 @Composable
 private fun SupportCard(onCrashLogs: () -> Unit, onAbout: () -> Unit) {
     val rows = listOf(
-        Triple("alert", R.string.crash_logs, Color(0xFF8A8F98)) to onCrashLogs,
+        Triple("alert", R.string.crash_logs, Color(0xFFFFFFFF)) to onCrashLogs,
     )
     SettingsBubble {
         rows.forEachIndexed { i, (row, action) ->
@@ -334,7 +334,7 @@ private fun SupportCard(onCrashLogs: () -> Unit, onAbout: () -> Unit) {
         }
         BubbleDivider()
         Row(Modifier.fillMaxWidth().heightIn(min = 54.dp).clickable(onClick = onAbout).padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Badge("info", Color(0xFF8A8F98), 34)
+            Badge("info", Color(0xFFFFFFFF), 34)
             Spacer(Modifier.width(14.dp))
             Text(stringResource(R.string.settings_about), Modifier.weight(1f), color = Am.HomeInk, fontSize = 15.sp, fontWeight = FontWeight.Medium)
             Text(app.absentmotion.platform.appVersion().trim(), color = Am.HomeDim, fontSize = 13.sp)

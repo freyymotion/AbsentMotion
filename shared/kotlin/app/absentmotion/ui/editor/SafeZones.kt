@@ -30,6 +30,6 @@ internal fun SafeZoneOverlay(width: Int, height: Int, scale: Float, offset: Offs
 internal fun DrawScope.drawSafeZones(width: Int, height: Int, scale: Float, offset: Offset) {
     val zones = safeZones(width.toFloat(), height.toFloat())
     fun place(r: Rect) = Rect(offset + r.topLeft * scale, Size(r.width * scale, r.height * scale))
-    for (r in zones.covered) place(r).let { drawRect(Color(0x66FF3B30), it.topLeft, it.size) }
+    for (r in zones.covered) place(r).let { drawRect(Color(0x66FFFFFF), it.topLeft, it.size) }
     for (r in zones.lines) place(r).let { drawRect(Color.White.copy(alpha = 0.85f), it.topLeft, it.size, style = Stroke(1.5.dp.toPx())) }
 }

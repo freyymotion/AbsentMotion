@@ -54,11 +54,11 @@ class AppSettings(internal val context: Context) {
     private var openGlState by mutableStateOf(prefs.getBoolean("graphicsOpenGl", false))
     private var ffampState by mutableStateOf(app.absentmotion.media.ffampChosen(prefs))
 
-    private var themeState by mutableStateOf(Themes.firstChoice(prefs.getString("theme", null), prefs.getInt("onboarding", 0), prefs.getBoolean("lookChosen", false)))
+    private var themeState by mutableStateOf(Themes.DEFAULT)
     private var systemDarkState by mutableStateOf(app.absentmotion.platform.systemDark(context))
     private var ownThemesState by mutableStateOf(Themes.own(context))
     private var removedThemesState by mutableStateOf(prefs.getString("removedThemes", null)?.split(',')?.toSet().orEmpty())
-    private var accentState by mutableStateOf(prefs.getString("accent", null)?.toLongOrNull(16)?.toInt())
+    private var accentState by mutableStateOf<Int?>(null)
     private var uiFontState by mutableStateOf(prefs.getString("uiFont", null))
     private var allowLandscapeState by mutableStateOf(prefs.getBoolean("allowLandscape", false))
 
@@ -67,7 +67,7 @@ class AppSettings(internal val context: Context) {
     private fun look(accent: Int? = accentState) = Accents.apply(Themes.palette(context, themeState, systemDarkState), accent)
 
     init {
-        if (!prefs.contains("theme")) prefs.edit().putString("theme", themeState).apply()
+        prefs.edit().putString("theme", Themes.DEFAULT).putString("accent", null).apply()
         show(look())
         val scrims = prefs.getBoolean("scrimCloses", true)
         androidx.compose.runtime.snapshots.Snapshot.global { app.absentmotion.ui.theme.Scrims.closes = scrims }
@@ -90,8 +90,8 @@ class AppSettings(internal val context: Context) {
     var accent: Int?
         get() = accentState
         set(value) {
-            accentState = value
-            prefs.edit().putString("accent", value?.let(Integer::toHexString)).apply()
+            accentState = null
+            prefs.edit().putString("accent", null).apply()
             show(look())
         }
 
@@ -108,7 +108,7 @@ class AppSettings(internal val context: Context) {
     private var homePictureState by mutableStateOf(prefs.getString("homePicture", null))
     private var homePictureOpacityState by mutableIntStateOf(prefs.getInt("homePictureOpacity", 30).coerceIn(0, 100))
 
-    val homePicture: java.io.File? get() = homePictureState?.let { java.io.File(context.filesDir, it) }
+    val homePicture: java.io.File? get() = null
 
     fun chooseHomePicture(name: String?) {
         val old = homePicture
@@ -131,7 +131,7 @@ class AppSettings(internal val context: Context) {
     private var timelinePictureState by mutableStateOf(prefs.getBoolean("timelinePicture", false))
 
     var timelinePicture: Boolean
-        get() = timelinePictureState
+        get() = false
         set(value) { timelinePictureState = value; prefs.edit().putBoolean("timelinePicture", value).apply() }
 
     var homePictureOpacity: Int
@@ -558,9 +558,8 @@ class AppSettings(internal val context: Context) {
     var theme: String
         get() = themeState
         set(value) {
-            themeState = value
-            prefs.edit().putString("theme", value).apply()
-            if (value == Themes.SYSTEM) systemDarkState = app.absentmotion.platform.systemDark(context)
+            themeState = Themes.DEFAULT
+            prefs.edit().putString("theme", Themes.DEFAULT).apply()
             show(look())
         }
 
@@ -572,13 +571,12 @@ class AppSettings(internal val context: Context) {
         }
 
     val themes: List<Pair<String, UiText>>
-        get() = listOf(Themes.SYSTEM to txt(R.string.theme_system)) + Palette.BuiltIn.filter { it.first !in removedThemesState }.map { it.first to builtInThemeName(it.first) } +
-            ownThemesState.map { (id, name) -> id to if (name.isNotEmpty()) txt(R.string.theme_custom_named, name) else if (id == Themes.CUSTOM) txt(R.string.theme_custom) else txt(R.string.theme_custom_named, id.removePrefix(Themes.CUSTOM)) }
+        get() = listOf(Themes.DEFAULT to builtInThemeName(Themes.DEFAULT))
 
     val menuThemes: List<Pair<String, UiText>>
         get() = themes.let { all -> all.take(MENU_THEMES) + all.drop(MENU_THEMES).filter { it.first == themeState } }
 
-    val removedThemes: List<Pair<String, UiText>> get() = Palette.BuiltIn.filter { it.first in removedThemesState }.map { it.first to builtInThemeName(it.first) }
+    val removedThemes: List<Pair<String, UiText>> get() = emptyList()
 
     fun themeName(id: String): String? = ownThemesState.firstOrNull { it.first == id }?.second?.ifEmpty { null }
 
@@ -586,12 +584,7 @@ class AppSettings(internal val context: Context) {
 
     val themeLabel: UiText get() = themes.firstOrNull { it.first == themeState }?.second ?: builtInThemeName(Themes.DEFAULT)
 
-    private fun builtInThemeName(id: String) = when (id) {
-        "Daylight" -> txt(R.string.theme_daylight)
-        "LightGreen" -> txt(R.string.theme_light_green)
-        "Dark" -> txt(R.string.theme_dark)
-        else -> txt(R.string.theme_light)
-    }
+    private fun builtInThemeName(id: String) = txt(R.string.theme_dark)
 
     fun importTheme(text: String) = saveTheme(text, null)
 
@@ -682,7 +675,7 @@ class AppSettings(internal val context: Context) {
         set(value) { prefs.edit().putInt("templateHints", value).apply() }
 
     var lookChosen: Boolean
-        get() = prefs.getBoolean("lookChosen", false) || themeState != Themes.DEFAULT && themeState != Themes.SYSTEM
+        get() = true
         set(value) { prefs.edit().putBoolean("lookChosen", value).apply() }
 
     var onboarding: Int

@@ -49,9 +49,9 @@ import app.absentmotion.ui.theme.Am
 import kotlin.math.exp
 import kotlin.math.log10
 
-private val MixRed = Color(0xFFFF3B30)
-private val MixYellow = Color(0xFFFFCC00)
-private val MixGreen = Color(0xFF34C759)
+private val MixRed = Color(0xFFFFFFFF)
+private val MixYellow = Color(0xFFD8D8D8)
+private val MixGreen = Color(0xFF8A8A8A)
 private val Digits: TextStyle @Composable get() = TextStyle(fontFeatureSettings = "tnum", fontFamily = androidx.compose.material3.LocalTextStyle.current.fontFamily)
 private val BarWidth = 5.dp
 private val BarGap = 2.dp

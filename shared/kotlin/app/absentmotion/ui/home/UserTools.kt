@@ -122,7 +122,7 @@ private val CheckMark: ImageVector = ImageVector.Builder("Check", 24.dp, 24.dp, 
         strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round)
 }.build()
 
-private val Danger = Color(0xFFD63A3A)
+private val Danger = Color(0xFFFFFFFF)
 
 @Composable
 internal fun rememberUserTools(): List<InstalledTool> {

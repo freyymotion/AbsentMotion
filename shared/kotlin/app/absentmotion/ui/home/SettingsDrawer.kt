@@ -180,8 +180,8 @@ internal fun QuickItem(id: String, settings: AppSettings, onAdvanced: () -> Unit
     }
 }
 
-internal val QuickDefault = listOf("app", "advanced", "theme", "language", "help", "tutorial", "about", "crash")
-internal val QuickAll = QuickDefault + listOf("accent", "font", "duration", "vibration", "transition")
+internal val QuickDefault = listOf("app", "advanced", "language", "help", "tutorial", "about", "crash")
+internal val QuickAll = QuickDefault + listOf("font", "duration", "vibration", "transition")
 
 internal fun quickSettings(saved: List<String>?): List<String> = saved?.let { (listOf("app") + it.map(String::trim)).filter { id -> id in QuickAll }.distinct() } ?: QuickDefault
 
@@ -249,14 +249,6 @@ internal fun CustomizationRows(settings: AppSettings) {
 
 @Composable
 internal fun CustomizationAppearanceRows(settings: AppSettings) {
-    ThemeRow(settings)
-    if (DESK) {
-        Divider(16.dp)
-        HomePictureRows(settings)
-    }
-    Divider(16.dp)
-    AccentRow(settings)
-    Divider(16.dp)
     FontRow(settings)
 }
 
@@ -288,8 +280,6 @@ internal fun CustomizationBehaviorRows(settings: AppSettings) {
     if (!DESK) {
         Divider(16.dp)
         ExportCustomizeRow(settings)
-        Divider(16.dp)
-        HomePictureRows(settings)
     }
 }
 
@@ -995,6 +985,7 @@ private fun ThemeRow(settings: AppSettings) {
     if (making) ThemeMaker(settings) { making = false }
 }
 
+@Suppress("unused")
 @Composable
 private fun HomePictureRows(settings: AppSettings) {
     val context = LocalContext.current
