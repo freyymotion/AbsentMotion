@@ -26,12 +26,14 @@ class ThemeTest {
         }
     }
 
-    @Test fun lightGreenIsBuiltInWithANavyEditorAndAMintAccent() {
-        val green = Palette.BuiltIn.single { it.first == "LightGreen" }.second
-        assertEquals(Color(0xFF00FFA8), green.Accent)
-        assertEquals(Color(0xFF191B27), green.TimelineBg)
-        assertEquals(Color(0xFFF6F6F6), green.HomeBg)
-        assertTrue(green.TopBar.luminance() < 0.05f && green.HomeBg.luminance() > 0.9f)
+    @Test fun theOnlyBuiltInPaletteIsTheBlackAndWhiteDarkOne() {
+        assertEquals(listOf("Dark"), Palette.BuiltIn.map { it.first })
+        assertEquals(Palette.AbsentMotion, Palette.Dark)
+        assertEquals(Palette.AbsentMotion, Palette.Daylight)
+        assertEquals(Palette.AbsentMotion, Palette.LightGreen)
+        assertEquals(Color.White, Palette.AbsentMotion.Accent)
+        assertEquals(Color.Black, Palette.AbsentMotion.OnAccent)
+        assertTrue(Palette.AbsentMotion.TopBar.luminance() < 0.05f && Palette.AbsentMotion.HomeBg.luminance() < 0.05f)
     }
 
     @Test fun validFileSetsEveryColourItNames() {
@@ -96,11 +98,9 @@ class ThemeTest {
         assertTrue("name" !in Palette.Names)
     }
 
-    @Test fun builtInPalettesAreListedAndDiffer() {
-        assertEquals(listOf("AbsentMotion", "Dark", "Daylight", "LightGreen"), Palette.BuiltIn.map { it.first })
+    @Test fun builtInPalettesAreListedAndDark() {
+        assertEquals(listOf("Dark"), Palette.BuiltIn.map { it.first })
         assertTrue(Palette.Dark.HomeBg.luminance() < 0.5f)
-        assertNotEquals(Palette.AbsentMotion, Palette.Daylight)
-        assertTrue(Palette.Daylight.TopBar.luminance() > 0.5f)
         assertTrue(Palette.AbsentMotion.TopBar.luminance() < 0.5f)
     }
 

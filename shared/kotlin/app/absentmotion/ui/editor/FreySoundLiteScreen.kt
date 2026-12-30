@@ -96,7 +96,6 @@ import app.absentmotion.library.visibleSfx
 import app.absentmotion.library.toJson
 import app.absentmotion.model.LabelColour
 import app.absentmotion.model.Layer
-import app.absentmotion.model.labelColour
 import app.absentmotion.model.trimmedTo
 import app.absentmotion.platform.ActivityResultContracts
 import app.absentmotion.platform.BackHandler

@@ -571,7 +571,7 @@ class AppSettings(internal val context: Context) {
         }
 
     val themes: List<Pair<String, UiText>>
-        get() = listOf(Themes.DEFAULT to builtInThemeName(Themes.DEFAULT))
+        get() = listOf(Themes.DEFAULT to builtInThemeName())
 
     val menuThemes: List<Pair<String, UiText>>
         get() = themes.let { all -> all.take(MENU_THEMES) + all.drop(MENU_THEMES).filter { it.first == themeState } }
@@ -582,9 +582,9 @@ class AppSettings(internal val context: Context) {
 
     fun palette(id: String): Palette = Themes.palette(context, id, systemDarkState)
 
-    val themeLabel: UiText get() = themes.firstOrNull { it.first == themeState }?.second ?: builtInThemeName(Themes.DEFAULT)
+    val themeLabel: UiText get() = themes.firstOrNull { it.first == themeState }?.second ?: builtInThemeName()
 
-    private fun builtInThemeName(id: String) = txt(R.string.theme_dark)
+    private fun builtInThemeName() = txt(R.string.theme_dark)
 
     fun importTheme(text: String) = saveTheme(text, null)
 

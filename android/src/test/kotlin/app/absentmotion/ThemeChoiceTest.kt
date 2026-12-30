@@ -11,25 +11,18 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ThemeChoiceTest {
-    @Test fun systemDefaultFollowsTheDevice() {
-        assertEquals("Dark", Themes.resolve(Themes.SYSTEM, true))
-        assertEquals(Themes.DEFAULT, Themes.resolve(Themes.SYSTEM, false))
-    }
-
-    @Test fun aChosenThemeIgnoresTheDevice() {
-        for (id in listOf(Themes.DEFAULT, "Dark", "Daylight", Themes.CUSTOM)) {
-            assertEquals(id, Themes.resolve(id, true))
-            assertEquals(id, Themes.resolve(id, false))
+    @Test fun everyChoiceResolvesToTheOnlyDarkTheme() {
+        for (id in listOf(Themes.SYSTEM, Themes.DEFAULT, "Dark", "Daylight", "LightGreen", Themes.CUSTOM)) {
+            assertEquals(Themes.DEFAULT, Themes.resolve(id, true))
+            assertEquals(Themes.DEFAULT, Themes.resolve(id, false))
         }
     }
 
-    @Test fun onlyNewInstallsStartOnSystemDefault() {
-        assertEquals(Themes.SYSTEM, Themes.firstChoice(null, 0, false))
+    @Test fun firstChoiceIsAlwaysTheOnlyDarkTheme() {
+        assertEquals(Themes.DEFAULT, Themes.firstChoice(null, 0, false))
         assertEquals(Themes.DEFAULT, Themes.firstChoice(null, 2, false))
-        assertEquals(Themes.DEFAULT, Themes.firstChoice(null, 1, false))
-        assertEquals(Themes.DEFAULT, Themes.firstChoice(null, 0, true))
-        assertEquals("Dark", Themes.firstChoice("Dark", 0, false))
-        assertEquals("Daylight", Themes.firstChoice("Daylight", 2, true))
+        assertEquals(Themes.DEFAULT, Themes.firstChoice("Daylight", 0, false))
+        assertEquals(Themes.DEFAULT, Themes.firstChoice("Dark", 2, true))
     }
 
     @Test fun systemTouchFeedbackKeepsTheNormalPath() {

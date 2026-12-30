@@ -10,11 +10,9 @@ import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
-import kotlin.math.abs
 
 class AppearanceTest {
     private val dark = Color(0xFF17181B)
-    private val accentKeys = setOf("Accent", "AccentLit", "AccentGlow", "AccentDeep", "OnAccent", "HomeAccent", "OnNavyAccent", "SelectionBorder")
 
     @Test fun theDefaultAccentLeavesEveryPaletteExactlyAsItWas() {
         for ((_, palette) in Palette.BuiltIn) assertSame(palette, Accents.apply(palette, null))
@@ -34,22 +32,10 @@ class AppearanceTest {
         }
     }
 
-    @Test fun aChosenAccentReachesEveryAccentColourInLightAndDark() {
-        for ((name, palette) in Palette.BuiltIn) for (preset in Accents.Presets + 0xFFFFEE00.toInt() + 0xFF202060.toInt()) {
-            val c = Color(preset)
-            val themed = Accents.apply(palette, preset)
-            assertEquals(c, themed.Accent)
-            assertEquals(c, themed.HomeAccent)
-            assertEquals(Accents.on(c), themed.OnAccent)
-            val before = palette.toMap()
-            for ((key, colour) in themed.toMap()) if (key !in accentKeys) assertEquals("$name $key", before[key], colour)
-            for (key in listOf("AccentLit", "AccentGlow", "AccentDeep", "OnNavyAccent")) {
-                val shade = themed.toMap().getValue(key)
-                val old = before.getValue(key)
-                fun light(x: Color) = (maxOf(x.red, x.green, x.blue) + minOf(x.red, x.green, x.blue)) / 2f
-                assertTrue("$name $key keeps its lightness", abs(light(shade) - light(old)) < 0.02f)
-            }
-        }
+    @Test fun aChosenAccentNoLongerChangesThePalette() {
+        assertTrue(Accents.Presets.isEmpty())
+        for ((_, palette) in Palette.BuiltIn) for (preset in listOf(0xFFFFEE00.toInt(), 0xFF202060.toInt()))
+            assertSame(palette, Accents.apply(palette, preset))
     }
 
     @Test fun theUiFontFallsBackToTheDefaultWhenItsFileIsGone() {

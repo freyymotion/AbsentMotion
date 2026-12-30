@@ -46,6 +46,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.Text
@@ -110,6 +111,7 @@ private val ChosenRow get() = Am.NavyHi
 internal val CardGap = 10.dp
 private const val DESK = app.absentmotion.platform.PlatformFeatures.desktop
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsDrawer(settings: AppSettings, drawer: androidx.compose.material3.DrawerState, onAdvanced: () -> Unit) {
     var open by remember { mutableStateOf<String?>(null) }

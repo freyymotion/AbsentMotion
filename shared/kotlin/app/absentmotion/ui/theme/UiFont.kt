@@ -2,6 +2,7 @@ package app.absentmotion.ui.theme
 
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.text.selection.LocalTextSelectionColors
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
@@ -62,6 +63,20 @@ fun UiFontHost(settings: AppSettings, content: @Composable () -> Unit) {
     UiFontTheme(family, content)
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
+private val FreyColorScheme = darkColorScheme(
+    primary = Color.White, onPrimary = Color.Black,
+    secondary = Color(0xFFD8D8D8), onSecondary = Color.Black,
+    tertiary = Color(0xFFB8B8B8), onTertiary = Color.Black,
+    background = Color(0xFF050505), onBackground = Color.White,
+    surface = Color(0xFF151515), onSurface = Color.White,
+    surfaceVariant = Color(0xFF1C1C1C), onSurfaceVariant = Color(0xFFB8B8B8),
+    outline = Color(0xFF444444), outlineVariant = Color(0xFF2A2A2A),
+    error = Color.White, onError = Color.Black,
+    scrim = Color.Black,
+)
+
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun UiFontTheme(family: FontFamily?, content: @Composable () -> Unit) {
     val indication = LocalIndication.current
@@ -69,20 +84,7 @@ fun UiFontTheme(family: FontFamily?, content: @Composable () -> Unit) {
     val style = LocalTextStyle.current
     val base = MaterialTheme.typography
     val typography = remember(base, family) { if (family == null) base else UiFonts.typography(base, family) }
-    MaterialTheme(
-        colorScheme = darkColorScheme(
-            primary = Color.White, onPrimary = Color.Black,
-            secondary = Color(0xFFD8D8D8), onSecondary = Color.Black,
-            tertiary = Color(0xFFB8B8B8), onTertiary = Color.Black,
-            background = Color(0xFF050505), onBackground = Color.White,
-            surface = Color(0xFF151515), onSurface = Color.White,
-            surfaceVariant = Color(0xFF1C1C1C), onSurfaceVariant = Color(0xFFB8B8B8),
-            outline = Color(0xFF444444), outlineVariant = Color(0xFF2A2A2A),
-            error = Color.White, onError = Color.Black,
-            scrim = Color.Black,
-        ),
-        typography = typography,
-    ) {
+    MaterialTheme(colorScheme = FreyColorScheme, typography = typography) {
         CompositionLocalProvider(
             LocalIndication provides indication,
             LocalTextSelectionColors provides selection,

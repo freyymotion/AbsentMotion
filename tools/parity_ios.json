@@ -573,7 +573,7 @@
     },
     "ui/home/HomeScreen.kt": {
       "swift": ["Home/HomeScreen.swift", "Home/HomeBar.swift"],
-      "hash": "2bb8825934d3"
+      "hash": "a57980011010"
     },
     "ui/home/MergeScreen.kt": {
       "swift": ["Tools/MergeScreen.swift"],
@@ -609,7 +609,7 @@
     },
     "ui/home/SettingsDrawer.kt": {
       "swift": ["Home/SettingsDrawer.swift", "Home/SettingsRows.swift"],
-      "hash": "35ba0506cbc0"
+      "hash": "7e9e1f83d522"
     },
     "ui/home/SettingsPage.kt": {
       "swift": ["Home/SettingsPage.swift"],
@@ -686,7 +686,7 @@
     },
     "ui/theme/UiFont.kt": {
       "swift": ["Core/Type.swift"],
-      "hash": "e2c361172351"
+      "hash": "2dba66e57b02"
     },
     "ui/tutorial/Gate.kt": {
       "swift": ["Home/TourRunner.swift"],
